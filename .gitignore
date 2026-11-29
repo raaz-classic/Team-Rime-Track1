@@ -27,3 +27,6 @@ Thumbs.db
 *.zip
 *.7z
 data/raw/
+
+# Local FFmpeg builds (binaries, not source)
+tools/ffmpeg-shared/
