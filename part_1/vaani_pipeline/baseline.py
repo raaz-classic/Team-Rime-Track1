@@ -43,7 +43,9 @@ ANGLE_TAG = re.compile(r"<[^<>]*>")
 SQUARE_TAG = re.compile(r"\[[^\[\]]*\]")
 CURLY_TEXT = re.compile(r"\{[^{}]*\}")
 
-ROW_COLUMNS = ["source_index", "pair_id", "transcript", "audio_sha256"]
+# The progress file has the manifest's columns only. Rows are appended in
+# stream order, so the first row for each hash is its first occurrence.
+ROW_COLUMNS = config.MANIFEST_COLUMNS
 
 
 def has_transcript_flag(row) -> bool:
@@ -113,7 +115,12 @@ def load_progress(paths: PipelinePaths):
 
     rows = []
     if os.path.exists(paths.baseline_rows_path):
-        rows = pd.read_csv(paths.baseline_rows_path, dtype=str, keep_default_na=False).to_dict("records")
+        saved = pd.read_csv(paths.baseline_rows_path, dtype=str, keep_default_na=False)
+        if list(saved.columns) != ROW_COLUMNS:
+            raise ValidationError(
+                f"{paths.baseline_rows_path} has columns {list(saved.columns)}, expected {ROW_COLUMNS}."
+            )
+        rows = saved.to_dict("records")
 
     expected = checkpoint["kept_rows"]
     if len(rows) != expected:
@@ -164,9 +171,9 @@ def collect_baseline_rows(dataset, paths: PipelinePaths):
                 save_audio(data, os.path.join(paths.baseline_audio_dir, pair_id + ".wav"))
 
                 rows.append({
-                    "source_index": str(source_index),
                     "pair_id": pair_id,
                     "transcript": transcript,
+                    "audio_path": "audio/" + pair_id + ".wav",
                     "audio_sha256": audio_hash,
                 })
                 stats["kept"] += 1
@@ -186,8 +193,6 @@ def collect_baseline_rows(dataset, paths: PipelinePaths):
 def write_baseline_manifest(rows, paths: PipelinePaths) -> str:
     """Step 6 and the manifest format: one row per audio, sorted by pair_id."""
     df = pd.DataFrame(rows, columns=ROW_COLUMNS)
-    df["source_index"] = df["source_index"].astype(int)
-    df = df.sort_values("source_index", kind="mergesort")
 
     before = len(df)
     df = df.drop_duplicates(subset="audio_sha256", keep="first")
@@ -197,9 +202,7 @@ def write_baseline_manifest(rows, paths: PipelinePaths) -> str:
     if not df["pair_id"].is_unique:
         raise ValidationError("Two different audio hashes share the same 16-character pair_id.")
 
-    df["audio_path"] = "audio/" + df["pair_id"] + ".wav"
-
-    for rel_path, digest in zip(df["audio_path"], df["audio_sha256"]):
+    for rel_path in df["audio_path"]:
         full_path = os.path.join(paths.baseline_dir, rel_path)
         if not os.path.isfile(full_path):
             raise ValidationError(f"Baseline audio file is missing: {rel_path}")
