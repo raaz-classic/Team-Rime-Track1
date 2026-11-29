@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import shutil
 
@@ -15,6 +16,8 @@ from . import config
 from .audio import decode_audio
 from .config import PipelinePaths
 from .transcript import transcript_quality
+
+logger = logging.getLogger(__name__)
 
 
 def sha256_file(filepath):
@@ -197,6 +200,7 @@ def process_record(row, source_index, seen_hashes, asr, paths: PipelinePaths):
         return audit, manifest_row
 
     except Exception as e:
+        logger.warning("Source index %s rejected after an error: %s", source_index, e)
         audit["decision"] = "REJECTED"
         audit["rejection_reason"] = (
             "processing_error: " + str(e)[:300]

@@ -26,8 +26,13 @@ DATASET_REVISION = "9e6ed4f94f7060e633cbc500480623ae7521522c"
 # ---------------------------------------------------------------------------
 
 MODEL_REPO = "bodhan-ai/indic-transcribe-core"
-# Commit of the model repository. None resolves to the latest commit.
-MODEL_REVISION: Optional[str] = None
+# Commit of the model repository (latest commit, dated 2026-09-17).
+MODEL_REVISION: Optional[str] = "e083ab7dfeeddcb5c0b4a2d7df53f53e7b0f1537"
+
+# Device for LID and ASR. "auto" lets the model library choose (CUDA when
+# available). Results can differ slightly between devices and GPU models.
+DEVICE_CHOICES = ("auto", "cuda", "mps", "cpu")
+DEFAULT_DEVICE = "auto"
 
 ASR_LANGUAGE = "mai"
 ASR_ITN = True
