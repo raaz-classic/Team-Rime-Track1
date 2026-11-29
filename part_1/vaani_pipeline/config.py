@@ -73,6 +73,16 @@ MANIFEST_COLUMNS = [
 
 SHA256_PATTERN = r"[0-9a-f]{64}"
 
+# ---------------------------------------------------------------------------
+# Baseline manifest (problem statement, Part 1, "The dataset freeze")
+# ---------------------------------------------------------------------------
+
+# Transcripts containing any of these, in any letter case, are dropped.
+BASELINE_DROP_MARKERS = ("[unintelligible]", "[inaudible]", "<unknown_segment>")
+
+# Save progress every this many source records.
+BASELINE_CHECKPOINT_EVERY = 1000
+
 
 @dataclass(frozen=True)
 class PipelinePaths:
@@ -141,3 +151,26 @@ class PipelinePaths:
 
     def temp_audio_path(self, source_index: int) -> str:
         return os.path.join(self.temp_dir, f"pilot_source_{source_index}.wav")
+
+    # Baseline outputs live in their own directory so their audio never mixes
+    # with the pipeline's. Paths in the baseline manifest are relative to it.
+
+    @property
+    def baseline_dir(self) -> str:
+        return os.path.join(self.base_dir, "baseline")
+
+    @property
+    def baseline_audio_dir(self) -> str:
+        return os.path.join(self.baseline_dir, "audio")
+
+    @property
+    def baseline_rows_path(self) -> str:
+        return os.path.join(self.baseline_dir, "baseline_rows.csv")
+
+    @property
+    def baseline_checkpoint_path(self) -> str:
+        return os.path.join(self.baseline_dir, "baseline_checkpoint.json")
+
+    @property
+    def baseline_manifest_path(self) -> str:
+        return os.path.join(self.baseline_dir, "baseline_pipeline_manifest.csv")

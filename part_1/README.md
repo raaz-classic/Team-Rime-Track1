@@ -21,6 +21,22 @@ export HF_TOKEN=<your Hugging Face token>   # needs access to ARTPARK-IISc/Vaani
 python -m vaani_pipeline run --data-dir data
 ```
 
+This runs three stages in order. Each can also be run on its own:
+
+| Stage | Command | Reads | Writes |
+|---|---|---|---|
+| Pilot | `pilot` | Vaani records 0–499 | `pilot_manifest.csv`, `pilot_audit.csv`, `audio/` |
+| Batches | `batches` | Vaani records 500 onwards | `batches/batch_XXXX_manifest.csv`, `batches/batch_XXXX_audit.csv`, `batches/checkpoint.json`, `audio/` |
+| Manifest | `manifest` | pilot and batch CSVs, Vaani metadata | `pipeline_manifest_expanded.csv`, `excluded_existing_transcripts.csv`, `pipeline_manifest_relative_paths.csv`, `pipeline_manifest_final.csv` |
+
+The batch stage is resumable: after each batch of 500 records it saves the
+batch files and `checkpoint.json`. If the run stops, run `batches` (or `run`)
+again and it continues from the next unprocessed record.
+
+The manifest stage prints the SHA-256 of `pipeline_manifest_final.csv`.
+
+The baseline manifest is built separately (see below).
+
 ### Device
 
 LID and ASR run on any device PyTorch supports. By default (`--device auto`)
@@ -36,20 +52,6 @@ tone and stops with an error if the model cannot run on the chosen device.
 
 The model has 1.2B parameters (bf16 at inference). A GPU with at least 8 GB of
 memory is recommended; on CPU the pipeline works but is much slower.
-
-This runs three stages in order. Each can also be run on its own:
-
-| Stage | Command | Reads | Writes |
-|---|---|---|---|
-| Pilot | `pilot` | Vaani records 0–499 | `pilot_manifest.csv`, `pilot_audit.csv`, `audio/` |
-| Batches | `batches` | Vaani records 500 onwards | `batches/batch_XXXX_manifest.csv`, `batches/batch_XXXX_audit.csv`, `batches/checkpoint.json`, `audio/` |
-| Manifest | `manifest` | pilot and batch CSVs, Vaani metadata | `pipeline_manifest_expanded.csv`, `excluded_existing_transcripts.csv`, `pipeline_manifest_relative_paths.csv`, `pipeline_manifest_final.csv` |
-
-The batch stage is resumable: after each batch of 500 records it saves the
-batch files and `checkpoint.json`. If the run stops, run `batches` (or `run`)
-again and it continues from the next unprocessed record.
-
-The manifest stage prints the SHA-256 of `pipeline_manifest_final.csv`.
 
 ## What the pipeline does to each record
 
@@ -81,6 +83,37 @@ reason for rejection.
 4. Drop duplicate hashes and sort by `audio_sha256`.
 
 Columns: `pair_id`, `transcript`, `audio_path`, `audio_sha256`.
+
+## Baseline manifest
+
+```bash
+python -m vaani_pipeline baseline --data-dir data
+```
+
+Builds `data/baseline/baseline_pipeline_manifest.csv` from the pool's own
+transcripts, following the problem statement's baseline rules. No model and
+no GPU are used.
+
+1. Start with every clip marked `isTranscriptionAvailable = yes` that has a
+   non-empty transcript.
+2. Drop clips whose transcript contains `[unintelligible]`, `[inaudible]` or
+   `<UNKNOWN_SEGMENT>`, in any letter case.
+3. Delete every other tag in angle or square brackets (`<pause>`,
+   `</static_noise>`, `[breathing]`, …), keeping the words between paired tags.
+4. Delete any text in curly braces.
+5. Delete `--`, collapse whitespace and drop transcripts left empty.
+6. Keep each remaining clip once (first occurrence of each audio hash), with
+   its original audio.
+
+The audio is saved exactly as stored in Vaani, as
+`data/baseline/audio/<pair_id>.wav`, and hashed as stored. `pair_id` is `mai_`
+plus the first 16 hex characters of the SHA-256; `audio_path` is relative to
+`data/baseline/` (`audio/<pair_id>.wav`). Rows are sorted by `pair_id`. After
+writing, every audio file is checked against its hash, and the manifest's
+SHA-256 is printed.
+
+The pass streams the whole pool and saves progress every 1,000 records, so a
+stopped run continues where it left off when started again.
 
 ## Configuration
 
