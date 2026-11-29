@@ -4,6 +4,7 @@
     python -m vaani_pipeline pilot    --data-dir data
     python -m vaani_pipeline batches  --data-dir data   # resumes from checkpoint
     python -m vaani_pipeline manifest --data-dir data
+    python -m vaani_pipeline baseline --data-dir data   # baseline manifest
 
 Add ``--device cuda|mps|cpu`` to choose where LID and ASR run.
 """
@@ -66,6 +67,14 @@ def cmd_manifest(args):
     build_final_manifest(dataset, _paths(args))
 
 
+def cmd_baseline(args):
+    from .baseline import build_baseline_manifest
+    from .hub import load_vaani_dataset_undecoded
+
+    dataset = load_vaani_dataset_undecoded()
+    build_baseline_manifest(dataset, _paths(args))
+
+
 def cmd_run(args):
     from .batches import run_batches
     from .manifest import build_final_manifest
@@ -118,6 +127,11 @@ def build_parser():
     sub.add_parser("pilot", parents=[common], help="Process the first 500 records.").set_defaults(func=cmd_pilot)
     sub.add_parser("batches", parents=[common], help="Process the remaining records in resumable batches.").set_defaults(func=cmd_batches)
     sub.add_parser("manifest", parents=[common], help="Build pipeline_manifest_final.csv.").set_defaults(func=cmd_manifest)
+    sub.add_parser(
+        "baseline",
+        parents=[common],
+        help="Build baseline/baseline_pipeline_manifest.csv (no GPU needed).",
+    ).set_defaults(func=cmd_baseline)
 
     return parser
 

@@ -59,6 +59,13 @@ def resolve_device(requested: str):
     return requested
 
 
+def load_vaani_dataset_undecoded():
+    """The same stream, with audio left as the original file bytes."""
+    from datasets import Audio
+
+    return load_vaani_dataset().cast_column("audio", Audio(decode=False))
+
+
 def load_vaani_dataset():
     """Stream the Maithili train split of Vaani at the pinned revision."""
     from datasets import load_dataset
