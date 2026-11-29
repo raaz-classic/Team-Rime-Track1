@@ -1,13 +1,18 @@
 """Loading the Vaani dataset and the ASR/LID model from the Hugging Face Hub.
 
 Authentication uses the token from the ``HF_TOKEN`` environment variable or
-a saved ``huggingface-cli login``.
+a saved ``hf auth login``.
 """
 
 from __future__ import annotations
 
+import inspect
 import logging
+import os
 import sys
+
+import numpy as np
+import soundfile as sf
 
 from . import config
 from .errors import PipelineError
@@ -15,21 +20,43 @@ from .errors import PipelineError
 logger = logging.getLogger(__name__)
 
 
-def require_gpu() -> None:
-    """Stop unless a CUDA GPU is available."""
+def log_environment() -> None:
+    """Log the PyTorch build and the accelerators that are available."""
     import torch
 
     logger.info("PyTorch: %s", torch.__version__)
     logger.info("CUDA available: %s", torch.cuda.is_available())
 
-    if not torch.cuda.is_available():
-        raise PipelineError("GPU not detected. A CUDA GPU is required for LID and ASR.")
+    if torch.cuda.is_available():
+        logger.info("GPU: %s", torch.cuda.get_device_name(0))
+        logger.info(
+            "GPU memory: %s GB",
+            round(torch.cuda.get_device_properties(0).total_memory / 1024**3, 2),
+        )
 
-    logger.info("GPU: %s", torch.cuda.get_device_name(0))
-    logger.info(
-        "GPU memory: %s GB",
-        round(torch.cuda.get_device_properties(0).total_memory / 1024**3, 2),
-    )
+    mps = getattr(torch.backends, "mps", None)
+    logger.info("MPS available: %s", bool(mps and mps.is_available()))
+
+
+def resolve_device(requested: str):
+    """Check the requested device. Returns None for "auto" (library default)."""
+    import torch
+
+    if requested not in config.DEVICE_CHOICES:
+        raise PipelineError(f"Unknown device {requested!r}; choose one of {config.DEVICE_CHOICES}.")
+
+    if requested == "auto":
+        return None
+
+    if requested == "cuda" and not torch.cuda.is_available():
+        raise PipelineError("--device cuda was requested but no CUDA GPU is available.")
+
+    if requested == "mps":
+        mps = getattr(torch.backends, "mps", None)
+        if not (mps and mps.is_available()):
+            raise PipelineError("--device mps was requested but MPS is not available.")
+
+    return requested
 
 
 def load_vaani_dataset():
@@ -49,8 +76,11 @@ def load_vaani_dataset():
     return dataset
 
 
-def load_asr_model():
-    """Download Indic Transcribe Core and load it with its bundled code."""
+def load_asr_model(device=None):
+    """Download Indic Transcribe Core and load it with its bundled code.
+
+    ``device`` is None to let the library choose, or "cuda", "mps" or "cpu".
+    """
     from huggingface_hub import snapshot_download
 
     model_dir = snapshot_download(
@@ -64,7 +94,48 @@ def load_asr_model():
 
     from indic_transcribe import IndicTranscribe
 
-    asr = IndicTranscribe.from_pretrained(model_dir)
+    if device is None:
+        asr = IndicTranscribe.from_pretrained(model_dir)
+    else:
+        parameters = inspect.signature(IndicTranscribe.from_pretrained).parameters
+        if "device" not in parameters:
+            raise PipelineError(
+                "This model version chooses its device itself; run with --device auto."
+            )
+        asr = IndicTranscribe.from_pretrained(model_dir, device=device)
 
-    logger.info("Indic Transcribe Core loaded")
+        if not str(asr.device).startswith(device):
+            raise PipelineError(f"Model loaded on {asr.device}, not on the requested {device}.")
+
+    logger.info("Indic Transcribe Core loaded on %s", asr.device)
     return asr
+
+
+def check_model_runs(asr, temp_dir: str) -> None:
+    """Run LID and ASR once on a short test tone before processing starts.
+
+    Errors inside the pipeline reject a clip as ``processing_error``; this
+    check stops the run instead if the model cannot run on this device at all.
+    """
+    from .asr import transcribe_with_token_confidence
+
+    os.makedirs(temp_dir, exist_ok=True)
+    path = os.path.join(temp_dir, "model_check.wav")
+
+    sample_rate = 16000
+    t = np.arange(2 * sample_rate) / sample_rate
+    sf.write(path, (0.1 * np.sin(2 * np.pi * 440 * t)).astype(np.float32), sample_rate)
+
+    try:
+        asr.identify(path)
+        transcribe_with_token_confidence(asr, path)
+    except Exception as e:
+        raise PipelineError(
+            f"The model failed to run on {asr.device}: {e}. "
+            "Try another device with --device cpu."
+        ) from e
+    finally:
+        if os.path.exists(path):
+            os.remove(path)
+
+    logger.info("Model check passed on %s", asr.device)

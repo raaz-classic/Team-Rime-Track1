@@ -15,13 +15,27 @@ pip install -r requirements.txt
 export HF_TOKEN=<your Hugging Face token>   # needs access to ARTPARK-IISc/Vaani
 ```
 
-A CUDA GPU is required for the pilot and batch stages.
-
 ## Run
 
 ```bash
 python -m vaani_pipeline run --data-dir data
 ```
+
+### Device
+
+LID and ASR run on any device PyTorch supports. By default (`--device auto`)
+the model library chooses: a CUDA GPU when one is available, otherwise the CPU.
+To choose explicitly:
+
+```bash
+python -m vaani_pipeline run --data-dir data --device cpu    # or cuda, mps
+```
+
+Before processing starts, the pipeline runs the model once on a short test
+tone and stops with an error if the model cannot run on the chosen device.
+
+The model has 1.2B parameters (bf16 at inference). A GPU with at least 8 GB of
+memory is recommended; on CPU the pipeline works but is much slower.
 
 This runs three stages in order. Each can also be run on its own:
 
@@ -76,7 +90,8 @@ changes the output.
 
 ## Reproducibility
 
-Outputs depend on the dataset revision, the model revision, library versions
-and the GPU. Use the pinned versions in `requirements.txt` and a T4 GPU.
-Clips whose LID or token confidence lies very close to 0.85 can change
-decision under different hardware or library versions.
+The dataset revision and the model revision are pinned in `config.py`.
+Floating-point results can differ slightly between devices, GPU models and
+library versions. Most clips are unaffected, but a clip whose LID or token
+confidence lies very close to the 0.85 thresholds can change decision, so the
+manifest produced on different hardware may differ by a few rows.

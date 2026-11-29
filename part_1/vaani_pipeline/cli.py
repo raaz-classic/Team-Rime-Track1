@@ -4,6 +4,8 @@
     python -m vaani_pipeline pilot    --data-dir data
     python -m vaani_pipeline batches  --data-dir data   # resumes from checkpoint
     python -m vaani_pipeline manifest --data-dir data
+
+Add ``--device cuda|mps|cpu`` to choose where LID and ASR run.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ import argparse
 import logging
 import sys
 
+from . import config
 from .config import PipelinePaths
 from .errors import PipelineError
 
@@ -22,24 +25,37 @@ def _paths(args) -> PipelinePaths:
     return PipelinePaths.from_dirs(args.data_dir, args.batch_dir, args.temp_dir)
 
 
+def _load_dataset_and_model(args, paths: PipelinePaths):
+    from .hub import (
+        check_model_runs,
+        load_asr_model,
+        load_vaani_dataset,
+        log_environment,
+        resolve_device,
+    )
+
+    log_environment()
+    device = resolve_device(args.device)
+    dataset = load_vaani_dataset()
+    asr = load_asr_model(device)
+    check_model_runs(asr, paths.temp_dir)
+    return dataset, asr
+
+
 def cmd_pilot(args):
-    from .hub import load_asr_model, load_vaani_dataset, require_gpu
     from .pilot import run_pilot
 
-    require_gpu()
-    dataset = load_vaani_dataset()
-    asr = load_asr_model()
-    run_pilot(dataset, asr, _paths(args))
+    paths = _paths(args)
+    dataset, asr = _load_dataset_and_model(args, paths)
+    run_pilot(dataset, asr, paths)
 
 
 def cmd_batches(args):
     from .batches import run_batches
-    from .hub import load_asr_model, load_vaani_dataset, require_gpu
 
-    require_gpu()
-    dataset = load_vaani_dataset()
-    asr = load_asr_model()
-    run_batches(dataset, asr, _paths(args))
+    paths = _paths(args)
+    dataset, asr = _load_dataset_and_model(args, paths)
+    run_batches(dataset, asr, paths)
 
 
 def cmd_manifest(args):
@@ -52,15 +68,11 @@ def cmd_manifest(args):
 
 def cmd_run(args):
     from .batches import run_batches
-    from .hub import load_asr_model, load_vaani_dataset, require_gpu
     from .manifest import build_final_manifest
     from .pilot import pilot_exists, run_pilot
 
     paths = _paths(args)
-
-    require_gpu()
-    dataset = load_vaani_dataset()
-    asr = load_asr_model()
+    dataset, asr = _load_dataset_and_model(args, paths)
 
     if pilot_exists(paths):
         logger.info("Pilot output found, skipping pilot stage")
@@ -92,6 +104,12 @@ def build_parser():
         "--temp-dir",
         default=None,
         help="Directory for temporary WAV files (default: <data-dir>/tmp).",
+    )
+    common.add_argument(
+        "--device",
+        choices=config.DEVICE_CHOICES,
+        default=config.DEFAULT_DEVICE,
+        help="Device for LID and ASR (default: auto, CUDA when available).",
     )
     common.add_argument("--log-level", default="INFO")
 
