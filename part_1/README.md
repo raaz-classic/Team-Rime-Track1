@@ -1,0 +1,82 @@
+# Part 1: Maithili text–audio pipeline
+
+Turns the Maithili pool of [Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani)
+(revision `9e6ed4f94f7060e633cbc500480623ae7521522c`) into clean, aligned
+text–audio pairs for TTS training, and writes them as `pipeline_manifest_final.csv`.
+
+## Setup
+
+Run all commands from this directory (`part_1/`).
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export HF_TOKEN=<your Hugging Face token>   # needs access to ARTPARK-IISc/Vaani
+```
+
+A CUDA GPU is required for the pilot and batch stages.
+
+## Run
+
+```bash
+python -m vaani_pipeline run --data-dir data
+```
+
+This runs three stages in order. Each can also be run on its own:
+
+| Stage | Command | Reads | Writes |
+|---|---|---|---|
+| Pilot | `pilot` | Vaani records 0–499 | `pilot_manifest.csv`, `pilot_audit.csv`, `audio/` |
+| Batches | `batches` | Vaani records 500 onwards | `batches/batch_XXXX_manifest.csv`, `batches/batch_XXXX_audit.csv`, `batches/checkpoint.json`, `audio/` |
+| Manifest | `manifest` | pilot and batch CSVs, Vaani metadata | `pipeline_manifest_expanded.csv`, `excluded_existing_transcripts.csv`, `pipeline_manifest_relative_paths.csv`, `pipeline_manifest_final.csv` |
+
+The batch stage is resumable: after each batch of 500 records it saves the
+batch files and `checkpoint.json`. If the run stops, run `batches` (or `run`)
+again and it continues from the next unprocessed record.
+
+The manifest stage prints the SHA-256 of `pipeline_manifest_final.csv`.
+
+## What the pipeline does to each record
+
+Checks run in this order; a record is rejected at the first one it fails.
+
+1. Decode to mono float32.
+2. Duration between 5 and 30 seconds.
+3. Clipping ratio (samples with |x| ≥ 0.999) at most 0.0001.
+4. Silence ratio (20 ms frames with RMS < 1e-4) at most 0.05.
+5. Write the clip as WAV and hash it (SHA-256). Reject audio already seen.
+6. Language identification with Indic Transcribe Core: the top prediction
+   must be `mai` with confidence above 0.85.
+7. ASR in native mode (ITN on, greedy, up to 512 new tokens). The mean
+   per-token probability must be above 0.85 and the transcript non-empty.
+8. The most frequent word may make up at most 50% of the transcript.
+
+Accepted clips are saved as `audio/mai_<first 16 hex of hash>.wav`. Every
+record, accepted or not, gets an audit row with its measurements and the
+reason for rejection.
+
+## Building the final manifest
+
+1. Combine the pilot and batch manifests.
+2. Find the records whose Vaani metadata has `isTranscriptionAvailable = yes`,
+   and remove every accepted clip whose audio hash appears in the audits for
+   those records.
+3. Check that every audio file exists, and store `audio_path` relative to the
+   data directory (`audio/<pair_id>.wav`).
+4. Drop duplicate hashes and sort by `audio_sha256`.
+
+Columns: `pair_id`, `transcript`, `audio_path`, `audio_sha256`.
+
+## Configuration
+
+All thresholds, model settings and the dataset revision are in
+[`vaani_pipeline/config.py`](vaani_pipeline/config.py). Changing any of them
+changes the output.
+
+## Reproducibility
+
+Outputs depend on the dataset revision, the model revision, library versions
+and the GPU. Use the pinned versions in `requirements.txt` and a T4 GPU.
+Clips whose LID or token confidence lies very close to 0.85 can change
+decision under different hardware or library versions.

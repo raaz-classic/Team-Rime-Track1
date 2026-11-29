@@ -1,0 +1,11 @@
+# Pin these to the exact versions of the environment the manifest was built in
+# (`pip freeze`). CSV formatting and model outputs depend on them.
+torch
+transformers
+datasets>=4.0
+torchcodec
+huggingface_hub
+soundfile
+numpy
+pandas>=2,<3
+tqdm
