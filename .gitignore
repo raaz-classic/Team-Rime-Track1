@@ -1,0 +1,29 @@
+﻿# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Operating System & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large Model Checkpoints (>100MB)
+# Note: Small LoRA adapter weights (<50MB, e.g. adapter_model.safetensors) are allowed
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+!models/**/adapter_model.safetensors
+!models/**/adapter_config.json
+
+# Bulk Raw Datasets & Large Archives
+*.tar
+*.tar.gz
+*.zip
+*.7z
+data/raw/

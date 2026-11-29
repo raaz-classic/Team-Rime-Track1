@@ -1,0 +1,12 @@
+﻿torch
+torchaudio
+numpy
+scipy
+pandas
+transformers
+huggingface-hub
+safetensors
+soundfile
+librosa
+jiwer
+tqdm
