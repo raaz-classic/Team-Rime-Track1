@@ -15,6 +15,23 @@ pip install -r requirements.txt
 export HF_TOKEN=<your Hugging Face token>   # needs access to ARTPARK-IISc/Vaani
 ```
 
+Audio decoding uses torchcodec, which needs a **shared** FFmpeg build,
+version 4–8, on `PATH`. `torchcodec` is pinned to the release that matches
+the pinned PyTorch; a newer torchcodec does not work with it.
+
+- Linux: `apt install ffmpeg`. macOS: `brew install ffmpeg@8`.
+- Windows: download a shared build of FFmpeg 8 (for example
+  `ffmpeg-8.x-full_build-shared`), then add its `bin` folder to `PATH` in the
+  terminal you run the pipeline from:
+
+  ```powershell
+  $env:PATH = "C:\path\to\ffmpeg-8.x-full_build-shared\bin;$env:PATH"
+  ```
+
+Before processing, the pilot and batch stages decode one record and run the
+model once, and stop with an error if either fails. The baseline stage does
+not decode audio and needs neither FFmpeg nor PyTorch.
+
 ## Run
 
 ```bash

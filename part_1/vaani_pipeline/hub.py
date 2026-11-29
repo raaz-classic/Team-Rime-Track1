@@ -118,6 +118,33 @@ def load_asr_model(device=None):
     return asr
 
 
+def check_audio_decoding(dataset) -> None:
+    """Decode the first record before processing starts.
+
+    Errors inside the pipeline reject a clip as ``processing_error``; this
+    check stops the run instead if audio cannot be decoded at all, for example
+    when torchcodec or FFmpeg is missing or mismatched.
+    """
+    from .audio import decode_audio
+
+    row = next(iter(dataset), None)
+    if row is None:
+        raise PipelineError("The dataset stream returned no records.")
+
+    try:
+        _, sample_rate, metadata = decode_audio(row)
+    except Exception as e:
+        raise PipelineError(
+            f"Audio decoding failed: {e}. Check that torchcodec matches the installed "
+            "PyTorch version (see requirements.txt) and that a shared FFmpeg build "
+            "(version 4-8) is installed and on PATH."
+        ) from e
+
+    logger.info(
+        "Audio decoding check passed (%d Hz, %.2f s)", sample_rate, metadata["duration"]
+    )
+
+
 def check_model_runs(asr, temp_dir: str) -> None:
     """Run LID and ASR once on a short test tone before processing starts.
 

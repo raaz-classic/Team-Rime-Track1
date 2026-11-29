@@ -28,6 +28,7 @@ def _paths(args) -> PipelinePaths:
 
 def _load_dataset_and_model(args, paths: PipelinePaths):
     from .hub import (
+        check_audio_decoding,
         check_model_runs,
         load_asr_model,
         load_vaani_dataset,
@@ -38,6 +39,7 @@ def _load_dataset_and_model(args, paths: PipelinePaths):
     log_environment()
     device = resolve_device(args.device)
     dataset = load_vaani_dataset()
+    check_audio_decoding(dataset)
     asr = load_asr_model(device)
     check_model_runs(asr, paths.temp_dir)
     return dataset, asr
