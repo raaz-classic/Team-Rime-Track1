@@ -1,0 +1,22 @@
+diff --git a/Inference/ai4bharat/IndicLID.py b/Inference/ai4bharat/IndicLID.py
+index 70556d3..6e68db3 100644
+--- a/Inference/ai4bharat/IndicLID.py
++++ b/Inference/ai4bharat/IndicLID.py
+@@ -267,10 +267,13 @@ class IndicLID():
+                     
+                 word_embeddings = word_embeddings.to(self.device)
+             
+-                batch_outputs = self.IndicLID_BERT(word_embeddings['input_ids'], 
+-                            token_type_ids=word_embeddings['token_type_ids'], 
+-                            attention_mask=word_embeddings['attention_mask']
+-                            )
++                model_inputs = {
++                    'input_ids': word_embeddings['input_ids'],
++                    'attention_mask': word_embeddings['attention_mask'],
++                }
++                if 'token_type_ids' in word_embeddings:
++                    model_inputs['token_type_ids'] = word_embeddings['token_type_ids']
++                batch_outputs = self.IndicLID_BERT(**model_inputs)
+                 
+ 
+                 _, batch_predicted = torch.max(batch_outputs.logits, 1)

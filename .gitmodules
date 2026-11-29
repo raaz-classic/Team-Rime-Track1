@@ -1,0 +1,10 @@
+[submodule "part_2/svara-eval/third_party/indic-text-normalization"]
+	path = part_2/svara-eval/third_party/indic-text-normalization
+	url = https://github.com/Kenpath/indic-text-normalization.git
+[submodule "part_2/svara-eval/third_party/IndicLID"]
+	path = part_2/svara-eval/third_party/IndicLID
+	url = https://github.com/AI4Bharat/IndicLID.git
+[submodule "part_2/svara-eval/third_party/NeMo"]
+	path = part_2/svara-eval/third_party/NeMo
+	url = https://github.com/AI4Bharat/NeMo.git
+	branch = nemo-v2
