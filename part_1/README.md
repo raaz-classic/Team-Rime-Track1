@@ -15,6 +15,14 @@ pip install -r requirements.txt
 export HF_TOKEN=<your Hugging Face token>   # needs access to ARTPARK-IISc/Vaani
 ```
 
+For a GPU, install the CUDA build of PyTorch first, then the rest. For
+example, for CUDA 12.8:
+
+```bash
+pip install "torch>=2.11,<2.12" "torchaudio>=2.11,<2.12" --index-url https://download.pytorch.org/whl/cu128
+pip install -r requirements.txt
+```
+
 Audio decoding uses torchcodec, which needs a **shared** FFmpeg build,
 version 4–8, on `PATH`. `torchcodec` is pinned to the release that matches
 the pinned PyTorch; a newer torchcodec does not work with it.
