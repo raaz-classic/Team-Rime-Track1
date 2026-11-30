@@ -8,16 +8,19 @@ text–audio pairs for TTS training, and writes them as `pipeline_manifest_final
 
 You need:
 
-- **Python 3.12 or 3.13.**
+- **Python 3.11** (the reference run used 3.11.9). The pinned packages are
+  the exact versions of that run; some of them (e.g. pandas 2.2.2) have no
+  builds for Python 3.13.
 - **FFmpeg 4–8, as a shared build.** torchcodec decodes Vaani's audio through
-  it. FFmpeg 9 does **not** work.
+  it. FFmpeg 9 does **not** work. The reference run used FFmpeg 8.0.1.
 - **A Hugging Face account** with access to the dataset and the model (step 1).
 - For the pilot and batch stages, ideally an **NVIDIA GPU** with 8 GB or more.
   They also run on CPU or Apple Silicon, much more slowly (see [Device](#device)).
 
-All versions in `requirements.txt` are pinned and were installed and tested
-together. Install exactly those; in particular torch, torchaudio and
-torchcodec must match each other.
+Every package in `requirements.txt`, including indirect dependencies, is
+pinned to the exact version used for the reference run. Install exactly
+those, so every machine runs the same code; in particular torch, torchaudio
+and torchcodec must match each other.
 
 Run every command from this directory (`part_1/`).
 
@@ -33,10 +36,10 @@ Run every command from this directory (`part_1/`).
 ### 2a. Linux
 
 ```bash
-sudo apt install ffmpeg python3.12-venv      # Ubuntu/Debian; FFmpeg must be 4–8
+sudo apt install ffmpeg python3.11-venv      # Ubuntu/Debian; FFmpeg must be 4–8
 ffmpeg -version | head -1                    # check the version
 
-python3.12 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
@@ -66,10 +69,10 @@ pipeline from that conda environment.
 macOS has no CUDA; the model runs on the CPU or on Apple Silicon (`--device mps`).
 
 ```bash
-brew install python@3.13 ffmpeg@8
+brew install python@3.11 ffmpeg@8
 export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"
 
-python3.13 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
@@ -82,16 +85,18 @@ torchcodec cannot use. `ffmpeg@8` is not linked into the system path, so
 
 ### 2c. Windows (PowerShell)
 
-1. Install Python 3.12 or 3.13 from python.org.
+1. Install Python 3.11 from python.org.
 2. Download a **shared** FFmpeg 8 build, for example
-   `ffmpeg-8.x-full_build-shared.7z` from gyan.dev or
+   `ffmpeg-8.0.1-full_build-shared.7z` from
+   https://github.com/GyanD/codexffmpeg/releases/tag/8.0.1 (gyan.dev's own
+   "release" link now serves FFmpeg 9, which does not work) or
    `ffmpeg-n8.x-latest-win64-gpl-shared.zip` from BtbN on GitHub. Unpack it
    anywhere outside this repository.
 
 ```powershell
 $env:PATH = "C:\path\to\ffmpeg-8.x-full_build-shared\bin;$env:PATH"
 
-py -3.12 -m venv .venv
+py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1        # if blocked: Set-ExecutionPolicy -Scope Process Bypass
 python -m pip install --upgrade pip
 ```
@@ -251,8 +256,10 @@ changes the output.
 
 ## Reproducibility
 
-The dataset revision and the model revision are pinned in `config.py`.
-Floating-point results can differ slightly between devices, GPU models and
-library versions. Most clips are unaffected, but a clip whose LID or token
+The dataset revision and the model revision are pinned in `config.py`, and
+every Python package is pinned in `requirements.txt`. With the same Python,
+package and FFmpeg versions, the only remaining source of difference is
+floating-point results, which can differ slightly between devices and GPU
+models. Most clips are unaffected, but a clip whose LID or token
 confidence lies very close to the 0.85 thresholds can change decision, so the
 manifest produced on different hardware may differ by a few rows.
