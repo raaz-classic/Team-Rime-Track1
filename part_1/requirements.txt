@@ -1,10 +1,12 @@
 # CSV formatting and model outputs depend on these versions.
 #
-# torchcodec must match torch (0.11 <-> 2.11). torchcodec does not declare
-# this itself, so an unpinned install picks a newer, incompatible release.
-# Install the CUDA build of torch from https://pytorch.org first if needed;
-# it satisfies this pin.
+# torchaudio and torchcodec must match torch (2.11 <-> 2.11, 0.11 <-> 2.11).
+# Neither declares this itself, so an unpinned install picks a newer,
+# incompatible release. Install the CUDA build of torch and torchaudio from
+# https://pytorch.org first if needed; it satisfies these pins.
 torch>=2.11,<2.12
+# Imported by the Indic Transcribe Core model code (feature extraction).
+torchaudio>=2.11,<2.12
 torchcodec==0.11.1
 transformers
 datasets>=4.0
