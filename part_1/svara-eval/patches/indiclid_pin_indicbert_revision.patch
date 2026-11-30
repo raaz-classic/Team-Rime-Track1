@@ -1,0 +1,13 @@
+diff --git a/Inference/ai4bharat/IndicLID.py b/Inference/ai4bharat/IndicLID.py
+index 70556d3..e1a3605 100644
+--- a/Inference/ai4bharat/IndicLID.py
++++ b/Inference/ai4bharat/IndicLID.py
+@@ -69,7 +69,7 @@ class IndicLID():
+         self.IndicLID_FTR = fasttext.load_model(self.IndicLID_FTR_path)
+         self.IndicLID_BERT = torch.load(self.IndicLID_BERT_path, map_location = self.device, weights_only=False)
+         self.IndicLID_BERT.eval()
+-        self.IndicLID_BERT_tokenizer = AutoTokenizer.from_pretrained("ai4bharat/IndicBERTv2-MLM-only")
++        self.IndicLID_BERT_tokenizer = AutoTokenizer.from_pretrained("ai4bharat/IndicBERTv2-MLM-only", revision="8598f13fe52443bc3fc054fcd665944560145b5c")
+         
+         self.input_threshold = input_threshold
+         self.model_threshold = roman_lid_threshold
