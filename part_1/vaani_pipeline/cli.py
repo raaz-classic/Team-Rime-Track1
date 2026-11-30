@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 
 from . import config
@@ -151,9 +152,27 @@ def main(argv=None):
     except PipelineError as e:
         logger.error("%s", e)
         return 1
+    except KeyboardInterrupt:
+        logger.warning("Stopped. Completed batches and checkpoints are saved; run the same command to resume.")
+        return 130
 
     return 0
 
 
+def exit_now(code: int) -> None:
+    """Flush output and end the process immediately.
+
+    A Vaani stream that was read only partly (the decoding check, the pilot's
+    first 500 records, or a stop with Ctrl+C) leaves an open remote file.
+    During normal interpreter shutdown the datasets library retries reading
+    it and the process never exits. Every output file is written atomically
+    and closed before this point, so skipping that shutdown loses nothing.
+    """
+    logging.shutdown()
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    exit_now(main())

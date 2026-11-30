@@ -6,39 +6,131 @@ text–audio pairs for TTS training, and writes them as `pipeline_manifest_final
 
 ## Setup
 
-Run all commands from this directory (`part_1/`).
+You need:
+
+- **Python 3.12 or 3.13.**
+- **FFmpeg 4–8, as a shared build.** torchcodec decodes Vaani's audio through
+  it. FFmpeg 9 does **not** work.
+- **A Hugging Face account** with access to the dataset and the model (step 1).
+- For the pilot and batch stages, ideally an **NVIDIA GPU** with 8 GB or more.
+  They also run on CPU or Apple Silicon, much more slowly (see [Device](#device)).
+
+All versions in `requirements.txt` are pinned and were installed and tested
+together. Install exactly those; in particular torch, torchaudio and
+torchcodec must match each other.
+
+Run every command from this directory (`part_1/`).
+
+### 1. Hugging Face access (all systems)
+
+1. Sign in at huggingface.co and accept the access terms on both pages:
+   [ARTPARK-IISc/Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) and
+   [bodhan-ai/indic-transcribe-core](https://huggingface.co/bodhan-ai/indic-transcribe-core).
+2. Create a **read** token under Settings → Access Tokens.
+3. Set it in your terminal (shown per system below), or run `hf auth login`
+   once after installing.
+
+### 2a. Linux
 
 ```bash
-python -m venv .venv
+sudo apt install ffmpeg python3.12-venv      # Ubuntu/Debian; FFmpeg must be 4–8
+ffmpeg -version | head -1                    # check the version
+
+python3.12 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-export HF_TOKEN=<your Hugging Face token>   # needs access to ARTPARK-IISc/Vaani
+python -m pip install --upgrade pip
 ```
 
-For a GPU, install the CUDA build of PyTorch first, then the rest. For
-example, for CUDA 12.8:
+With an NVIDIA GPU, install the CUDA build of torch and torchaudio first.
+Check the highest CUDA version your driver supports with `nvidia-smi`
+("CUDA Version"), then pick the matching index: `cu130` (13.0+), `cu128`
+(12.8+) or `cu126` (12.6+).
 
 ```bash
-pip install "torch>=2.11,<2.12" "torchaudio>=2.11,<2.12" --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt
+pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 ```
 
-Audio decoding uses torchcodec, which needs a **shared** FFmpeg build,
-version 4–8, on `PATH`. `torchcodec` is pinned to the release that matches
-the pinned PyTorch; a newer torchcodec does not work with it.
+Then, with or without a GPU:
 
-- Linux: `apt install ffmpeg`. macOS: `brew install ffmpeg@8`.
-- Windows: download a shared build of FFmpeg 8 (for example
-  `ffmpeg-8.x-full_build-shared`), then add its `bin` folder to `PATH` in the
-  terminal you run the pipeline from:
+```bash
+pip install -r requirements.txt
+export HF_TOKEN=hf_...
+```
 
-  ```powershell
-  $env:PATH = "C:\path\to\ffmpeg-8.x-full_build-shared\bin;$env:PATH"
-  ```
+If your distribution only offers FFmpeg 9 or newer, install FFmpeg 8 from
+conda-forge (`conda install -c conda-forge "ffmpeg>=4,<9"`) and run the
+pipeline from that conda environment.
 
-Before processing, the pilot and batch stages decode one record and run the
-model once, and stop with an error if either fails. The baseline stage does
-not decode audio and needs neither FFmpeg nor PyTorch.
+### 2b. macOS
+
+macOS has no CUDA; the model runs on the CPU or on Apple Silicon (`--device mps`).
+
+```bash
+brew install python@3.13 ffmpeg@8
+export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"
+
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+export HF_TOKEN=hf_...
+```
+
+Use `ffmpeg@8`, not `ffmpeg`: Homebrew's `ffmpeg` is version 9, which
+torchcodec cannot use. `ffmpeg@8` is not linked into the system path, so
+`DYLD_FALLBACK_LIBRARY_PATH` tells torchcodec where it is.
+
+### 2c. Windows (PowerShell)
+
+1. Install Python 3.12 or 3.13 from python.org.
+2. Download a **shared** FFmpeg 8 build, for example
+   `ffmpeg-8.x-full_build-shared.7z` from gyan.dev or
+   `ffmpeg-n8.x-latest-win64-gpl-shared.zip` from BtbN on GitHub. Unpack it
+   anywhere outside this repository.
+
+```powershell
+$env:PATH = "C:\path\to\ffmpeg-8.x-full_build-shared\bin;$env:PATH"
+
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1        # if blocked: Set-ExecutionPolicy -Scope Process Bypass
+python -m pip install --upgrade pip
+```
+
+With an NVIDIA GPU, install the CUDA build of torch and torchaudio first (pick
+`cu130`, `cu128` or `cu126` from `nvidia-smi` as on Linux):
+
+```powershell
+pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+```
+
+Then:
+
+```powershell
+pip install -r requirements.txt
+$env:HF_TOKEN = "hf_..."
+```
+
+### Every new terminal
+
+Activate the environment and set the variables again before running anything:
+
+- Linux: `source .venv/bin/activate` and `export HF_TOKEN=...`
+- macOS: the same, plus `export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"`
+- Windows: `.venv\Scripts\Activate.ps1`, `$env:HF_TOKEN = "..."` and the
+  FFmpeg `$env:PATH` line
+
+### 3. Check the installation
+
+```bash
+python -c "import torch, torchaudio, torchcodec, transformers, sentencepiece, datasets; print('torch', torch.__version__, '| CUDA:', torch.cuda.is_available())"
+python -m vaani_pipeline --help
+```
+
+On a GPU machine the first line should print `CUDA: True`.
+
+The pilot and batch stages also check themselves before processing: they
+decode one Vaani record and run the model once, and stop with an error
+message if either fails (for example a missing or wrong FFmpeg version).
 
 ## Run
 
@@ -75,8 +167,19 @@ python -m vaani_pipeline run --data-dir data --device cpu    # or cuda, mps
 Before processing starts, the pipeline runs the model once on a short test
 tone and stops with an error if the model cannot run on the chosen device.
 
-The model has 1.2B parameters (bf16 at inference). A GPU with at least 8 GB of
-memory is recommended; on CPU the pipeline works but is much slower.
+The model has 1.2B parameters. On CUDA it runs in bf16; on CPU and MPS it runs
+in float32, which needs about 5 GB of memory for the weights alone. A GPU with
+at least 8 GB of memory is recommended; on CPU the pipeline works but is much
+slower.
+
+Because CUDA uses bf16 and CPU/MPS use float32, results from a GPU and from a
+CPU or Mac differ slightly more than results from two different GPUs.
+
+### Stopping and resuming
+
+Press Ctrl+C at any time. The pipeline stops within a second; completed
+batches and `checkpoint.json` (or the baseline's progress file) are kept, and
+running the same command again continues from there.
 
 ## What the pipeline does to each record
 
