@@ -1,0 +1,11 @@
+# Large artifacts: fetched/copied separately (see README)
+models/**
+!models/**/
+!models/**/.gitkeep
+output/
+__pycache__/
+*.pyc
+.env
+# Input data (sentence files, reference audio) is not committed; put it here locally
+data/**
+!data/.gitkeep

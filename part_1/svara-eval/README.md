@@ -1,0 +1,381 @@
+# svara-eval
+
+Evaluates a Svara TTS model. For every sentence in a text file it:
+
+1. synthesizes speech in the voice of a reference recording (voice cloning),
+2. transcribes the generated audio with an ASR model and computes the **CER**
+   (character error rate) against the input sentence,
+3. computes **speaker similarity** between the generated audio and the reference
+   with WavLM (cosine similarity of speaker embeddings, 1.0 = identical).
+
+Supported evaluation languages: **English, Hindi, Tamil** (ASR: Whisper large-v3) and
+**Maithili** (ASR: AI4Bharat IndicConformer).
+
+A second script, `compare_two_models.py`, runs two models on the same sentences in all
+four languages and reports both metrics side by side (see
+[Compare two models](#compare-two-models)).
+
+Every model used, with its exact version and SHA-256, is listed in
+[`models.freeze.txt`](models.freeze.txt).
+
+---
+
+## Requirements
+
+| | |
+|---|---|
+| OS | Linux (tested on Ubuntu with Python 3.10) |
+| GPU | NVIDIA GPU with ≥ 16 GB memory recommended (tested on RTX A4000 16 GB). CPU works but is very slow. |
+| Disk | ~25 GB: 8.8 GB model weights, ~10 GB Hugging Face cache, conda envs (+13 GB for the two comparison checkpoints) |
+| Software | `git`, `conda` (Miniconda/Miniforge), `ffmpeg` |
+
+The code runs in **three separate conda environments**, because their dependencies
+conflict:
+
+| Env | Used for | Key packages |
+|---|---|---|
+| `tts` | main script: TTS, Whisper, WavLM, IndicLID | torch, transformers, peft, snac, fasttext |
+| `asr_indicconformer` | Maithili ASR (called as a subprocess) | NeMo (AI4Bharat fork) |
+| `indic_tn` | text normalization, `--normalize` (subprocess) | pynini / openfst |
+
+You only ever activate `tts`; the script finds the other two by name.
+
+---
+
+## Setup (step by step)
+
+All commands below are run from `part_1/svara-eval` unless stated otherwise.
+
+### Step 1: Clone the repository with its submodules
+
+```bash
+git clone --recurse-submodules https://github.com/purves930-wq/Team-Rime-Track1.git
+cd Team-Rime-Track1
+git checkout feature/part-2-tts      # until this branch is merged into main
+git submodule update --init --recursive
+cd part_1/svara-eval
+```
+
+### Step 2: Prepare the third-party code
+
+```bash
+bash scripts/setup_third_party.sh
+```
+
+This fetches the pinned versions of NeMo, IndicLID and indic-text-normalization
+(git submodules), applies the local IndicLID patches from `patches/` (a fix for newer
+transformers, and pinning the IndicBERT tokenizer to an exact revision), and links
+IndicLID to its model folder. Safe to re-run.
+
+### Step 3: Create the three conda environments
+
+```bash
+conda env create -f envs/tts.full.yml
+conda env create -f envs/asr_indicconformer.full.yml   # installs NeMo from third_party/NeMo
+conda env create -f envs/indic_tn.full.yml
+```
+
+These files are exact snapshots of the working environments (`envs/*.freeze.txt`
+are the matching `pip freeze` lists). PyTorch in them is built for **CUDA 13.0**.
+If your NVIDIA driver is older, install a matching PyTorch build into the `tts` and
+`asr_indicconformer` envs afterwards (see https://pytorch.org/get-started/locally/).
+
+### Step 4: Download the model weights
+
+```bash
+conda activate tts
+python scripts/setup_models.py
+```
+
+This downloads the weights (8.8 GB) from the team Google Drive folder into `models/`
+and checks every file against `scripts/models.sha256`. Only files that are missing or
+corrupt are downloaded, so you can re-run it after an interrupted download.
+
+To also get the two checkpoints used by `compare_two_models.py` (`merged_model`,
+`merged_model_small`, +13 GB, checked against `scripts/models_compare.sha256`):
+
+```bash
+python scripts/setup_models.py --with-compare
+```
+
+If the download fails (Google limits downloads of large files per day), download the
+Drive folder in a browser instead, unzip it, and run:
+
+```bash
+python scripts/setup_models.py --from-dir ~/Downloads/models
+```
+
+To check the weights without changing anything: `python scripts/setup_models.py --verify-only`.
+
+Resulting layout:
+
+```
+models/
+├── indiclid/indiclid-ftn/model_baseline_roman.bin
+├── indiclid/indiclid-ftr/model_baseline_roman.bin
+├── indiclid/indiclid-bert/basline_nn_simple.pt
+├── indicconformer_stt_mai_hybrid_rnnt_large.nemo
+└── svara_checkpoints/
+    ├── after_004000/                      fine-tuned Svara model (default)
+    ├── merged_model/                      only with --with-compare
+    └── merged_model_small/                only with --with-compare
+```
+
+The remaining models (`kenpath/svara-tts-v1`, `hubertsiuzdak/snac_24khz`,
+`openai/whisper-large-v3`, `microsoft/wavlm-base-plus-sv`,
+`ai4bharat/IndicBERTv2-MLM-only`) download automatically from Hugging Face on the
+first run (~10 GB, cached in `~/.cache/huggingface`). They are loaded at fixed
+commits, not the latest version (see [Model versions](#model-versions)).
+
+### Step 5: Check the setup
+
+```bash
+conda activate tts
+python scripts/check_setup.py --model-path models/svara_checkpoints/after_004000
+```
+
+Every line should read `[OK  ]`; `[WARN]` lines are optional items. The last line
+says `All required checks passed.` A `[FAIL]` line names what is missing.
+
+### Step 6: Add your input data
+
+Input data is not stored in git. Put your files in `data/` (ignored by git):
+
+```
+data/
+├── sentences/      text files, one sentence per line (see "Input text file" below)
+└── speakers/       reference recordings to clone (wav/mp3, a few seconds of clean speech)
+```
+
+The commands below use these names as examples; replace them with your own files.
+
+---
+
+## Usage
+
+### Run an evaluation
+
+```bash
+conda activate tts
+bash scripts/run_eval.sh \
+  --text-file data/sentences/hindi_10.txt \
+  --reference-audio data/speakers/ref_spk_hindi.wav \
+  --language Hindi
+```
+
+More examples:
+
+```bash
+# English
+bash scripts/run_eval.sh --text-file data/sentences/english.txt \
+  --reference-audio data/speakers/spk2_en.wav --language English
+
+# Tamil
+bash scripts/run_eval.sh --text-file data/sentences/tamil_10.txt \
+  --reference-audio data/speakers/ref_spk_tamil.wav --language Tamil
+
+# Maithili, with number/symbol normalization before synthesis
+bash scripts/run_eval.sh --text-file data/sentences/maithili.txt \
+  --reference-audio data/speakers/ref_spk_hindi.wav --language Maithili --normalize
+
+# Mixed-language file: omit --language, each line is detected separately
+bash scripts/run_eval.sh --text-file data/sentences/mixedcode.txt \
+  --reference-audio data/speakers/ref_spk_hindi.wav
+
+# Evaluate a different model or adapter, into a named output folder
+MODEL_PATH=/path/to/model_or_lora_adapter OUTPUT_DIR=output/my_run \
+  bash scripts/run_eval.sh --text-file ... --reference-audio ...
+```
+
+`run_eval.sh` runs a quick setup check, then
+`src/svara_eval/evaluate_tts_cer_similarity.py`. Any flag below is passed through.
+
+### Input text file
+
+One sentence per line (UTF-8). Empty lines are skipped. A line may be a quoted
+CSV field (`"text, with commas"`).
+
+### Options
+
+| Variable / flag | Default | Meaning |
+|---|---|---|
+| `MODEL_PATH` (env var) | `models/svara_checkpoints/after_004000` | Full model folder, or a LoRA adapter folder (has `adapter_config.json`; applied on top of `--base-model`) |
+| `OUTPUT_DIR` (env var) | `output/run_<timestamp>` | Where audio and scores are written |
+| `--text-file` | required | Sentences to synthesize |
+| `--reference-audio` | required | Voice to clone (wav/mp3; first 6 s are used) |
+| `--language` | auto-detect | `English`, `Hindi`, `Tamil` or `Maithili` for scoring. Omit it to detect per line |
+| `--reference-transcript` | auto (ASR) | Transcript of the reference audio. If omitted, it is transcribed automatically |
+| `--normalize` | off | Expand numbers, dates, symbols into words before synthesis (Indic TN) |
+| `--gender` | `Female` | Voice gender prompt |
+| `--temperature` / `--top-p` | `0.7` / `0.95` | Sampling settings |
+| `--max-retries` | `2` | Regenerate outputs that are too short or repetitive |
+| `--seed` | `2026` | Base seed (results are reproducible for the same seed) |
+| `--device` | auto | `cuda`, `cpu` or `mps` |
+
+Full list: `python src/svara_eval/evaluate_tts_cer_similarity.py --help`.
+
+### Output
+
+```
+<OUTPUT_DIR>/
+├── audio/<language>/0001.wav ...   generated speech, 24 kHz
+├── sentence_scores.csv             one row per sentence
+└── summary.csv                     one row for the whole run
+```
+
+- `sentence_scores.csv`: `sentence`, `hypothesis` (ASR transcript), `character_errors`,
+  `cer`, `wavlm_similarity`, `audio_path`.
+- `summary.csv`: `corpus_cer` (total errors / total characters),
+  `average_sentence_cer`, `average_wavlm_similarity`.
+
+Lower CER is better; higher similarity is better.
+
+**Note on `--normalize`:** CER is computed against the sentence as written in the text
+file, not the normalized text. If a sentence contains digits (e.g. "25"), the model
+says the words ("पच्चीस") and CER counts that as errors. For a fair CER, write
+numbers as words in the text file or compare runs with the same setting.
+
+---
+
+## Compare two models
+
+`compare_two_models.py` synthesizes the same sentences with two models (N per
+language: English, Hindi, Tamil, Maithili, default 20) in the voice of one reference
+recording, and scores both with the same CER and WavLM similarity.
+
+Each model runs in one of two modes:
+
+| Mode | Reference transcript | Text normalization | Reference audio cleanup | Two leading spaces |
+|---|---|---|---|---|
+| `full` | yes (automatic, or `--reference-transcript`) | yes (`--no-normalize` turns it off) | yes | yes |
+| `pure` | no | no | no | no |
+
+Defaults: model A = `models/svara_checkpoints/merged_model` in `full` mode, model B =
+`models/svara_checkpoints/merged_model_small` in `pure` mode (the original comparison).
+Get both with `python scripts/setup_models.py --with-compare`.
+
+Inputs:
+
+- `data/sentences/tts_test_sentences.csv` with columns `id,language,sentence` and rows
+  for `english`, `hindi`, `tamil` (at least N each);
+- `data/sentences/maithili_subset.txt` with one Maithili sentence per line (at least N).
+  Lines of the form `<anything>|<sentence>` also work; only the text after `|` is used.
+
+Run:
+
+```bash
+conda activate tts
+bash scripts/run_compare.sh --reference-audio data/speakers/ref_spk_tamil.wav
+
+# other models, modes, or sentence count
+MODEL_A=models/svara_checkpoints/after_004000 MODEL_B=/path/to/other_model \
+  bash scripts/run_compare.sh --reference-audio data/speakers/ref_spk_tamil.wav \
+  --label-a after_004000 --label-b other --mode-b full --sentences-per-language 10
+```
+
+Output in `OUTPUT_DIR` (default `output/compare_<timestamp>`):
+
+```
+audio/<label>/<language>/<id>.wav    generated speech per model
+sentence_scores.csv                  one row per sentence and model: transcription, CER, similarity
+comparison_summary.csv               average similarity and CER per model and language, plus Overall
+```
+
+All flags: `python src/svara_eval/compare_two_models.py --help`. Generation is seeded
+(`--seed`, default 2026), so a rerun with the same settings gives the same audio on the
+same hardware.
+
+---
+
+## Model versions
+
+[`models.freeze.txt`](models.freeze.txt) lists every model checkpoint with its exact
+version and SHA-256:
+
+- the checkpoints from the Drive folder (Svara checkpoints, IndicConformer, IndicLID), with
+  the path `setup_models.py` puts them at. `setup_models.py` checks the same hashes
+  (`scripts/models.sha256`, `scripts/models_compare.sha256`);
+- the public Hugging Face models, with the commit (`Revision`) the code loads and the
+  hash of each weight file. The commits are pinned in `HF_REVISIONS` in
+  `src/svara_eval/eval_config.py`. The IndicBERT tokenizer inside IndicLID is pinned by
+  `patches/indiclid_pin_indicbert_revision.patch`.
+
+After changing a checkpoint or a pinned revision, regenerate and check the file:
+
+```bash
+python scripts/write_models_freeze.py          # rewrite models.freeze.txt
+python scripts/write_models_freeze.py --check  # exit 1 if it is out of date
+```
+
+To load the latest Hugging Face versions instead of the pinned commits, set
+`SVARA_HF_UNPINNED=1` (results may then differ from the freeze file).
+
+---
+
+## Configuration
+
+All paths are resolved in `src/svara_eval/eval_config.py`: an environment variable
+wins, otherwise the default inside this folder is used. To override anything, copy
+`.env.example` to `.env` and edit it; `run_eval.sh` loads it automatically. Typical
+reasons:
+
+- your conda envs have other names → `SVARA_ASR_ENV=...`, `SVARA_TN_ENV=...`
+- conda is installed somewhere unusual → `SVARA_ASR_PYTHON=/path/to/python`, `SVARA_TN_PYTHON=...`
+- a Hugging Face repo needs a login → `HF_TOKEN=...`
+
+---
+
+## Folder layout
+
+```
+models.freeze.txt                  exact version + SHA-256 of every model used
+src/svara_eval/
+  evaluate_tts_cer_similarity.py   main script
+  compare_two_models.py            compare two models (4 languages)
+  svara_tts_inference.py           Svara model loading, voice cloning, ASR routing
+  wavlm_speaker_similarity.py      speaker embeddings
+  indic_tn_normalizer.py           bridge to the indic_tn env
+  asr/inference_maithili.py        IndicConformer runner (asr_indicconformer env)
+  eval_config.py                   all paths and env-var overrides
+scripts/
+  setup_third_party.sh             Step 2
+  setup_models.py                  Step 4
+  models.sha256                    checksums of the default weights
+  models_compare.sha256            checksums of the two comparison checkpoints
+  check_setup.py                   Step 5
+  run_eval.sh                      run an evaluation
+  run_compare.sh                   run a two-model comparison
+  write_models_freeze.py           regenerate models.freeze.txt
+third_party/                       pinned git submodules
+  NeMo/                            AI4Bharat/NeMo @ 8dce88cf8 (branch nemo-v2)
+  IndicLID/                        AI4Bharat/IndicLID @ e4bfe42 (+ patches/)
+  indic-text-normalization/        Kenpath/indic-text-normalization @ 00bc016
+patches/                           local fixes applied on top of submodules
+envs/                              conda env files
+models/                            weights (not in git, Step 4)
+data/                              your input files (not in git, Step 6)
+output/                            results (not in git)
+```
+
+---
+
+## Troubleshooting
+
+- **`Download failed ... status code 401/403`** in Step 4: the Drive folder must be
+  shared as "Anyone with the link". **`Too many users have viewed or downloaded`**: the
+  daily quota was hit; re-run later or use `--from-dir` (see Step 4).
+  **Network errors** (`Network is unreachable`, timeouts): re-run the same command; it
+  resumes and skips finished files. Downloads use IPv4 only by default, because the
+  Google download servers often resolve to IPv6 first, which fails on networks without
+  IPv6. Pass `--allow-ipv6` to turn that off.
+- **`CUDA unknown error`** although `nvidia-smi` works: a driver problem on the machine
+  (often fixed by a reboot). To run on CPU meanwhile:
+  `CUDA_VISIBLE_DEVICES="" bash scripts/run_eval.sh ... --device cpu`. The empty
+  `CUDA_VISIBLE_DEVICES` is required: the Maithili ASR step otherwise still tries CUDA.
+- **`[FAIL] ASR env ...` / `[FAIL] TN env ...`** in `check_setup.py`: the
+  `asr_indicconformer` / `indic_tn` env was not found. Create it (Step 3) or set its path
+  in `.env`.
+- **`cannot import name 'NeptuneLogger'`** when importing NeMo by hand: expected;
+  `asr/inference_maithili.py` adds compatibility stubs before importing NeMo.
+- **`[ERROR] ... not in the Drive folder (yet)`** in Step 4: that file has not been
+  uploaded to the Drive folder. The other files are set up normally; re-run later.
