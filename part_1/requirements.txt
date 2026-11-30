@@ -1,17 +1,24 @@
-# CSV formatting and model outputs depend on these versions.
+# Python 3.12 or 3.13. Every version below was installed and tested together.
 #
-# torchaudio and torchcodec must match torch (2.11 <-> 2.11, 0.11 <-> 2.11).
-# Neither declares this itself, so an unpinned install picks a newer,
-# incompatible release. Install the CUDA build of torch and torchaudio from
-# https://pytorch.org first if needed; it satisfies these pins.
-torch>=2.11,<2.12
-# Imported by the Indic Transcribe Core model code (feature extraction).
-torchaudio>=2.11,<2.12
+# torch, torchaudio and torchcodec must match each other; none of them
+# declares this, so unpinned installs pick incompatible releases.
+# For an NVIDIA GPU, install torch and torchaudio from the PyTorch CUDA index
+# first (see README); those builds (e.g. 2.11.0+cu128) satisfy these pins.
+torch==2.11.0
+torchaudio==2.11.0
 torchcodec==0.11.1
-transformers
-datasets>=4.0
-huggingface_hub
-soundfile
-numpy
-pandas>=2,<3
-tqdm
+
+# Imported by the Indic Transcribe Core model code, which is downloaded from
+# the Hugging Face Hub at run time. The model code uses transformers
+# internals, so newer transformers releases may break it.
+transformers==5.24.1
+sentencepiece==0.2.3
+safetensors==0.8.0
+soundfile==0.14.0
+
+# Dataset streaming and the pipeline itself.
+datasets==5.2.0
+huggingface_hub==2.5.0
+numpy==2.5.5
+pandas==2.3.3
+tqdm==4.70.1
