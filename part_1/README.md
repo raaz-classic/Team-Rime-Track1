@@ -8,16 +8,27 @@ text–audio pairs for TTS training, and writes them as `pipeline_manifest_final
 
 You need:
 
-- **Python 3.12 or 3.13.**
+- **Python 3.11.**
 - **FFmpeg 4–8, as a shared build.** torchcodec decodes Vaani's audio through
   it. FFmpeg 9 does **not** work.
 - **A Hugging Face account** with access to the dataset and the model (step 1).
 - For the pilot and batch stages, ideally an **NVIDIA GPU** with 8 GB or more.
   They also run on CPU or Apple Silicon, much more slowly (see [Device](#device)).
 
-All versions in `requirements.txt` are pinned and were installed and tested
-together. Install exactly those; in particular torch, torchaudio and
-torchcodec must match each other.
+`requirements.txt` pins every package, including the ones pulled in
+indirectly, to the exact versions of the environment that produced the
+reference run:
+
+| | Reference environment |
+|---|---|
+| OS | Windows 11 |
+| GPU | NVIDIA RTX 4060, CUDA build `torch 2.11.0+cu128` |
+| Python | 3.11.9 |
+| FFmpeg | 8.0.1, shared build |
+
+Install exactly those versions; in particular torch, torchaudio and
+torchcodec must match each other. Use Python 3.11: some pinned versions (for
+example pandas 2.2.2) have no installers for newer Python versions.
 
 Run every command from this directory (`part_1/`).
 
@@ -33,13 +44,17 @@ Run every command from this directory (`part_1/`).
 ### 2a. Linux
 
 ```bash
-sudo apt install ffmpeg python3.12-venv      # Ubuntu/Debian; FFmpeg must be 4–8
-ffmpeg -version | head -1                    # check the version
+sudo apt install ffmpeg python3.11 python3.11-venv   # Ubuntu/Debian; FFmpeg must be 4–8
+ffmpeg -version | head -1                            # check the version
 
-python3.12 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
+
+If your distribution has no `python3.11` package (for example Ubuntu 24.04),
+add it from the deadsnakes PPA (`sudo add-apt-repository ppa:deadsnakes/ppa`)
+or use pyenv.
 
 With an NVIDIA GPU, install the CUDA build of torch and torchaudio first.
 Check the highest CUDA version your driver supports with `nvidia-smi`
@@ -66,10 +81,10 @@ pipeline from that conda environment.
 macOS has no CUDA; the model runs on the CPU or on Apple Silicon (`--device mps`).
 
 ```bash
-brew install python@3.13 ffmpeg@8
+brew install python@3.11 ffmpeg@8
 export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"
 
-python3.13 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
@@ -78,26 +93,30 @@ export HF_TOKEN=hf_...
 
 Use `ffmpeg@8`, not `ffmpeg`: Homebrew's `ffmpeg` is version 9, which
 torchcodec cannot use. `ffmpeg@8` is not linked into the system path, so
-`DYLD_FALLBACK_LIBRARY_PATH` tells torchcodec where it is.
+`DYLD_FALLBACK_LIBRARY_PATH` is required for torchcodec to find it. Set it in
+the same terminal that runs Python; macOS drops `DYLD_*` variables when they
+pass through system programs (for example a script started with `/usr/bin/env`
+or `perl`).
 
 ### 2c. Windows (PowerShell)
 
-1. Install Python 3.12 or 3.13 from python.org.
+1. Install Python 3.11 from python.org (the reference run used 3.11.9).
 2. Download a **shared** FFmpeg 8 build, for example
-   `ffmpeg-8.x-full_build-shared.7z` from gyan.dev or
-   `ffmpeg-n8.x-latest-win64-gpl-shared.zip` from BtbN on GitHub. Unpack it
+   `ffmpeg-8.0.1-full_build-shared.7z` from gyan.dev (the reference build) or
+   `ffmpeg-n8.0-latest-win64-gpl-shared.zip` from BtbN on GitHub. Unpack it
    anywhere outside this repository.
 
 ```powershell
-$env:PATH = "C:\path\to\ffmpeg-8.x-full_build-shared\bin;$env:PATH"
+$env:PATH = "C:\path\to\ffmpeg-8.0.1-full_build-shared\bin;$env:PATH"
 
-py -3.12 -m venv .venv
+py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1        # if blocked: Set-ExecutionPolicy -Scope Process Bypass
 python -m pip install --upgrade pip
 ```
 
 With an NVIDIA GPU, install the CUDA build of torch and torchaudio first (pick
-`cu130`, `cu128` or `cu126` from `nvidia-smi` as on Linux):
+`cu130`, `cu128` or `cu126` from `nvidia-smi` as on Linux; the reference run
+used `cu128`):
 
 ```powershell
 pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
@@ -251,8 +270,11 @@ changes the output.
 
 ## Reproducibility
 
-The dataset revision and the model revision are pinned in `config.py`.
-Floating-point results can differ slightly between devices, GPU models and
-library versions. Most clips are unaffected, but a clip whose LID or token
+The dataset revision and the model revision are pinned in `config.py`, and
+every Python package is pinned in `requirements.txt` to the reference
+environment (see [Setup](#setup)). With the same versions, the remaining
+source of difference is the hardware: floating-point results can differ
+slightly between GPU models, and more between a GPU (bf16) and a CPU or Mac
+(float32). Most clips are unaffected, but a clip whose LID or token
 confidence lies very close to the 0.85 thresholds can change decision, so the
 manifest produced on different hardware may differ by a few rows.
