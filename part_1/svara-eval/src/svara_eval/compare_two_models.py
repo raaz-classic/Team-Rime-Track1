@@ -9,8 +9,7 @@ one of two modes:
         text normalization, reference-audio preprocessing, two leading spaces
         before the target text, sampled generation.
   pure  no reference transcript, text normalization, or reference-audio
-        preprocessing. The inference helper still applies its own leading
-        spaces when reference audio is used.
+        preprocessing, implicit leading prompt padding, or reference clipping.
 
 Defaults reproduce the original comparison: model A = merged_model (full),
 model B = merged_model_small (pure).
@@ -148,6 +147,8 @@ def generate_model_audio(
                 do_sample=not args.no_sample,
                 temperature=args.temperature,
                 top_p=args.top_p,
+                max_reference_seconds=6.0 if full else 0.0,
+                add_reference_prompt_padding=full,
             )
             save_wave_file(audio, audio_path)
             print(f"[{model['label']}] Generated {index}/{len(rows)}: {audio_path}")
