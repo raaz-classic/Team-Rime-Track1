@@ -104,13 +104,74 @@ python scripts/setup_models.py --with-compare
 ```
 
 If the download fails (Google limits downloads of large files per day), download the
-Drive folder in a browser instead, unzip it, and run:
-
-```bash
-python scripts/setup_models.py --from-dir ~/Downloads/models
-```
+files by hand instead (next section).
 
 To check the weights without changing anything: `python scripts/setup_models.py --verify-only`.
+
+#### Manual download (browser)
+
+Team Google Drive folder:
+https://drive.google.com/drive/folders/1QLnVL4EwniT6B8TQ2Ngea8hhpLMR8bKf?usp=sharing
+
+It contains one `models/` folder with this layout:
+
+| File in the Drive folder | Size | Needed for |
+|---|---|---|
+| `models/indicconformer_stt_mai_hybrid_rnnt_large.nemo` | 523 MB | Maithili ASR |
+| `models/indiclid/indiclid-ftn/model_baseline_roman.bin` | 261 MB | language detection |
+| `models/indiclid/indiclid-ftr/model_baseline_roman.bin` | 282 MB | language detection |
+| `models/indiclid/indiclid-bert/basline_nn_simple.pt` | 1.1 GB | language detection |
+| `models/svara_checkpoints/after_004000/` (6 files) | 6.6 GB | default Svara model |
+| `models/svara_checkpoints/merged_model/` (6 files) | 6.6 GB | only `compare_two_models.py` |
+| `models/svara_checkpoints/merged_model_small/` (6 files) | 6.6 GB | only `compare_two_models.py` |
+
+Each `svara_checkpoints/<name>/` folder holds `config.json`, `generation_config.json`,
+`chat_template.jinja`, `tokenizer.json`, `tokenizer_config.json` and
+`model.safetensors`. Download all six.
+
+**Option A (recommended): download, then let the script place and check the files**
+
+1. Open the link, right-click the `models` folder and choose **Download**. Google zips
+   the folder. Large folders arrive as several zip files (`models-…-001.zip`,
+   `models-…-002.zip`, …); download all of them. To skip the comparison checkpoints,
+   open `models/svara_checkpoints/` and download only what you need instead.
+2. Unzip every part into the same folder, for example `~/Downloads/drive_models`.
+   Where exactly the files end up inside it does not matter.
+3. From `part_1/svara-eval`, with the `tts` env active:
+
+   ```bash
+   python scripts/setup_models.py --from-dir ~/Downloads/drive_models                 # default models
+   python scripts/setup_models.py --from-dir ~/Downloads/drive_models --with-compare  # + comparison checkpoints
+   ```
+
+   The script finds each file by its folder path, checks its SHA-256, copies it to the
+   right place in `models/`, and links IndicLID to it. Add `--mode move` to move the
+   files instead of copying them (saves disk space).
+
+**Option B: place the files yourself**
+
+1. Download the files one by one (open the file, then the download button). For large
+   files Google shows "can't scan this file for viruses"; click **Download anyway**.
+2. Put them under `part_1/svara-eval/models/` with exactly the same subfolders as in
+   the Drive folder, without the top-level `models/` prefix. For example, Drive
+   `models/svara_checkpoints/after_004000/model.safetensors` goes to
+   `models/svara_checkpoints/after_004000/model.safetensors`. The full target layout is
+   shown below.
+3. Link IndicLID to its models (Step 2 already does this; running it again is harmless):
+
+   ```bash
+   bash scripts/setup_third_party.sh
+   ```
+
+4. Check that every file is complete and correct:
+
+   ```bash
+   python scripts/setup_models.py --verify-only
+   python scripts/setup_models.py --verify-only --with-compare   # if you downloaded the comparison checkpoints
+   ```
+
+   Every line must read `[OK]`. A `[MISSING]` file is absent, in the wrong folder, or
+   an incomplete download; download it again.
 
 Resulting layout:
 
