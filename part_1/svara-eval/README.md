@@ -34,7 +34,7 @@ conflict:
 
 | Env | Used for | Key packages |
 |---|---|---|
-| `tts` | main script: TTS, Whisper, WavLM, IndicLID | torch, transformers, peft, snac, fasttext |
+| `tts` | main scripts: TTS, Whisper, WavLM, IndicLID | torch, transformers, peft, snac, fasttext |
 | `asr_indicconformer` | Maithili ASR (called as a subprocess) | NeMo (AI4Bharat fork) |
 | `indic_tn` | text normalization, `--normalize` (subprocess) | pynini / openfst |
 
@@ -70,15 +70,20 @@ IndicLID to its model folder. Safe to re-run.
 ### Step 3: Create the three conda environments
 
 ```bash
-conda env create -f envs/tts.full.yml
+conda env create -f envs/tts.yml                       # main env, ~8 GB
 conda env create -f envs/asr_indicconformer.full.yml   # installs NeMo from third_party/NeMo
 conda env create -f envs/indic_tn.full.yml
 ```
 
-These files are exact snapshots of the working environments (`envs/*.freeze.txt`
-are the matching `pip freeze` lists). PyTorch in them is built for **CUDA 13.0**.
-If your NVIDIA driver is older, install a matching PyTorch build into the `tts` and
-`asr_indicconformer` envs afterwards (see https://pytorch.org/get-started/locally/).
+- `envs/tts.yml` installs only what svara-eval needs, pinned in
+  `envs/tts.requirements.txt` (tested by creating a fresh env and running an evaluation).
+- The other two files are exact snapshots of the working helper envs
+  (`envs/*.freeze.txt` are the matching `pip freeze` lists).
+- PyTorch is built for **CUDA 13.0**. If your NVIDIA driver is older, install a matching
+  PyTorch build into the `tts` and `asr_indicconformer` envs afterwards (see
+  https://pytorch.org/get-started/locally/).
+- pip unpacks large wheels in `/tmp`. If it fails with `No space left on device`, point
+  it to a bigger disk: `TMPDIR=/path/with/space conda env create ...`.
 
 ### Step 4: Download the model weights
 
@@ -351,7 +356,7 @@ third_party/                       pinned git submodules
   IndicLID/                        AI4Bharat/IndicLID @ e4bfe42 (+ patches/)
   indic-text-normalization/        Kenpath/indic-text-normalization @ 00bc016
 patches/                           local fixes applied on top of submodules
-envs/                              conda env files
+envs/                              conda env files (tts.yml + tts.requirements.txt, helper env snapshots)
 models/                            weights (not in git, Step 4)
 data/                              your input files (not in git, Step 6)
 output/                            results (not in git)
