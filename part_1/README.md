@@ -6,16 +6,7 @@ text–audio pairs for TTS training, and writes them as `pipeline_manifest_final
 
 ## Setup
 
-You need:
-
-- **Python 3.11.**
-- **FFmpeg 4–8, as a shared build.** torchcodec decodes Vaani's audio through
-  it. FFmpeg 9 does **not** work.
-- **A Hugging Face account** with access to the dataset and the model (step 1).
-- For the pilot and batch stages, ideally an **NVIDIA GPU** with 8 GB or more.
-  They also run on CPU or Apple Silicon, much more slowly (see [Device](#device)).
-
-`requirements.txt` pins every package, including the ones pulled in
+`requirements.txt` pins every Python package, including the ones pulled in
 indirectly, to the exact versions of the environment that produced the
 reference run:
 
@@ -26,130 +17,306 @@ reference run:
 | Python | 3.11.9 |
 | FFmpeg | 8.0.1, shared build |
 
-Install exactly those versions; in particular torch, torchaudio and
-torchcodec must match each other. Use Python 3.11: some pinned versions (for
-example pandas 2.2.2) have no installers for newer Python versions.
+The steps below install exactly that environment. Follow the section for your
+system from top to bottom; every step is a command to run.
 
-Run every command from this directory (`part_1/`).
+- **Python must be 3.11**: some pinned versions (for example pandas 2.2.2)
+  have no installers for newer Python.
+- **FFmpeg must be version 4–8, as a shared build.** torchcodec decodes Vaani's
+  audio through it; FFmpeg 9 does not work.
+- An **NVIDIA GPU** with 8 GB or more is recommended for the pilot and batch
+  stages. They also run on CPU or Apple Silicon, much more slowly (see
+  [Device](#device)).
 
-### 1. Hugging Face access (all systems)
+### Before you start: Hugging Face access (all systems)
 
-1. Sign in at huggingface.co and accept the access terms on both pages:
-   [ARTPARK-IISc/Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) and
-   [bodhan-ai/indic-transcribe-core](https://huggingface.co/bodhan-ai/indic-transcribe-core).
-2. Create a **read** token under Settings → Access Tokens.
-3. Set it in your terminal (shown per system below), or run `hf auth login`
-   once after installing.
+The dataset and the model are gated, so this part needs a browser:
 
-### 2a. Linux
+1. Sign in at https://huggingface.co.
+2. Open https://huggingface.co/datasets/ARTPARK-IISc/Vaani and accept the access terms.
+3. Open https://huggingface.co/bodhan-ai/indic-transcribe-core and accept the access terms.
+4. Create a **read** token at https://huggingface.co/settings/tokens and copy it.
 
-```bash
-sudo apt install ffmpeg python3.11 python3.11-venv   # Ubuntu/Debian; FFmpeg must be 4–8
-ffmpeg -version | head -1                            # check the version
+You will log in with this token in the last install step.
 
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-```
+---
 
-If your distribution has no `python3.11` package (for example Ubuntu 24.04),
-add it from the deadsnakes PPA (`sudo add-apt-repository ppa:deadsnakes/ppa`)
-or use pyenv.
+### Windows 11 (PowerShell)
 
-With an NVIDIA GPU, install the CUDA build of torch and torchaudio first.
-Check the highest CUDA version your driver supports with `nvidia-smi`
-("CUDA Version"), then pick the matching index: `cu130` (13.0+), `cu128`
-(12.8+) or `cu126` (12.6+).
+Open **PowerShell** (not Command Prompt) and run each block in order.
 
-```bash
-pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
-```
-
-Then, with or without a GPU:
-
-```bash
-pip install -r requirements.txt
-export HF_TOKEN=hf_...
-```
-
-If your distribution only offers FFmpeg 9 or newer, install FFmpeg 8 from
-conda-forge (`conda install -c conda-forge "ffmpeg>=4,<9"`) and run the
-pipeline from that conda environment.
-
-### 2b. macOS
-
-macOS has no CUDA; the model runs on the CPU or on Apple Silicon (`--device mps`).
-
-```bash
-brew install python@3.11 ffmpeg@8
-export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"
-
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-export HF_TOKEN=hf_...
-```
-
-Use `ffmpeg@8`, not `ffmpeg`: Homebrew's `ffmpeg` is version 9, which
-torchcodec cannot use. `ffmpeg@8` is not linked into the system path, so
-`DYLD_FALLBACK_LIBRARY_PATH` is required for torchcodec to find it. Set it in
-the same terminal that runs Python; macOS drops `DYLD_*` variables when they
-pass through system programs (for example a script started with `/usr/bin/env`
-or `perl`).
-
-### 2c. Windows (PowerShell)
-
-1. Install Python 3.11 from python.org (the reference run used 3.11.9).
-2. Download a **shared** FFmpeg 8 build, for example
-   `ffmpeg-8.0.1-full_build-shared.7z` from gyan.dev (the reference build) or
-   `ffmpeg-n8.0-latest-win64-gpl-shared.zip` from BtbN on GitHub. Unpack it
-   anywhere outside this repository.
+**1. Install Python 3.11.9 and Git**
 
 ```powershell
-$env:PATH = "C:\path\to\ffmpeg-8.0.1-full_build-shared\bin;$env:PATH"
+winget install -e --id Python.Python.3.11 --version 3.11.9
+winget install -e --id Git.Git
+```
 
+Close PowerShell and open a new one, so the new programs are found.
+
+**2. Allow PowerShell to activate virtual environments** (once per user)
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+**3. Install FFmpeg 8.0.1 (shared build)**
+
+This downloads the reference build to `C:\ffmpeg` and adds it to your user
+`PATH` permanently.
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/GyanD/codexffmpeg/releases/download/8.0.1/ffmpeg-8.0.1-full_build-shared.zip" -OutFile "$env:TEMP\ffmpeg.zip"
+Expand-Archive -Path "$env:TEMP\ffmpeg.zip" -DestinationPath "C:\ffmpeg" -Force
+$ffmpegBin = "C:\ffmpeg\ffmpeg-8.0.1-full_build-shared\bin"
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$ffmpegBin", "User")
+$env:Path += ";$ffmpegBin"
+ffmpeg -version
+```
+
+The last line should start with `ffmpeg version 8.0.1`.
+
+**4. Check the NVIDIA driver** (GPU machines only)
+
+```powershell
+nvidia-smi
+```
+
+Note the `CUDA Version` in the top right. It must be 12.8 or higher for the
+`cu128` build below (12.6 → use `cu126`; 13.0 or higher → `cu128` is fine).
+If the command is not found, install the latest driver from
+https://www.nvidia.com/Download/index.aspx (NVIDIA provides no command-line
+installer), then reopen PowerShell.
+
+**5. Get the code**
+
+```powershell
+git clone https://github.com/purves930-wq/Team-Rime-Track1.git
+cd Team-Rime-Track1\part_1
+```
+
+(If you received the code as a zip, unzip it and `cd` into its `part_1` folder instead.)
+
+**6. Create the virtual environment**
+
+```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1        # if blocked: Set-ExecutionPolicy -Scope Process Bypass
+.venv\Scripts\Activate.ps1
+python --version
 python -m pip install --upgrade pip
 ```
 
-With an NVIDIA GPU, install the CUDA build of torch and torchaudio first (pick
-`cu130`, `cu128` or `cu126` from `nvidia-smi` as on Linux; the reference run
-used `cu128`):
+`python --version` should print `Python 3.11.9`.
+
+**7. Install PyTorch with CUDA** (GPU machines only; skip on CPU-only machines)
 
 ```powershell
 pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 ```
 
-Then:
+**8. Install everything else**
 
 ```powershell
 pip install -r requirements.txt
-$env:HF_TOKEN = "hf_..."
+pip check
 ```
 
-### Every new terminal
+`pip check` should print `No broken requirements found.`
 
-Activate the environment and set the variables again before running anything:
+**9. Log in to Hugging Face**
 
-- Linux: `source .venv/bin/activate` and `export HF_TOKEN=...`
-- macOS: the same, plus `export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"`
-- Windows: `.venv\Scripts\Activate.ps1`, `$env:HF_TOKEN = "..."` and the
-  FFmpeg `$env:PATH` line
+```powershell
+hf auth login
+```
 
-### 3. Check the installation
+Paste the token from "Before you start" when asked.
+
+**10. Check the installation**
+
+```powershell
+python -c "import torch, torchaudio, torchcodec, transformers, sentencepiece, datasets; print('torch', torch.__version__, '| CUDA:', torch.cuda.is_available())"
+python -m vaani_pipeline --help
+```
+
+On a GPU machine the first command prints `torch 2.11.0+cu128 | CUDA: True`.
+
+**Every new PowerShell window:** `cd` into `part_1` and run `.venv\Scripts\Activate.ps1`.
+
+---
+
+### Linux (Ubuntu 22.04 / 24.04)
+
+**1. Install Python 3.11, Git and FFmpeg**
+
+```bash
+sudo apt update
+sudo apt install -y software-properties-common git ffmpeg
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt update
+sudo apt install -y python3.11 python3.11-venv
+python3.11 --version
+ffmpeg -version | head -1
+```
+
+Ubuntu's FFmpeg is 4.4 (22.04) or 6.1 (24.04); both work. If
+`ffmpeg -version` shows 9 or higher, see [FFmpeg 9 on Linux](#ffmpeg-9-on-linux) below.
+
+**2. Install or check the NVIDIA driver** (GPU machines only)
+
+```bash
+nvidia-smi
+```
+
+If the command is not found:
+
+```bash
+sudo ubuntu-drivers install
+sudo reboot
+```
+
+After the reboot, run `nvidia-smi` again and note the `CUDA Version`: 12.8 or
+higher → `cu128` below; 12.6 → `cu126`.
+
+**3. Get the code**
+
+```bash
+git clone https://github.com/purves930-wq/Team-Rime-Track1.git
+cd Team-Rime-Track1/part_1
+```
+
+**4. Create the virtual environment**
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python --version
+python -m pip install --upgrade pip
+```
+
+**5. Install PyTorch with CUDA** (GPU machines only; skip on CPU-only machines)
+
+```bash
+pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+```
+
+**6. Install everything else**
+
+```bash
+pip install -r requirements.txt
+pip check
+```
+
+**7. Log in to Hugging Face**
+
+```bash
+hf auth login
+```
+
+**8. Check the installation**
 
 ```bash
 python -c "import torch, torchaudio, torchcodec, transformers, sentencepiece, datasets; print('torch', torch.__version__, '| CUDA:', torch.cuda.is_available())"
 python -m vaani_pipeline --help
 ```
 
-On a GPU machine the first line should print `CUDA: True`.
+**Every new terminal:** `cd` into `part_1` and run `source .venv/bin/activate`.
 
-The pilot and batch stages also check themselves before processing: they
-decode one Vaani record and run the model once, and stop with an error
-message if either fails (for example a missing or wrong FFmpeg version).
+#### FFmpeg 9 on Linux
+
+Only if your distribution's FFmpeg is 9 or newer: install the reference
+FFmpeg 8 build and point the library path at it.
+
+```bash
+curl -L -o /tmp/ffmpeg8.tar.xz "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-02-28-12-59/ffmpeg-n8.0.1-66-g27b8d1a017-linux64-gpl-shared-8.0.tar.xz"
+sudo mkdir -p /opt/ffmpeg8
+sudo tar -xf /tmp/ffmpeg8.tar.xz -C /opt/ffmpeg8 --strip-components=1
+echo 'export LD_LIBRARY_PATH=/opt/ffmpeg8/lib:$LD_LIBRARY_PATH' >> ~/.bashrc
+source ~/.bashrc
+```
+
+---
+
+### macOS (Apple Silicon or Intel)
+
+macOS has no CUDA: the model runs on the CPU or, on Apple Silicon, with
+`--device mps`.
+
+**1. Install Homebrew** (skip if `brew --version` already works)
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Follow the two `eval` lines Homebrew prints at the end, then open a new terminal.
+
+**2. Install Python 3.11, Git and FFmpeg 8**
+
+```bash
+brew install python@3.11 git ffmpeg@8
+```
+
+Use `ffmpeg@8`, not `ffmpeg`: Homebrew's `ffmpeg` is version 9, which torchcodec cannot use.
+
+**3. Point torchcodec at FFmpeg 8** (permanently, for zsh)
+
+`ffmpeg@8` is not linked into the system path, so torchcodec needs to be told
+where it is:
+
+```bash
+echo 'export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix ffmpeg@8)/lib"' >> ~/.zshrc
+source ~/.zshrc
+echo $DYLD_FALLBACK_LIBRARY_PATH
+```
+
+The last line should print a path ending in `ffmpeg@8/lib`. Run the pipeline
+from this terminal; macOS drops `DYLD_*` variables when they pass through
+system programs (for example a script started via `/usr/bin/env` or `perl`).
+
+**4. Get the code**
+
+```bash
+git clone https://github.com/purves930-wq/Team-Rime-Track1.git
+cd Team-Rime-Track1/part_1
+```
+
+**5. Create the virtual environment**
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python --version
+python -m pip install --upgrade pip
+```
+
+**6. Install everything**
+
+```bash
+pip install -r requirements.txt
+pip check
+```
+
+**7. Log in to Hugging Face**
+
+```bash
+hf auth login
+```
+
+**8. Check the installation**
+
+```bash
+python -c "import torch, torchaudio, torchcodec, transformers, sentencepiece, datasets; print('torch', torch.__version__, '| MPS:', torch.backends.mps.is_available())"
+python -m vaani_pipeline --help
+```
+
+**Every new terminal:** `cd` into `part_1` and run `source .venv/bin/activate`.
+
+---
+
+### Self-checks when a stage starts
+
+The pilot and batch stages check themselves before processing: they decode
+one Vaani record and run the model once, and stop with an error message if
+either fails (for example a missing or wrong FFmpeg version).
 
 ## Run
 
