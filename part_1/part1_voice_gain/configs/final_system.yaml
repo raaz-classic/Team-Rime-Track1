@@ -1,0 +1,57 @@
+# Final System configuration (Team 3962)
+# Differs from voice_gain_baseline.yaml ONLY in training_data.manifest_path and output checkpoint.
+
+team_id: "3962"
+role: "final_system"
+language: "Maithili"
+
+model:
+  base_model: "kenpath/svara-tts-v1"
+  base_revision: "db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e"
+  checkpoint_path: "../svara-eval/models/svara_checkpoints/after_004000"
+  checkpoint_weights: "../svara-eval/models/svara_checkpoints/after_004000/model.safetensors"
+
+training_data:
+  manifest_path: "../pipeline_manifest_final.csv"
+  dataset_dir: "data/final_system_tokenized"
+
+lora:
+  rank: 64
+  alpha: 64
+  dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  seed: 2026
+  epochs: 3
+  batch_size: 1
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  bf16: true
+  fp16: false
+  load_in_4bit: false
+  max_sequence_length: 8192
+  eval_steps: 50
+  save_steps: 50
+  output_dir: "checkpoints/final_system"
+  merged_dir: "../svara-eval/models/svara_checkpoints/after_004000"
+
+inference:
+  pipeline: "run_eval"
+  language: "Maithili"
+  gender: "Female"
+  seed: 2026
+  temperature: 0.7
+  top_p: 0.95
+  repetition_penalty: 1.3
+  max_new_tokens: 2400
+  normalize: false
+  max_retries: 0
