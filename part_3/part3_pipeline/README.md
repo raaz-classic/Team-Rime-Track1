@@ -26,7 +26,7 @@ There is no SLM in the default path. The pipeline needs no FFmpeg (unlike Part 1
 | GPU | optional. CUDA 12.1 build (`cu121`) or CPU build (`cpu`) |
 | Other key packages | `transformers 4.46.3`, `ai4bharat-transliteration 1.1.3`, `fairseq 0.12.2` |
 
-**Tested here:** x86-64 Linux, Python 3.10.20, torch 2.5.1 and torchaudio 2.5.1 (from PyPI, because the PyTorch index was not reachable from the test machine). Installed with plain `pip 24.0` from `requirements_lock.txt`, `pip check` clean, all imports working, normalizer tests passing, IndicXlit Hindi and Tamil transliteration working, `eval_testset.py --validate-only` passing. Not tested here: the cu121 GPU build, a full end-to-end run with the tagger model (its weights were not in the package), and the Hugging Face models (the test machine could not reach huggingface.co).
+**Tested here:** x86-64 Linux, Python 3.10.20, torch 2.5.1 and torchaudio 2.5.1 (from PyPI, because the PyTorch index was not reachable from the test machine). Installed with plain `pip 24.0` from the pinned frontend list (now the first part of `requirements.txt`), `pip check` clean, all imports working, normalizer tests passing, IndicXlit Hindi and Tamil transliteration working, `eval_testset.py --validate-only` passing. Not tested here: the cu121 GPU build, a full end-to-end run with the tagger model (its weights were not in the package), and the Hugging Face models (the test machine could not reach huggingface.co).
 
 ### Before you start
 
@@ -153,7 +153,7 @@ Both packages must come from the same index with the same version. Mixing them c
 ### 5. Install everything else
 
 ```bash
-python -m pip install -r requirements_lock.txt
+python -m pip install -r requirements.txt
 python -m pip check
 ```
 
@@ -242,7 +242,7 @@ $(brew --prefix python@3.10)/bin/python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install "pip==24.0"
 python -m pip install torch==2.5.1 torchaudio==2.5.1      # macOS wheels come from PyPI; no --index-url
-python -m pip install -r requirements_lock.txt
+python -m pip install -r requirements.txt
 python -m pip check
 python -X utf8 tests/test_normalizer.py
 ```
@@ -299,8 +299,7 @@ Every Hugging Face model is pinned to a commit in `pipeline.py` (`REVISIONS`), s
 | `usage.py` | the frontend: `Frontend` class and command line |
 | `reading_lexicon.py` | fixed readings: letter names, number words, lakh and crore, months, common agent words |
 | `homonyms.csv` | ambiguous words and their Hindi spellings |
-| `requirements_lock.txt` | **every** package pinned (use this) |
-| `requirements_pipeline.txt` | direct dependencies only, for reference |
+| `requirements.txt` | every Python package for the frontend, training and speech synthesis. The frontend packages are fully pinned; the synthesis packages (`snac`, `peft`, `librosa`, `noisereduce`, `soundfile`, `accelerate`) are not pinned yet |
 | `tests/test_normalizer.py` | normalizer tests, no models |
 | `check_scripts.py` | checks each output is in one script, with no Latin letters or digits |
 | `tagger/eval_testset.py` | scores the tagger on the test set |
@@ -314,9 +313,8 @@ Every Hugging Face model is pinned to a commit in `pipeline.py` (`REVISIONS`), s
 | `baseline/Rime_Part3_SarvamM_Baseline_Evaluation.ipynb` | runs the baseline: Sarvam-M at the pinned revision, 4-bit, greedy, Appendix C prompt |
 | `CHECKSUMS.sha256` | SHA-256 of every file in this folder (`sha256sum -c CHECKSUMS.sha256`) |
 | `NOTICE.md` | third-party models and their licences |
-| `synthesize_part3.py`, `inference.py`, `requirements_synthesis.txt` | speech synthesis with the Part 2 Svara voice (see [Speech synthesis](#speech-synthesis-part-3-audio)) |
+| `synthesize_part3.py`, `inference.py` | speech synthesis with the Part 2 Svara voice (see [Speech synthesis](#speech-synthesis-part-3-audio)) |
 | `.gitignore`, `.gitattributes` | keep environments and outputs out of git; send `*.safetensors` through Git LFS |
-| `INTEGRATION.md` | how the frontend connects to the voice system (design notes) |
 
 ---
 
@@ -354,7 +352,7 @@ python -m pip install torchaudio==2.5.1 --index-url https://download.pytorch.org
 **same script and settings** synthesize the baseline's Sarvam-M text, so the voice is identical in the comparison.
 
 ```bash
-python -m pip install -r requirements_synthesis.txt
+# synthesis packages are already installed by requirements.txt (step 5)
 export HF_TOKEN=...            # the Svara model repository is private
 python -X utf8 synthesize_part3.py --input outputs/E3_frontend.json \
     --reference speaker.wav --out outputs/E3_audio --expect 50
@@ -376,7 +374,7 @@ python -X utf8 synthesize_part3.py --input baseline_outputs.csv --id-col reply_i
 
 ## Reproducibility
 
-- Every package is pinned in `requirements_lock.txt`, including the indirect dependencies. The two pins that matter most are `torch 2.5.1` / `torchaudio 2.5.1` and `fairseq 0.12.2`.
+- Every frontend package is pinned in `requirements.txt`, including the indirect dependencies (the synthesis packages at its end are not pinned yet). The two pins that matter most are `torch 2.5.1` / `torchaudio 2.5.1` and `fairseq 0.12.2`.
 - Every Hugging Face model is pinned to a commit in `pipeline.py`. The tagger is a local folder; check its SHA-256 (step 7).
 - Each run writes a manifest with the SHA-256 of the code, the input, the tagger and the output. Compare manifests to confirm two runs used the same code and model.
 - Results can differ slightly between a GPU and a CPU, and between two GPU models, because of floating-point differences. Compare outputs from the same kind of hardware when checking for changes.
@@ -483,7 +481,7 @@ prints the Svara commit.
 | Splits | by SHA-256(`42|split|<sentence id>`): 80% train / 10% validation / 10% test. Rows containing the held-out words *gala, lab, mad, man* go to `test_unseen` only. Augmentation (train only): lower-casing, dropped punctuation, spelling variants, inserted normalizer-style spans |
 | Resulting sizes | train 5,951 (incl. 3,735 augmented), validation 265, test 290, test_unseen 207 |
 | Split hashes | train `86003a0407ef7c6f1712e6fac1b6c21cbc96a587fa2d357c38cec479587c8fec`, validation `f4413be9b604543dc01bc689190de2d5d14886e9566e105ea6384e651585edec` |
-| Training command | `python -m pip install accelerate==1.1.1` (needed by the Hugging Face Trainer; not in `requirements_lock.txt`), then `python -X utf8 tagger/train_rounds.py --batches muril_training_data --work runs`. Writes the model to `runs/round_001/model` and one result line to `runs/rounds.csv` |
+| Training command | `python -X utf8 tagger/train_rounds.py --batches muril_training_data --work runs`. Writes the model to `runs/round_001/model` and one result line to `runs/rounds.csv`. Needs `accelerate` (installed by `requirements.txt`; the reference run used `accelerate==1.1.1`) |
 
 Training data files (SHA-256):
 
@@ -556,4 +554,4 @@ SHA-256 of this template (UTF-8, lines joined by `\n`, no trailing newline):
 - The word tagger has not learned names yet, so names are never labelled NAME. Hindi-English names often come out as HINDI, which is read with Devanagari transliteration (acceptable).
 - Ambiguous words that were not in training (for example *par* in "at par") are mostly read as Hindi.
 - The Tamil spellings in `reading_lexicon.py` have not been checked by a native speaker.
-- `requirements_synthesis.txt` is not version-pinned yet (see [Speech synthesis](#speech-synthesis-part-3-audio)).
+- The speech-synthesis packages at the end of `requirements.txt` are not version-pinned yet (see [Speech synthesis](#speech-synthesis-part-3-audio)).
