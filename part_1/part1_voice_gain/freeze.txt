@@ -1,0 +1,19 @@
+# Team 3962 | git_commit=89cb1e9bdaf57a8ee7b678c4ba509f3d413d03d2
+# pipeline_manifest_sha256=NOT_PRESENT (/mnt/DATA/EE23B069/Documents/Divyenth/rime_inter/Team-Rime-Track1/part_1/pipeline_manifest_final.csv)
+# baseline_pipeline_manifest_sha256=NOT_PRESENT (/mnt/DATA/EE23B069/Documents/Divyenth/rime_inter/Team-Rime-Track1/part_1/baseline_pipeline_manifest.csv)
+
+[part1_voice_gain_final_system]
+# Your final system trained on pipeline_manifest.csv
+model_checkpoint_sha256=03e7cbc1cc51762784ee780c8723551cf71d8f6a1c6b22cd7a7c5db19c2b11b4
+generation_command=bash scripts/run_eval.sh --text-file <SELECTED_SENTENCES> --reference-audio <SELECTED_SPEAKER> --language Maithili --seed 2026 --max-retries 0
+generation_seed=2026
+
+[part1_voice_gain_baseline]
+# Differing from the final system only in Part 1 training data (baseline_pipeline_manifest.csv)
+# under the same starting checkpoint, other data, seeds, hyperparameters, and training steps
+model_checkpoint_sha256=24996e28244ea137c2b6b1b916c1719c77a3a35547cdeaeeb46c862a86e921bd
+generation_command=bash scripts/run_compare.sh --only-model-a --text-file <SELECTED_SENTENCES> --reference-audio <SELECTED_SPEAKER> --language Maithili --no-normalize --seed 2026
+generation_seed=2026
+
+[other_track1_systems_and_baselines]
+# Include checkpoint SHA-256 hashes, generation commands, and seeds for any other Track 1

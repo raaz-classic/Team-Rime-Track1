@@ -657,8 +657,9 @@ class SvaraTTSInference:
         top_p: float = 0.95,
         repetition_penalty: float = 1.2,
         max_reference_seconds: float = 6.0,
+        add_reference_prompt_padding: bool = True,
     ):
-        """Generate 24 kHz waveform for the given text and voice setting."""
+        """Generate 24 kHz audio; optionally disable reference prompt padding or clipping."""
         import numpy as np
         import torch
 
@@ -666,8 +667,7 @@ class SvaraTTSInference:
             audio_tokens = self._encode_reference_audio(
                 reference_audio, max_reference_seconds=max_reference_seconds
             )
-            # Ensure text has leading space padding so first word is not split into raw chars
-            if text and not text.startswith(" "):
+            if add_reference_prompt_padding and text and not text.startswith(" "):
                 text = f"  {text.lstrip()}"
             modified_input_ids = self._build_clone_prompt(
                 text, audio_tokens, reference_transcript

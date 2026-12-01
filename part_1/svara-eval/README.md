@@ -315,8 +315,8 @@ Each model runs in one of two modes:
 
 | Mode | Reference transcript | Text normalization | Reference audio cleanup | Leading-space behavior |
 |---|---|---|---|---|
-| `full` | yes (automatic, or `--reference-transcript`) | yes (`--no-normalize` turns it off) | yes | Caller adds two spaces |
-| `pure` | no | no | no | Caller does not add them; inference still applies its reference-audio prompt padding |
+| `full` | yes (automatic, or `--reference-transcript`) | yes (`--no-normalize` turns it off) | yes | Two leading spaces; reference clipped to 6 s |
+| `pure` | no | no | no | No leading prompt padding; reference is not duration-clipped |
 
 Defaults: model A = `models/svara_checkpoints/merged_model` in `full` mode, model B =
 `models/svara_checkpoints/merged_model_small` in `pure` mode (the original comparison).

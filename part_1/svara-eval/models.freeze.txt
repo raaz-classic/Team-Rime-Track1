@@ -7,7 +7,7 @@
 ## Checkpoints (team Google Drive folder)
 
 Model:
-Svara-TTS v1 fine-tuned on Maithili, incremental pipeline checkpoint after_004000 (LoRA r=64 after 4,000 training pairs, merged into kenpath/svara-tts-v1@db8a02fc)
+[Final System / Finetuned] Svara-TTS v1 fine-tuned on Maithili pipeline manifest 
 
 Checkpoint:
 part_1/svara-eval/models/svara_checkpoints/after_004000/model.safetensors
@@ -18,24 +18,13 @@ SHA-256:
 ---
 
 Model:
-Svara-TTS v1 fine-tuned on Maithili known speakers, merged_model (LoRA r=64, 3 epochs, lr 2e-4, merged into kenpath/svara-tts-v1)
+[Voice-Gain Baseline] Svara-TTS v1 fine-tuned on Maithili baseline manifest
 
 Checkpoint:
 part_1/svara-eval/models/svara_checkpoints/merged_model/model.safetensors
 
 SHA-256:
 24996e28244ea137c2b6b1b916c1719c77a3a35547cdeaeeb46c862a86e921bd
-
----
-
-Model:
-Svara-TTS v1 fine-tuned on a small Maithili subset, merged_model_small (LoRA r=64, 3 epochs, lr 1e-4, merged into kenpath/svara-tts-v1)
-
-Checkpoint:
-part_1/svara-eval/models/svara_checkpoints/merged_model_small/model.safetensors
-
-SHA-256:
-6f4737bd1f2fc169bc9d49b7cd3ae4da54a8f18aab98dc5848d91d71720e3832
 
 ---
 
