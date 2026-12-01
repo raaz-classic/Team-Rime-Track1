@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+1724,Payment app mein balance dekhkar ek pal ke liye bura laga.,pal,EN EN HI EN HI HI HI HI HI HI HI
+1725,"Office aa jao, hum pal bhar mein apna kaam complete kar lenge.",pal,EN HI HI HI HI HI HI HI HI EN HI HI
+1726,"Main train se travel kar raha tha, aur ek pal mein saari trains delay ho gayi.",pal,HI EN HI EN HI HI HI HI HI HI HI HI EN EN HI HI
+1727,"Abhi samosa khaya tha, aur agle hi pal phir bhookh lag gayi.",pal,HI HI HI HI HI HI HI HI HI HI HI HI
+1728,Woh apni girlfriend ke saath shopping mall jaane ke liye har pal taiyaar rehta hai.,pal,HI HI EN HI HI EN EN HI HI HI HI HI HI HI HI
+1729,"Bank mein payment kaise karte hain, ek pal ke liye samajh nahi aaya.",pal,EN HI EN HI HI HI HI HI HI HI HI HI HI
+1730,Office mein kaam karte-karte ek pal ke liye bhool gaya ki main kahan hoon.,pal,EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+1731,"Ticket book karne se pehle ek pal ruko, trip ki date check karo.",pal,EN EN HI HI HI HI HI HI EN HI EN EN HI
+1732,Main kuch hi pal mein khana order kar sakta hoon.,pal,HI HI HI HI HI HI EN HI HI HI
+1733,Bhai ke saath bitaya har pal yaadgaar hai.,pal,HI HI HI HI HI HI HI HI
+1734,Shopping karte hue ek pal mein mobile ki charging khatam ho gayi.,pal,EN HI HI HI HI HI EN HI EN HI HI HI
+1735,Ghar se office ka travel pal bhar mein kaise ho sakta hai?,pal,HI HI EN HI EN HI HI HI HI HI HI HI
+1736,"Computer ki screen ek pal ke liye freeze ho gayi, toh restart karna pada.",pal,EN HI EN HI HI HI HI EN HI HI HI EN HI HI
+1737,Ek pal mein shopping list bana do.,pal,HI HI HI EN EN HI HI
+1738,Ek pal ke liye main bus tickets ki online booking karna bhool gaya.,pal,HI HI HI HI HI EN EN HI EN EN HI HI HI
+1739,Payment hote hi woh pal bahut sukoon bhara tha.,pal,EN HI HI HI HI HI HI HI HI
+1740,Conference call kuch pal baad shuru hogi.,pal,EN EN HI HI HI HI HI
+1741,Kya aapki train delay hui thi? Is pal aap kahan hain?,pal,HI HI EN EN HI HI HI HI HI HI HI
+1742,Restaurant mein kuch pal mein khana aa jayega.,pal,EN HI HI HI HI HI HI HI
+1743,"Aaj shopping ka plan hai, hum kuch pal mein niklenge.",pal,HI EN HI EN HI HI HI HI HI HI
+1744,"Tech support se baat karo, pal bhar mein problem solve ho jayegi.",pal,EN EN HI HI HI HI HI HI EN EN HI HI
+1745,Main ek pal mein phone recharge kar dungi.,pal,HI HI HI HI EN EN HI HI
+1746,"Bhai room saaf kar raha tha, usi pal aapka phone baja.",pal,HI EN HI HI HI HI HI HI HI EN HI
+1747,Hamari flight kuch hi pal mein land hone wali hai.,pal,HI EN HI HI HI HI EN HI HI HI
+1748,"Bas ek pal ruko, main kaam khatam karke bhai se milne chalta hoon.",pal,HI HI HI HI HI HI HI HI HI HI HI HI HI
+1749,Main apne pal se office mein milna chahta hoon.,pal,HI HI EN HI EN HI HI HI HI
+1750,Credit card se payment karo aur bill apne pal ke saath share karo.,pal,EN EN HI EN HI HI EN HI EN HI HI EN HI
+1751,"Yaad rakho, apne pal ke saath travel ki planning karni hai.",pal,HI HI HI EN HI HI EN HI EN HI HI
+1752,Aaj restaurant mein hum ek purane pal ke saath khana khane wale the.,pal,HI EN HI HI HI HI EN HI HI HI HI HI HI
+1753,Mere pal ne office ke kaam mein bahut madad ki.,pal,HI EN HI EN HI HI HI HI HI HI
+1754,Main shopping kar raha hoon aur baad mein apne pal se milne ka plan hai.,pal,HI EN HI HI HI HI HI HI HI EN HI HI HI EN HI
+1755,Mere pal ne mujhe tech support ke baare mein bataya.,pal,HI EN HI HI EN EN HI HI HI HI
+1756,Is weekend mera pal aur main travel karne ja rahe hain.,pal,HI EN HI EN HI HI EN HI HI HI HI
+1757,Hum apne pal ke saath cricket khelne wale the.,pal,HI HI EN HI HI EN HI HI HI
+1758,College mein mera ek pal tha jisse main roz milta tha.,pal,EN HI HI HI EN HI HI HI HI HI HI
+1759,"Bank mein mera pal mere saath tha, uske debit card se payment hua.",pal,EN HI HI EN HI HI HI HI EN EN HI EN HI
+1760,Office mein koi pal hai jo is problem ka solution bata sake?,pal,EN HI HI EN HI HI HI EN HI EN HI HI
+1761,"Yeh ticket booking app kaise kaam karta hai, maine apne pal se poocha.",pal,HI EN EN EN HI HI HI HI HI HI EN HI HI
+1762,Mere pal ne mujhe naye restaurant ke baare mein bataya.,pal,HI EN HI HI HI EN HI HI HI HI
+1763,Mere pal ne kaha ki restaurant ka khana bahut achha hota hai.,pal,HI EN HI HI HI EN HI HI HI HI HI HI
+1764,Main shopping ke liye apne pal ko bula leta hoon.,pal,HI EN HI HI HI EN HI HI HI HI
+1765,Agar main travel kar raha hoon toh apne pal se zaroor milunga.,pal,HI HI EN HI HI HI HI HI EN HI HI HI
+1766,Maine apne pal ko bataya ki mera laptop crash ho raha hai.,pal,HI HI EN HI HI HI HI EN EN HI HI HI
+1767,Mere pal ne kaha ki yeh dukaan shopping mall mein hai.,pal,HI EN HI HI HI HI HI EN EN HI HI
+1768,Mere pal ne kaha ki yeh jagah family ke liye badhiya hai.,pal,HI EN HI HI HI HI HI EN HI HI HI HI
+1769,Maine apne pal ko shopping ke liye payment bheja.,pal,HI HI EN HI EN HI HI EN HI
+1770,Office mein kaam karte samay pal se milne ka bahana dhoondhta hoon.,pal,EN HI HI HI HI EN HI HI HI HI HI HI
+1771,Hum log apne pal ke saath travel plan kar rahe hain.,pal,HI HI HI EN HI HI EN EN HI HI HI
+1772,Maa bhi mere pal se milkar bahut khush hui.,pal,HI HI HI EN HI HI HI HI HI
+1773,Mera pen pal France mein rehta hai.,pal,HI EN EN NAME HI HI HI
+1774,Khana khane ke baad maine ek meetha pan khaya.,pan,HI HI HI HI HI HI HI HI HI
+1775,Office ke baad hum pan khaane gaye.,pan,EN HI HI HI HI HI HI
+1776,Bus se ghar aane se pehle pan le lena.,pan,EN HI HI HI HI HI HI HI HI
+1777,Banarasi pan ka swaad hi alag hota hai.,pan,HI HI HI HI HI HI HI HI
+1778,Aapki dukaan ka pan bahut mashhoor hai.,pan,HI HI HI HI HI HI HI
+1779,Shopping ke baad main pan kha raha hoon.,pan,EN HI HI HI HI HI HI HI
+1780,"Ghar par pan kaise banaya jaata hai, samajh nahi aa raha.",pan,HI HI HI HI HI HI HI HI HI HI HI
+1781,Shaadi mein mehmaanon ko pan diya gaya.,pan,HI HI HI HI HI HI HI
+1782,Ghar jaane se pehle main pan waale bhaiya ko payment kar raha hoon.,pan,HI HI HI HI HI HI HI HI HI EN HI HI HI
+1783,Pan ki dukaan par online payment bhi hota hai.,pan,HI HI HI HI EN EN HI HI HI
+1784,Maine dadi se pan banana seekh liya.,pan,HI HI HI HI HI HI HI
+1785,Mere friend ne bataya ki travel karte waqt pan mat khana.,pan,HI EN HI HI HI EN HI HI HI HI HI
+1786,Dinner ke baad pan khaane ka plan hai.,pan,EN HI HI HI HI HI EN HI
+1787,Maine app se pan waale ko payment karna seekh liya.,pan,HI EN HI HI HI HI EN HI HI HI
+1788,Main office se aate waqt sabke liye pan le aaya.,pan,HI EN HI HI HI HI HI HI HI HI
+1789,Is payment app se maine kal pan ka payment kiya tha.,pan,HI EN EN HI HI HI HI HI EN HI HI
+1790,Banaras ki trip par pan khaana zaroori hai.,pan,NAME HI EN HI HI HI HI HI
+1791,Aaj maine market se pan ke patte khareede.,pan,HI HI EN HI HI HI HI HI
+1792,Is app se main paas ki pan ki dukaan dhoondh sakta hoon.,pan,HI EN HI HI HI HI HI HI HI HI HI HI
+1793,Office ke peon bhaiya pan ki dukaan chalate hain.,pan,EN HI EN HI HI HI HI HI HI
+1794,Maine phone par pan banane ka video dekha.,pan,HI EN HI HI HI HI EN HI
+1795,Is shopping app par pan masala bhi milta hai.,pan,HI EN EN HI HI HI HI HI HI
+1796,Doctor ne kaha ki zyada pan khane se daant kharab hote hain.,pan,EN HI HI HI HI HI HI HI HI HI HI HI
+1797,"Papa ko pan ki aadat hai, mummy isse pareshaan hain.",pan,HI HI HI HI HI HI HI HI HI HI
+1798,"Maine online payment karke pan khareeda, ab balance khatam ho gaya.",pan,HI EN EN HI HI HI HI EN HI HI HI
+1799,Maine shopping mein ek non-stick pan khareeda.,pan,HI EN HI HI EN EN HI
+1800,Kitchen mein mujhe ek chhota pan chahiye tha.,pan,EN HI HI HI HI EN HI HI
+1801,Bhaiya ne kaha ki naya pan induction par bhi chalega.,pan,HI HI HI HI HI EN EN HI HI HI
+1802,Bachpan mein hum travel karte waqt pan mein khana banate the.,pan,HI HI HI EN HI HI EN HI HI HI HI
+1803,Ghar par mom ke saath pan mein sabzi bana raha hoon.,pan,HI HI EN HI HI EN HI HI HI HI HI
+1804,Shop waale ne bataya ki yeh pan stock mein nahi hai.,pan,EN HI HI HI HI HI EN EN HI HI HI
+1805,Maa pan mein daal tadka lagati thi.,pan,HI EN HI HI HI HI HI
+1806,"Yeh pan sasta hai, lekin bahut achha hai.",pan,HI EN HI HI HI HI HI HI
+1807,Online shopping cart mein pan aur spatula dono daal diye.,pan,EN EN EN HI EN HI EN HI HI HI
+1808,Family ke liye maine bade pan mein paratha banaya.,pan,EN HI HI HI HI EN HI HI HI
+1809,Maine pyaar se pan mein omelette banaya.,pan,HI HI HI EN HI EN HI
+1810,Office ki pantry mein chai banane ke liye ek pan rakha hai.,pan,EN HI EN HI HI HI HI HI HI EN HI HI
+1811,Travel kit mein ek chhota pan bhi daal diya hai.,pan,EN EN HI HI HI EN HI HI HI HI
+1812,Online payment karke maine naya pan order kar diya.,pan,EN EN HI HI HI EN EN HI HI
+1813,Customer support ne kaha ki pan ka replacement website par milega.,pan,EN EN HI HI HI EN HI EN EN HI HI
+1814,"Pan bahut garam tha, mera haath jal gaya.",pan,EN HI HI HI HI HI HI HI
+1815,Office ki kitchen mein pan dhona bhool gaya.,pan,EN HI EN HI EN HI HI HI
+1816,"Pan mein tel daalna bhool gaya, toh khana jal gaya.",pan,EN HI HI HI HI HI HI HI HI HI
+1817,Chai waale pan mein kya daal rahe ho?,pan,HI HI EN HI HI HI HI HI
+1818,Main pan mein daal aur sabzi bana rahi hoon.,pan,HI EN HI HI HI HI HI HI HI
+1819,"Mera credit card payment pending hai, isliye pan ka order ruka hua hai.",pan,HI EN EN EN EN HI HI EN HI EN HI HI HI
+1820,Office ke microwave mein metal pan mat daalo.,pan,EN HI EN HI EN EN HI HI
+1821,Flight ke liye packing karte waqt maine pan ka size check kiya.,pan,EN HI HI EN HI HI HI EN HI EN EN HI
+1822,Papa aur Maa ke saath pan mein pancake banaye.,pan,HI HI HI HI HI EN HI EN HI
+1823,Shopping ke baad gaadi mein se pan wala bag nikal lo.,pan,EN HI HI HI HI HI EN HI EN HI HI
+1824,"Maine coffee pi li hai, ab chai ka mood nahi hai.",pi,HI EN HI HI HI HI HI HI EN HI HI
+1825,Payment gateway crash hone ki tension mein maine teen cup chai pi li.,pi,EN EN EN HI HI EN HI HI HI EN HI HI HI
+1826,"Office ka wifi kharab tha, toh maine aaram se chai pi.",pi,EN HI EN HI HI HI HI HI HI HI HI
+1827,Hamare naye restaurant mein log khoob lassi pi rahe the.,pi,HI HI EN HI HI HI HI HI HI HI
+1828,London mein humne bahut saari coffee pi.,pi,NAME HI HI HI HI EN HI
+1829,Phone par update download hone tak maine paani pi liya.,pi,EN HI EN EN HI HI HI HI HI HI
+1830,Software ki documentation padhne se pehle maine ek cup chai pi.,pi,EN HI EN HI HI HI HI HI EN HI HI
+1831,Shopping se pehle bhai ne cafe mein cold coffee pi.,pi,EN HI HI HI HI EN HI EN EN HI
+1832,Code review karne se pehle maine juice pi liya.,pi,EN EN HI HI HI HI EN HI HI
+1833,"Maine pyaar se khana banaya hai, tum kha pi kar batana kaisa hai.",pi,HI HI HI HI HI HI HI HI HI HI HI HI HI
+1834,Shopping ke baad humne nimbu paani pi.,pi,EN HI HI HI HI HI HI
+1835,Bus ticket book karke maine thanda paani pi liya.,pi,EN EN EN HI HI HI HI HI HI
+1836,Meri family ne poore din bina paani pi kaise survive kiya?,pi,HI EN HI HI HI HI HI HI HI EN HI
+1837,"Main abhi ek aur coffee pi kar aaya hoon, ab baat karte hain.",pi,HI HI HI HI EN HI HI HI HI HI HI HI HI
+1838,Travel ke dauraan maine sirf paani pi.,pi,EN HI HI HI HI HI HI
+1839,Tech support ko call karne se pehle maine chai pi li.,pi,EN EN HI EN HI HI HI HI HI HI HI
+1840,Bill payment ke baad maine thoda doodh pi liya.,pi,EN EN HI HI HI HI HI HI HI
+1841,"Flight booking ho gayi, ab chai pi lo yaar.",pi,EN EN HI HI HI HI HI HI HI
+1842,Us restaurant mein maine itni lassi pi ki pet bhar gaya.,pi,HI EN HI HI HI HI HI HI HI HI HI
+1843,Office ke tasks complete karke chai pi lo.,pi,EN HI EN EN HI HI HI HI
+1844,"Shopping se thak gaye ho, thoda juice pi lo.",pi,EN HI HI HI HI HI EN HI HI
+1845,Laptop theek karte-karte maine teen cup coffee pi li.,pi,EN HI HI HI HI EN EN HI HI
+1846,Bhai ne saara doodh pi liya.,pi,HI HI HI HI HI HI
+1847,Maine baaki ka paani pehle hi pi liya hai.,pi,HI HI HI HI HI HI HI HI HI
+1848,Didi aur bhai ne travel ke liye nikalne se pehle chai pi.,pi,HI HI HI HI EN HI HI HI HI HI HI HI
+1849,Kal ki meeting mein meri presentation mein pi ka use hoga.,pi,HI HI EN HI HI EN HI EN HI EN HI
+1850,Maa ke naye smartphone ke calculator mein pi ka button hai.,pi,HI HI HI EN HI EN HI EN HI EN HI
+1851,Meri dost ne mujhe ek math book dikhayi jismein pi ki values thi.,pi,HI HI HI HI HI EN EN HI HI EN HI EN HI
+1852,Aaj dinner par pi ki value par bahas ho gayi.,pi,HI EN HI EN HI EN HI HI HI HI
+1853,Mera tech ka kaam bhi pi jaise formulas se juda hai.,pi,HI EN HI HI HI EN HI EN HI HI HI
+1854,Train ke wheel ki circumference nikalne ke liye pi chahiye.,pi,EN HI EN HI EN HI HI HI EN HI
+1855,Shopping karte waqt maine ek pi wali t-shirt dekhi.,pi,EN HI HI HI HI EN HI EN HI
+1856,Aaj maine Google par pi ke baare mein search kiya aur interesting information mili.,pi,HI HI NAME HI EN HI HI HI EN HI HI EN EN HI
+1857,"Meri mom math teacher hain, woh bachchon ko pi samjhati hain.",pi,HI EN EN EN HI HI HI HI EN HI HI
+1858,Bhai ne bataya ki office mein March fourteen ko pi day manaya gaya.,pi,HI HI HI HI EN HI EN EN HI EN EN HI HI
+1859,Ek din maine pi ke digits yaad karne ki koshish ki.,pi,HI HI HI EN HI EN HI HI HI HI HI
+1860,Tech support waale log bhi pi ka formula jaante hain.,pi,EN EN HI HI HI EN HI EN HI HI
+1861,Maine calculator se pi ki value nikali.,pi,HI EN HI EN HI EN HI
+1862,Office ke software mein pi ki value 3.14 set hai.,pi,EN HI EN HI EN HI EN HI EN HI
+1863,GPS mein pi ka calculation galat ho toh distance galat aa sakta hai.,pi,EN HI EN HI EN HI HI HI EN HI HI HI HI
+1864,Kya aapko pi ki exact value pata hai?,pi,HI HI EN HI EN EN HI HI
+1865,"Bhaiya, circle ka area pi r square hota hai na?",pi,HI EN HI EN EN EN EN HI HI HI
+1866,"Tech support team ne pi ka calculation kaise kiya, yeh dekhna padega.",pi,EN EN EN HI EN HI EN HI HI HI HI HI
+1867,Mera friend pi par ek research paper likh raha hai.,pi,HI EN EN HI HI EN EN HI HI HI
+1868,Pi ki value kaise calculate karte ho tum?,pi,EN HI EN HI EN HI HI HI
+1869,Bazaar mein mujhe pi se related kuch books dikhi.,pi,HI HI HI EN HI EN HI EN HI
+1870,Kya aapne pi ki value lekar calculation check kar li?,pi,HI HI EN HI EN HI EN EN HI HI
+1871,Office ke engineers pi ka use karke designs banate hain.,pi,EN HI EN EN HI EN HI EN HI HI
+1872,Travel ka distance calculate karne ke liye pi ka formula use kar sakte hain.,pi,EN HI EN EN HI HI HI EN HI EN EN HI HI HI
+1873,Pizza ka area nikalne ke liye pi aur radius ka formula use karte hain.,pi,EN HI EN HI HI HI EN HI EN HI EN EN HI HI
+1874,Is company ka market par ek tarah se raj hai.,raj,HI EN HI EN HI HI HI HI HI HI
+1875,Office mein boss sab par raj karna chahte hain.,raj,EN HI EN HI HI HI HI HI HI
+1876,Mughal badshah ne Bharat par saalon tak raj kiya.,raj,HI HI HI NAME HI HI HI HI HI
+1877,Is shehar mein ek hi restaurant ka raj chalta hai.,raj,HI HI HI HI HI EN HI HI HI HI
+1878,Bhai ke birthday par woh poore ghar par raj karega.,raj,HI HI EN HI HI HI HI HI HI HI
+1879,Shopping ke maamle mein meri behen ka raj chalta hai.,raj,EN HI HI HI HI HI HI HI HI HI
+1880,Tech market par kuch badi companies ka raj hai.,raj,EN EN HI HI HI EN HI HI HI
+1881,Mere dost ke dil par uski maa ka raj hai.,raj,HI HI HI HI HI HI HI HI HI HI
+1882,"Ghar mein naya kutta aaya hai, ab poore ghar par uska raj hai.",raj,HI HI HI HI HI HI HI HI HI HI HI HI HI
+1883,Aaj office mein boss ka raj chal raha hai.,raj,HI EN HI EN HI HI HI HI HI
+1884,Payment apps ki duniya mein ek hi app ka raj hai.,raj,EN EN HI HI HI HI HI EN HI HI HI
+1885,Office ki kursi par ab mera raj hai.,raj,EN HI HI HI HI HI HI HI
+1886,Ghar mein remote par hamesha bhai ka raj chalta hai.,raj,HI HI EN HI HI HI HI HI HI HI
+1887,Is shopping complex mein ek hi parivaar ka raj hai.,raj,HI EN EN HI HI HI HI HI HI HI
+1888,Raja ne apni praja par nyaay se raj kiya.,raj,HI HI HI HI HI HI HI HI HI
+1889,Tech support team mein senior engineer ka raj chalta hai.,raj,EN EN EN HI EN EN HI HI HI HI
+1890,Kitchen mein maa ka raj chalta hai.,raj,EN HI HI HI HI HI HI
+1891,Office mein HR ka raj chalta hai.,raj,EN HI EN HI HI HI HI
+1892,Puraane zamaane mein raja-maharaja raj karte the.,raj,HI HI HI HI HI HI HI
+1893,Bazaar mein ek hi dukaandaar ka raj chalta hai.,raj,HI HI HI HI HI HI HI HI HI
+1894,Ghar ke TV par dadi ka raj hai.,raj,HI HI EN HI HI HI HI HI
+1895,Sports mein ek team ka saalon se raj hai.,raj,EN HI HI EN HI HI HI HI HI
+1896,Hamare ghar mein dadi ka raj chalta hai.,raj,HI HI HI HI HI HI HI HI
+1897,Hamari family ne kabhi us gaon par raj kiya tha.,raj,HI EN HI HI HI HI HI HI HI HI
+1898,Us restaurant par ek hi chef ka raj chalta hai.,raj,HI EN HI HI HI EN HI HI HI HI
+1899,History class mein British Raj ke baare mein padhaya gaya.,raj,EN EN HI EN EN HI HI HI HI HI
+1900,Office mein colleague British Raj par ek documentary dekh raha tha.,raj,EN HI EN EN EN HI HI EN HI HI HI
+1901,Mumbai aur Delhi mein British Raj ki kai buildings hain.,raj,NAME HI NAME HI EN EN HI HI EN HI
+1902,Is restaurant ka decor British Raj era jaisa hai.,raj,HI EN HI EN EN EN EN HI HI
+1903,Family ke saath humne Raj era ka museum dekha.,raj,EN HI HI HI EN EN HI EN HI
+1904,Maine online British Raj par ek book order ki.,raj,HI EN EN EN HI HI EN EN HI
+1905,Raj ke dauraan Indian railways ka network bana.,raj,EN HI HI EN EN HI EN HI
+1906,Dadaji British Raj ke zamaane ki kahaaniyan sunaate the.,raj,HI EN EN HI HI HI HI HI HI
+1907,Shimla British Raj ke time ki summer capital thi.,raj,NAME EN EN HI EN HI EN EN HI
+1908,Yeh hotel Raj era ki ek purani building mein hai.,raj,HI EN EN EN HI HI HI EN HI HI
+1909,Maine Raj era ke coins ka collection kharida.,raj,HI EN EN HI EN HI EN HI
+1910,Cousin ki wedding ek Raj style palace mein hogi.,raj,EN HI EN HI EN EN EN HI HI
+1911,British Raj ke time ke stamps online bik rahe hain.,raj,EN EN HI EN HI EN EN HI HI HI
+1912,Mall mein Raj era ki photos ki exhibition lagi thi.,raj,EN HI EN EN HI EN HI EN HI HI
+1913,Travel guide ne British Raj ke time ke bridges dikhaye.,raj,EN EN HI EN EN HI EN HI EN HI
+1914,Main family event British Raj theme par organize kar raha hoon.,raj,HI EN EN EN EN EN HI EN HI HI HI
+1915,Is restaurant ka menu Raj era ki recipes par based hai.,raj,HI EN HI EN EN EN HI EN HI EN HI
+1916,Bank ki purani building British Raj ke time ki hai.,raj,EN HI HI EN EN EN HI EN HI HI
+1917,Office ke paas Raj era ka ek clock tower hai.,raj,EN HI HI EN EN HI HI EN EN HI
+1918,Delhi mein Raj era ki architecture dekhne laayak hai.,raj,NAME HI EN EN HI EN HI HI HI
+1919,Maine British Raj par ek web series dekhi.,raj,HI EN EN HI HI EN EN HI
+1920,Office waale British Raj par quiz organize kar rahe hain.,raj,EN HI EN EN HI EN EN HI HI HI
+1921,Yeh naya restaurant Raj era ki theme par bana hai.,raj,HI HI EN EN EN HI EN HI HI HI
+1922,Meri patni ko British Raj ki history mein bahut interest hai.,raj,HI HI HI EN EN HI EN HI HI EN HI
+1923,Kolkata British Raj ke time India ki capital thi.,raj,NAME EN EN HI EN NAME HI EN HI
+1924,"Mera bank payment ho gaya, Ram ji ki kripa hai.",ram,HI EN EN HI HI HI HI HI HI HI
+1925,Office jaane se pehle main Ram ka naam leta hoon.,ram,EN HI HI HI HI HI HI HI HI HI
+1926,"Bus ticket mil gaya, sab Ram ki maya hai.",ram,EN EN HI HI HI HI HI HI HI
+1927,"Ram Navami par maa ne biryani nahi, kheer banayi.",ram,HI HI HI HI HI HI HI HI HI
+1928,Bhai ke ghar mein Ram ki pooja ho rahi thi.,ram,HI HI HI HI HI HI HI HI HI HI
+1929,"Laptop kharab ho gaya, ab Ram hi bachaye.",ram,EN HI HI HI HI HI HI HI
+1930,Shopping ke baad hum Ram mandir gaye.,ram,EN HI HI HI HI HI HI
+1931,Travel plan pakka hone ke baad humne Ram ka dhanyavaad kiya.,ram,EN EN HI HI HI HI HI HI HI HI HI
+1932,"Phone ki battery khatam ho gayi, Ram jaane ab kya hoga.",ram,EN HI EN HI HI HI HI HI HI HI HI
+1933,Mere friend ne Ayodhya mein Ram mandir dekha.,ram,HI EN HI NAME HI HI HI HI
+1934,Dadi roz subah Ram ka bhajan gaati hain.,ram,HI HI HI HI HI HI HI HI
+1935,Meri family Ram ke naam se pooja karti hai.,ram,HI EN HI HI HI HI HI HI HI
+1936,Travel agent ne Ayodhya mein Ram mandir ke darshan ka ticket bana diya.,ram,EN EN HI NAME HI HI HI HI HI HI EN HI HI
+1937,Khush hokar maine Ram ki prarthana ki.,ram,HI HI HI HI HI HI HI
+1938,Diwali par Ram ke ghar lautne ki khushi manayi jaati hai.,ram,NAME HI HI HI HI HI HI HI HI HI HI
+1939,Shopping mall mein Ram Leela ka stage laga tha.,ram,EN EN HI HI HI HI EN HI HI
+1940,Office mein kisi ne Ram ki tasveer lagayi hai.,ram,EN HI HI HI HI HI HI HI HI
+1941,"Payment ho gaya, Ram ka shukriya.",ram,EN HI HI HI HI HI
+1942,Ram ke bhakt kabhi haar nahi maante.,ram,HI HI HI HI HI HI HI
+1943,"Bhaiya, yeh restaurant Ram ghat ke paas hai.",ram,HI HI EN HI HI HI HI HI
+1944,Ram Leela dekhne ke liye travel booking karni hai.,ram,HI HI HI HI HI EN EN HI HI
+1945,Ram Navami ke liye mujhe parivaar ke liye gifts kharidne hain.,ram,HI HI HI HI HI HI HI HI EN HI HI
+1946,Hum dost milkar Ram ke bhajan ga rahe the.,ram,HI HI HI HI HI HI HI HI HI
+1947,Maa ne Ram ki aarti ki.,ram,HI HI HI HI HI HI
+1948,Office aur ghar dono jagah Ram ka aashirvaad hai.,ram,EN HI HI HI HI HI HI HI HI
+1949,"Office ke computer ki RAM upgrade ki, ab zyada tasks ho rahe hain.",ram,EN HI EN HI EN EN HI HI HI EN HI HI HI
+1950,Bachcha gaming ke liye zyada RAM waala laptop chahta hai.,ram,HI EN HI HI HI EN HI EN HI HI
+1951,Main apne smartphone ki RAM check kar raha hoon.,ram,HI HI EN HI EN EN HI HI HI
+1952,Pehle naye RAM stick ki payment kar denge.,ram,HI HI EN EN HI EN HI HI
+1953,Is phone mein kitni RAM hai?,ram,HI EN HI HI EN HI
+1954,Gaon mein humne ek ram dekha jiske bade-bade seeng the.,ram,HI HI HI HI EN HI HI HI HI HI
+1955,Tech support ne laptop ki RAM upgrade karne mein madad ki.,ram,EN EN HI EN HI EN EN HI HI HI HI
+1956,Main aur mera dost nayi RAM ke liye budget soch rahe hain.,ram,HI HI HI HI HI EN HI HI EN HI HI HI
+1957,Online shopping se RAM khareedi aur payment kar diya.,ram,EN EN HI EN HI HI EN HI HI
+1958,Maine office ke computers ki RAM upgrade ki payment kar di.,ram,HI EN HI EN HI EN EN HI EN HI HI
+1959,"Maa ne poocha, yeh RAM kya hota hai?",ram,HI HI HI HI EN HI HI HI
+1960,Zyada apps khulne se RAM bhar jaati hai.,ram,HI EN HI HI EN HI HI HI
+1961,Farm par ek ram ne bachchon ko dhakka maar diya.,ram,EN HI HI EN HI HI HI HI HI HI
+1962,Mujhe ek aur RAM memory chip chahiye.,ram,HI HI HI EN EN EN HI
+1963,Bhai purane laptop se RAM nikaal raha hai.,ram,HI HI EN HI EN HI HI HI
+1964,Travel karte samay mere laptop mein RAM kam pad rahi hai.,ram,EN HI HI HI EN HI EN HI HI HI HI
+1965,Video editing ke liye zyada RAM chahiye.,ram,EN EN HI HI HI EN HI
+1966,Office mein baar-baar RAM usage check karna padta hai.,ram,EN HI HI EN EN EN HI HI HI
+1967,Shopping site par RAM par bada discount hai.,ram,EN EN HI EN HI HI EN HI
+1968,Zoo mein ek bada ram tha jiske seeng ghoome hue the.,ram,EN HI HI HI EN HI HI HI HI HI HI
+1969,Is laptop mein RAM ka price kitna hai?,ram,HI EN HI EN HI EN HI HI
+1970,Farm waale ne bataya ki ram ki oon bahut garam hoti hai.,ram,EN HI HI HI HI EN HI HI HI HI HI HI
+1971,Uncle ke laptop mein sirf 4 GB RAM hai.,ram,EN HI EN HI HI HI EN EN HI
+1972,"Phone ki RAM full ho gayi hai, kuch apps band karo.",ram,EN HI EN EN HI HI HI HI EN HI HI
+1973,Computer shop par 16 GB RAM kitne ki hai?,ram,EN EN HI HI EN EN HI HI HI

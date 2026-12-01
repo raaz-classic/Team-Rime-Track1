@@ -1,0 +1,13 @@
+# Speech synthesis (synthesize_part3.py + inference.py, the Part 2 Svara voice system).
+# Install on top of the frontend environment (README steps 3-5).
+#
+# NOT YET PINNED: these were installed unpinned (pip install -U) when the Part 2 system ran.
+# Before the freeze, replace each line with the exact version from the environment that
+# generates the final outputs:   pip freeze | grep -i -E "snac|peft|librosa|noisereduce|soundfile|accelerate"
+snac
+peft
+librosa
+noisereduce
+soundfile
+accelerate
+# FFmpeg (system package) is only needed if soundfile cannot read the reference audio format.

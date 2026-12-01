@@ -1,0 +1,181 @@
+# Part 3 word-language TEST SET (evaluation only, never training data).
+# Written for evaluation by an AI assistant (Claude), to be checked by a Hindi speaker on the team.
+# Format: id | lang_pair | group | reply text with annotations
+#   {word|HI} / {word|EN}  = the gold reading of an ambiguous word (scored)
+#   {Name|NAME}            = a person, place or brand name token (scored)
+#   all other words are not scored.
+# Groups:
+#   A_seen     homographs that appear in training (batches 001-013), both senses
+#   B_heldout  homographs held out of training (gala, lab, mad, man)
+#   C_new      ambiguous words never in homonyms.csv or the training data
+#              (mere, pure, sake, jab, chat, mile, pass, par)
+#   D_names    names, places and brands (hi-en and ta-en)
+
+# ---------------- A_seen: the ----------------
+a001 | hi-en | A_seen | {Sir|EN}, kal aap branch mein {the|HI} kya? Hamare records mein aapka visit 3:15 PM par dikh raha hai.
+a002 | hi-en | A_seen | Kripya {the|EN} OTP sent to your mobile enter karein, phir payment of ₹1,499 complete ho jayega.
+a003 | hi-en | A_seen | Aapke documents pichhle hafte tak pending {the|HI}, ab sab verify ho chuke hain.
+a004 | hi-en | A_seen | Please check {the|EN} status in {the|EN} app, aapka refund 5-7 din mein aayega.
+a005 | hi-en | A_seen | Jab aap counter par {the|HI}, tab system down tha, isliye token number 42 generate nahi hua.
+a006 | hi-en | A_seen | Aap {the|EN} last date yaad rakhiye: premium 15/12/2026 tak bharna hai.
+# ---------------- to ----------------
+a007 | hi-en | A_seen | Agar OTP nahi aaya {to|HI} 5 minute baad dobara try kijiye.
+a008 | hi-en | A_seen | Aapko ID proof upload karna hai {to|EN} verify your account.
+a009 | hi-en | A_seen | Aap {to|HI} pehle hi ₹500 pay kar chuke hain, dobara payment mat kijiye.
+a010 | hi-en | A_seen | Refund aapke original payment method {to|EN} bheja jayega, 3 working days mein.
+a011 | hi-en | A_seen | {Main|HI} {to|HI} kal hi aapko call karne wala tha, achha hua aapne khud call kiya.
+# ---------------- me ----------------
+a012 | hi-en | A_seen | Aapka parcel abhi Pune hub {me|HI} hai aur kal deliver hoga.
+a013 | hi-en | A_seen | Customer ne likha tha "please don't call {me|EN} on Sunday", isliye hum Monday ko call karenge.
+a014 | hi-en | A_seen | Statement {me|HI} last 3 transactions dikh rahe hain, please check kar lijiye.
+a015 | hi-en | A_seen | Customer ne likha: please call {me|EN} after 6 PM, isliye hum shaam ko call karenge.
+# ---------------- main ----------------
+a016 | hi-en | A_seen | {Main|HI} aapki request abhi escalate kar raha hoon, ticket number TK4521 hai.
+a017 | hi-en | A_seen | Aapka account {main|EN} branch mein transfer ho gaya hai, naya IFSC SBIN0001234 hai.
+a018 | hi-en | A_seen | {Main|HI} confirm karti hoon ki aapki booking 2 adults ke liye hai.
+a019 | hi-en | A_seen | Hospital ka {main|EN} gate abhi band hai, kripya gate number 3 se aaiye.
+# ---------------- in ----------------
+a020 | hi-en | A_seen | {In|HI} sabhi documents ki photocopy saath laaiye: Aadhaar, PAN aur passport photo.
+a021 | hi-en | A_seen | Aapka order {in|EN} transit hai, expected delivery 28/11/2026 hai.
+a022 | hi-en | A_seen | {In|HI} dono transactions mein se ek duplicate lag raha hai, hum check kar rahe hain.
+a023 | hi-en | A_seen | Kripya {in|EN} person verification ke liye branch aaiye.
+# ---------------- is ----------------
+a024 | hi-en | A_seen | {Is|HI} mahine ka bill ₹2,340 hai aur due date 10 tarikh hai.
+a025 | hi-en | A_seen | Aapka plan {is|EN} active till 31/12/2026, uske baad renew karna hoga.
+a026 | hi-en | A_seen | {Is|HI} number par sirf WhatsApp support available hai.
+a027 | hi-en | A_seen | Your request {is|EN} under process, kripya 24 ghante wait kijiye.
+# ---------------- do ----------------
+a028 | hi-en | A_seen | Kripya apna registered mobile number bata {do|HI}, main OTP bhej deti hoon.
+a029 | hi-en | A_seen | Please {do|EN} not share your PIN with anyone, bank kabhi PIN nahi maangta.
+a030 | hi-en | A_seen | Aapke {do|HI} orders ek saath deliver honge, dono ka tracking ID same hai.
+a031 | hi-en | A_seen | Agar aap {do|EN} not receive the SMS, toh 1800-123-4567 par call kijiye.
+# ---------------- per ----------------
+a032 | hi-en | A_seen | Interest rate 8.5% {per|EN} annum hai aur EMI ₹4,999 aayegi.
+a033 | hi-en | A_seen | Aapka parcel gate {per|HI} chhod diya gaya hai, kripya collect kar lijiye.
+a034 | hi-en | A_seen | Data charges ₹10 {per|EN} GB lagenge jab daily limit khatam ho jayegi.
+a035 | hi-en | A_seen | Payment ho gaya tha, {per|HI} receipt generate nahi hui, hum dobara bhej rahe hain.
+# ---------------- hum ----------------
+a036 | hi-en | A_seen | {Hum|HI} aapko 2 working days mein update denge.
+a037 | hi-en | A_seen | {Hum|HI} maafi chahte hain, aapki complaint number 7788 par kaam chal raha hai.
+# ---------------- ho ----------------
+a038 | hi-en | A_seen | Aapka KYC complete {ho|HI} gaya hai, ab aap transaction kar sakte hain.
+a039 | hi-en | A_seen | Agar aapko koi aur sawaal {ho|HI} toh isi number par message kijiye.
+# ---------------- us ----------------
+a040 | hi-en | A_seen | Kisi bhi problem ke liye contact {us|EN} at care@bankmail.in ya helpline par.
+a041 | hi-en | A_seen | {Us|HI} din aapki payment fail hui thi, uska refund aa chuka hai.
+a042 | hi-en | A_seen | Please let {us|EN} know aapko kaunsa slot suit karega, morning ya evening.
+a043 | hi-en | A_seen | {Us|HI} branch mein locker available nahi hai, kripya doosri branch try kijiye.
+# ---------------- so ----------------
+a044 | hi-en | A_seen | Aap raat ko {so|HI} jaiye, report subah 8 baje tak mail ho jayegi.
+a045 | hi-en | A_seen | Network slow tha, {so|EN} payment pending dikh raha hai.
+a046 | hi-en | A_seen | Baby {so|HI} rahi ho toh hum baad mein call kar lenge, madam.
+# ---------------- are ----------------
+a047 | hi-en | A_seen | {Are|HI} sir, aapka payment toh kal hi ho gaya tha!
+a048 | hi-en | A_seen | Your tickets {are|EN} confirmed, PNR 4521367890 hai.
+a049 | hi-en | A_seen | {Are|HI} madam, chinta mat kijiye, card block ho chuka hai.
+a050 | hi-en | A_seen | Aapke documents {are|EN} complete, ab sirf signature baaki hai.
+# ---------------- hi ----------------
+a051 | hi-en | A_seen | {Hi|EN} Rohit ji, aapka order ship ho gaya hai.
+a052 | hi-en | A_seen | Aaj {hi|HI} payment kar dijiye, warna late fee lagegi.
+a053 | hi-en | A_seen | {Hi|EN}, main Swati bol rahi hoon customer care se.
+a054 | hi-en | A_seen | Yeh offer sirf aapke liye {hi|HI} hai, kal tak valid hai.
+# ---------------- use ----------------
+a055 | hi-en | A_seen | Please {use|EN} the app to download your statement.
+a056 | hi-en | A_seen | Agar card mil jaye toh {use|HI} turant block kar dijiye.
+a057 | hi-en | A_seen | Aap UPI {use|EN} karke bhi bill pay kar sakte hain.
+a058 | hi-en | A_seen | Agent ne parcel aapke padosi ko diya, {use|HI} receipt bhi di gayi hai.
+# ---------------- log ----------------
+a059 | hi-en | A_seen | Kripya app mein dobara {log|EN} in kijiye aur password reset kijiye.
+a060 | hi-en | A_seen | Kai {log|HI} isi issue ki complaint kar chuke hain, hum fix kar rahe hain.
+a061 | hi-en | A_seen | Aapke account mein kisi ne naye device se {log|EN} in kiya tha, kya woh aap {the|HI}?
+a062 | hi-en | A_seen | Hospital mein visitors {log|HI} sirf 4 se 6 baje tak mil sakte hain.
+# ---------------- bus ----------------
+a063 | hi-en | A_seen | Aapki {bus|EN} 10:30 PM par Majestic stand se niklegi.
+a064 | hi-en | A_seen | {Bus|HI} ek baar OTP daal dijiye, payment ho jayega.
+a065 | hi-en | A_seen | {Bus|EN} ka seat number 14 hai aur boarding point Kashmere Gate hai.
+a066 | hi-en | A_seen | {Bus|HI} 2 minute aur, aapka call connect ho raha hai.
+# ---------------- band ----------------
+a067 | hi-en | A_seen | Aapka debit card temporary {band|HI} kar diya gaya hai.
+a068 | hi-en | A_seen | Aapka fitness {band|EN} replacement ke liye pick up ho jayega.
+a069 | hi-en | A_seen | Kal bank holiday hai, sabhi branches {band|HI} rahengi.
+a070 | hi-en | A_seen | Event mein live {band|EN} performance 8 PM se shuru hogi.
+# ---------------- din / tab / lag / mat / pal / ya ----------------
+a071 | hi-en | A_seen | Aapka refund 7 {din|HI} mein account mein aa jayega.
+a072 | hi-en | A_seen | Jab payment confirm hoga {tab|HI} hi ticket generate hoga.
+a073 | hi-en | A_seen | App ke Orders {tab|EN} mein jaakar invoice download kijiye.
+a074 | hi-en | A_seen | Video call mein {lag|EN} aa raha hai, isliye audio call par shift karte hain.
+a075 | hi-en | A_seen | Aapka plan renew hone mein 2 ghante {lag|HI} sakte hain.
+a076 | hi-en | A_seen | Kripya kisi ko OTP {mat|HI} bataiye.
+a077 | hi-en | A_seen | Yoga {mat|EN} ka order cancel ho gaya hai, refund 5 din mein aayega.
+a078 | hi-en | A_seen | Bas ek {pal|HI} rukiye, main aapka record nikaal raha hoon.
+a079 | hi-en | A_seen | Aap card {ya|HI} UPI se payment kar sakte hain.
+
+# ---------------- B_heldout: gala / lab / mad / man ----------------
+b001 | hi-en | B_heldout | Doctor ne bataya ki aapke {gala|HI} ka infection 5 din mein theek ho jayega.
+b002 | hi-en | B_heldout | Annual {gala|EN} dinner ka pass aapke email par bhej diya gaya hai.
+b003 | hi-en | B_heldout | Agar {gala|HI} dard kare toh garam paani piyiye aur 2 din baad check-up karaiye.
+b004 | hi-en | B_heldout | Company {gala|EN} event 20/12/2026 ko Taj hotel mein hai.
+b005 | hi-en | B_heldout | Aapke blood test ki report {lab|EN} se aa gayi hai.
+b006 | hi-en | B_heldout | {Lab|EN} ka sample collection kal subah 7 baje hoga.
+b007 | hi-en | B_heldout | Computer {lab|EN} ka access card aapko reception se milega.
+b008 | hi-en | B_heldout | Yeh kharcha kis {mad|HI} mein dikhaya jaye, travel ya office supplies?
+b009 | hi-en | B_heldout | Customer bahut {mad|EN} tha kyunki refund 2 baar fail hua.
+b010 | hi-en | B_heldout | Budget ki har {mad|HI} ka hisaab statement mein alag diya gaya hai.
+b011 | hi-en | B_heldout | Delivery {man|EN} 5 baje tak aapke ghar pahunch jayega.
+b012 | hi-en | B_heldout | Agar aapka {man|HI} na ho toh appointment agle hafte shift kar sakte hain.
+b013 | hi-en | B_heldout | Service {man|EN} ne meter reading 4521 note ki hai.
+b014 | hi-en | B_heldout | Aapka {man|HI} kare toh aap online bhi renew kar sakte hain.
+
+# ---------------- C_new: never seen in training ----------------
+c001 | hi-en | C_new | {Mere|HI} hisaab se aapka refund kal tak aa jayega.
+c002 | hi-en | C_new | Yeh sirf ek {mere|EN} formality hai, 2 minute lagenge.
+c003 | hi-en | C_new | {Mere|HI} paas aapka naya card number aa gaya hai.
+c004 | hi-en | C_new | Aapke {pure|HI} mahine ka bill ₹1,250 hai.
+c005 | hi-en | C_new | Yeh coin {pure|EN} silver ka hai, certificate saath milega.
+c006 | hi-en | C_new | {Pure|HI} din ka data pack sirf ₹19 mein hai.
+c007 | hi-en | C_new | Taaki aapka kaam jaldi ho {sake|HI}, kripya documents abhi upload kijiye.
+c008 | hi-en | C_new | Safety ke {sake|EN}, hum aapka card temporarily block kar rahe hain.
+c009 | hi-en | C_new | Agar aap kal aa {sake|HI} toh 11 baje ka slot book kar deti hoon.
+c010 | hi-en | C_new | {Jab|HI} aapka payment clear hoga, hum SMS bhejenge.
+c011 | hi-en | C_new | Aapka booster {jab|EN} 15/12/2026 ko due hai, vaccination centre mein aaiye.
+c012 | hi-en | C_new | {Jab|HI} tak OTP verify nahi hota, account lock rahega.
+c013 | hi-en | C_new | Kripya live {chat|EN} par apna ticket number share kijiye.
+c014 | hi-en | C_new | Aapke order mein 2 plate {chat|HI} aur 1 lassi hai, total ₹180.
+c015 | hi-en | C_new | {Chat|EN} support 24 ghante available hai.
+c016 | hi-en | C_new | Aapko documents {mile|HI} ya nahi, kripya confirm kijiye.
+c017 | hi-en | C_new | Har {mile|EN} par extra ₹12 charge lagega, outstation trip ke liye.
+c018 | hi-en | C_new | Agar aapko refund na {mile|HI} toh 48 ghante baad call kijiye.
+c019 | hi-en | C_new | Aapka boarding {pass|EN} email par bhej diya gaya hai.
+c020 | hi-en | C_new | Aapke ghar ke {pass|HI} wala ATM abhi kaam nahi kar raha.
+c021 | hi-en | C_new | Monthly metro {pass|EN} 30/11/2026 ko expire ho raha hai.
+c022 | hi-en | C_new | Nearest branch aapke office ke {pass|HI} hai, sirf 500 metre door.
+c023 | hi-en | C_new | Yeh bond {par|EN} value ₹1,000 par issue hua hai.
+c024 | hi-en | C_new | Kripya counter number 4 {par|HI} jaaiye.
+c025 | hi-en | C_new | Aapke shares {par|EN} se upar trade ho rahe hain.
+c026 | hi-en | C_new | Main aapko 10 minute mein isi number {par|HI} call back karti hoon.
+
+# ---------------- D_names: hi-en ----------------
+d001 | hi-en | D_names | {Rahul|NAME} {Verma|NAME} ji, aapka loan ₹3.5 lakh approve ho gaya hai.
+d002 | hi-en | D_names | {Priyanka|NAME} ji, aapki {Indigo|NAME} flight 6E-2134 {Bengaluru|NAME} se 7:40 PM par udegi.
+d003 | hi-en | D_names | Aapka {Flipkart|NAME} order {Hyderabad|NAME} hub se dispatch ho gaya hai.
+d004 | hi-en | D_names | Dr. {Mehrotra|NAME} ki appointment 12:15 PM par confirm hai.
+d005 | hi-en | D_names | {Sukhwinder|NAME} {Kaur|NAME} ji, aapka passport {Chandigarh|NAME} office mein ready hai.
+d006 | hi-en | D_names | {Mohammed|NAME} {Irfan|NAME} sahab, aapki complaint {Lucknow|NAME} division ko bhej di gayi hai.
+d007 | hi-en | D_names | Aapka {Paytm|NAME} wallet se ₹250 ka refund {Zomato|NAME} ne process kar diya hai.
+d008 | hi-en | D_names | {Ananya|NAME} {Bhattacharya|NAME} ji, aapki train {Howrah|NAME} se 6:05 AM par chalegi.
+d009 | hi-en | D_names | {Ritesh|NAME} ji, {Apollo|NAME} pharmacy se aapki medicines aaj deliver hongi.
+d010 | hi-en | D_names | {Lakshmi|NAME} ji, aapka gas cylinder {Indane|NAME} agency se kal aayega.
+d011 | hi-en | D_names | {Joseph|NAME} {Fernandes|NAME} ji, aapka {Goa|NAME} wala parcel return ho gaya hai.
+d012 | hi-en | D_names | {Kunal|NAME} {Chatterjee|NAME} ji, {Kolkata|NAME} branch ne aapka cheque clear kar diya hai.
+
+# ---------------- D_names: ta-en ----------------
+t001 | ta-en | D_names | {Senthil|NAME} {Kumar|NAME} அவர்களே, உங்கள் loan ₹3.5 lakh approve ஆகிவிட்டது.
+t002 | ta-en | D_names | {Meenakshi|NAME} அவர்களே, உங்கள் {Indigo|NAME} flight {Coimbatore|NAME}-ல் இருந்து 7:40 PMக்கு புறப்படும்.
+t003 | ta-en | D_names | உங்கள் {Swiggy|NAME} order {Madurai|NAME} store-ல் இருந்து அனுப்பப்பட்டது.
+t004 | ta-en | D_names | Dr. {Ramanathan|NAME} அவர்களின் appointment 12:15 PMக்கு confirm ஆகிவிட்டது.
+t005 | ta-en | D_names | {Revathi|NAME} {Subramaniam|NAME}, உங்கள் passport {Trichy|NAME} office-ல் ready ஆக உள்ளது.
+t006 | ta-en | D_names | {Abdul|NAME} {Rahman|NAME} அவர்களே, உங்கள் complaint {Salem|NAME} division-க்கு அனுப்பப்பட்டது.
+t007 | ta-en | D_names | உங்கள் {PhonePe|NAME} payment ₹250 {Zepto|NAME} மூலம் refund செய்யப்பட்டது.
+t008 | ta-en | D_names | {Karthikeyan|NAME} அவர்களே, உங்கள் train {Egmore|NAME}-ல் இருந்து 6:05 AMக்கு புறப்படும்.
+t009 | ta-en | D_names | {Vasanthi|NAME} அவர்களே, {Apollo|NAME} pharmacy-ல் இருந்து உங்கள் medicines இன்று deliver ஆகும்.
+t010 | ta-en | D_names | {Gopinath|NAME} {Pillai|NAME} அவர்களே, உங்கள் parcel {Tirunelveli|NAME}-க்கு return ஆகிவிட்டது.

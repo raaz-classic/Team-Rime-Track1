@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+1974,Office jaate waqt mere sir mein dard ho raha hai.,sir,EN HI HI HI HI HI HI HI HI HI
+1975,Payment ki tension se mera sir bhaari ho gaya.,sir,EN HI EN HI HI HI HI HI HI
+1976,Travel booking mein itni der lagi ki sir ghoomne laga.,sir,EN EN HI HI HI HI HI HI HI HI
+1977,Khana khane ke baad bhi sir dard theek nahi hua.,sir,HI HI HI HI HI HI HI HI HI HI
+1978,Phone dekhte-dekhte mera sir dukhne laga.,sir,EN HI HI HI HI HI
+1979,Bhaiya ke sir par chot lagi hai.,sir,HI HI HI HI HI HI HI
+1980,Shopping centre ki bheed mein mera sir chakra gaya.,sir,EN EN HI HI HI HI HI HI HI
+1981,Office ka saara kaam mere sir par aa gaya hai.,sir,EN HI HI HI HI HI HI HI HI HI
+1982,"Darwaze se sir takra gaya, bahut dard ho raha hai.",sir,HI HI HI HI HI HI HI HI HI HI
+1983,Tech support ke call ke baad sir halka hua.,sir,EN EN HI EN HI HI HI HI HI
+1984,Salary late hone ki tension se sir phat raha hai.,sir,EN EN HI HI EN HI HI HI HI HI
+1985,Office mein itne changes hain ki sir chakra raha hai.,sir,EN HI HI EN HI HI HI HI HI HI
+1986,Train cancel hone ki khabar sunkar maine sir pakad liya.,sir,EN EN HI HI HI HI HI HI HI HI
+1987,Galat address par pizza aane se mera sir ghoom gaya.,sir,HI EN HI EN HI HI HI HI HI HI
+1988,Bhaiya ki wedding ki zimmedari mere sir par hai.,sir,HI HI EN HI HI HI HI HI HI
+1989,Laptop par der tak kaam karne se sir dard ho jaata hai.,sir,EN HI HI HI HI HI HI HI HI HI HI HI
+1990,Laptop crash hone se mere sir par mushkil aa padi.,sir,EN EN HI HI HI HI HI HI HI HI
+1991,Shopping mall ki dhoop mein mera sir garam ho gaya.,sir,EN EN HI HI HI HI HI HI HI HI
+1992,Credit card number yaad karte-karte sir kharab ho gaya.,sir,EN EN EN HI HI HI HI HI HI
+1993,Photo mein uska sir kat gaya hai.,sir,EN HI HI HI HI HI HI
+1994,Monday ko itni payments hoti hain ki sir dukhne lagta hai.,sir,EN HI HI EN HI HI HI HI HI HI HI
+1995,Office mein AC ki hawa se sir mein dard hota hai.,sir,EN HI EN HI HI HI HI HI HI HI HI
+1996,Train mein baarish se mera sir bheeg gaya.,sir,EN HI HI HI HI HI HI HI
+1997,"Maa ne kaha, sir dhakkar bahar jaana.",sir,HI HI HI HI HI HI HI
+1998,"Mummy ne kaha, sir par tel lagao.",sir,HI HI HI HI HI HI HI
+1999,"Sir, please apna payment yahan se check kar lijiye.",sir,EN EN HI EN HI HI EN HI HI
+2000,"Sir, office meeting 10 baje confirm ho gayi hai.",sir,EN EN EN HI HI EN HI HI HI
+2001,"Sir, train mein seat booking confirm kar dijiye.",sir,EN EN HI EN EN EN HI HI
+2002,"Sir, ghar par khane ka plan hai, bachchon ko bhi le aaiye.",sir,EN HI HI HI HI EN HI HI HI HI HI HI
+2003,"Sir, mere bhai ne aapko message kiya hai, please reply kar dijiye.",sir,EN HI HI HI HI EN HI HI EN EN HI HI
+2004,"Sir, shopping discounts ki details bhej dijiye.",sir,EN EN EN HI EN HI HI
+2005,"Sir, bus ka ticket online book karna hai.",sir,EN EN HI EN EN EN HI HI
+2006,"Sir, aapka order ready hai, aap collect kar sakte hain.",sir,EN HI EN EN HI HI EN HI HI HI
+2007,"Sir, app ka password reset karna hai.",sir,EN EN HI EN EN HI HI
+2008,"Good morning sir, payment bill clear karne ki details bata dijiye.",sir,EN EN EN EN EN EN HI HI EN HI HI
+2009,"Sir, bus ticket ke liye card details bhej denge?",sir,EN EN EN HI HI EN EN HI HI
+2010,"Sir, lunch ke liye koi achha restaurant suggest kijiye.",sir,EN EN HI HI HI HI EN EN HI
+2011,"Sir, office ke baad main family ke saath shopping karne ja raha hoon.",sir,EN EN HI HI HI EN HI HI EN HI HI HI HI
+2012,"Sir, online order ke liye pehle login kijiye.",sir,EN EN EN HI HI HI EN HI
+2013,"Sir, aaj kis app se payment karna hai?",sir,EN HI HI EN HI EN HI HI
+2014,"Sir, main didi ke saath shopping mall mein hoon.",sir,EN HI HI HI HI EN EN HI HI
+2015,"Sir, hum aaj travel karne wale hain, kuch tips bhejiye.",sir,EN HI HI EN HI HI HI HI EN HI
+2016,"Sir, aapka address correct hoga toh delivery boy ghar aayega.",sir,EN HI EN EN HI HI EN EN HI HI
+2017,"Sir, bhaiya se chat karke bataiye kya bacha hai.",sir,EN HI HI EN HI HI HI HI HI
+2018,"Sir, maine payment card ki details submit kar di hain.",sir,EN HI EN EN HI EN EN HI HI HI
+2019,"Sir, maine travel ticket book karne ka plan bana liya hai.",sir,EN HI EN EN EN HI HI EN HI HI HI
+2020,"Sir, dinner ke liye restaurant reservation kar diya hai.",sir,EN EN HI HI EN EN HI HI HI
+2021,"Sir, bhaiya ne apna mobile phone kho diya.",sir,EN HI HI HI EN EN HI HI
+2022,"Sir, main shopping ke liye bazaar gaya tha.",sir,EN HI EN HI HI HI HI HI
+2023,"Sir, yeh tech support number bahut zaroori hai.",sir,EN HI EN EN EN HI HI HI
+2024,"Sun, mere bank account mein payment aaya ya nahi?",sun,HI HI EN EN HI EN HI HI HI
+2025,"Office mein kya chal raha hai, sun kar batao.",sun,EN HI HI HI HI HI HI HI HI
+2026,"Meri baat sun, bus ticket kaise confirm karte hain?",sun,HI HI HI EN EN HI EN HI HI
+2027,"Sun, aaj khane mein kya bana hai?",sun,HI HI HI HI HI HI HI
+2028,"Sun, tujhe pata hai mera bhai kahan hai?",sun,HI HI HI HI HI HI HI HI
+2029,"Sun, phone mein kya problem hai?",sun,HI EN HI HI EN HI
+2030,"Sun, ghar ke liye kya book kar rahe ho?",sun,HI HI HI HI HI EN HI HI HI
+2031,"Tech support kya samjha raha hai, dhyan se sun.",sun,EN EN HI HI HI HI HI HI HI
+2032,Apna travel plan sun kar mujhe batao.,sun,HI EN EN HI HI HI HI
+2033,"Bachchon ko khana khane ke liye bolo, unki baat bhi sun lo.",sun,HI HI HI HI HI HI HI HI HI HI HI HI
+2034,"Sun, mera payment ho raha hai.",sun,HI HI EN HI HI HI
+2035,"Office mein bahut kaam hai, sun lo.",sun,EN HI HI HI HI HI HI
+2036,"Sun lo, main aur mere dost travel kar rahe hain.",sun,HI HI HI HI HI HI EN HI HI HI
+2037,"Idhar sun, kya is restaurant ka khana achha hai?",sun,HI HI HI HI EN HI HI HI HI
+2038,"Sun lo, mera bhai office mein sabse aage hai.",sun,HI HI HI HI EN HI HI HI HI
+2039,"Sun, shopping ka order ho gaya, ab payment kar raha hoon.",sun,HI EN HI EN HI HI HI EN HI HI HI
+2040,"Sun, yeh issue tech support solve kar raha hai.",sun,HI HI EN EN EN EN HI HI HI
+2041,"Sun, mummy bhi aa rahi hain.",sun,HI HI HI HI HI HI
+2042,"Sun, hum market mein shopping kar rahe the.",sun,HI HI EN HI EN HI HI HI
+2043,"Yeh sun lo, payment ka baaki kaam main bataunga.",sun,HI HI HI EN HI HI HI HI HI
+2044,Office ke baad meri baat sun lena.,sun,EN HI HI HI HI HI HI
+2045,Travel ki planning se pehle sabki baat sun lo.,sun,EN HI EN HI HI HI HI HI HI
+2046,Khana khate waqt maine phone par gaana sun liya.,sun,HI HI HI HI EN HI HI HI HI
+2047,"Jo bhi kehte hain, pehle sun kar mere paas aao.",sun,HI HI HI HI HI HI HI HI HI HI
+2048,Online shopping ki saari details sun kar confirm kiya.,sun,EN EN HI HI EN HI HI EN HI
+2049,Office se lautte waqt sun ko dhalte dekh kar bahut achha laga.,sun,EN HI HI HI EN HI HI HI HI HI HI HI
+2050,"Bank payment ho gaya, ab sun mein bahar kaam karna padega.",sun,EN EN HI HI HI EN HI HI HI HI HI
+2051,Server room mein sun ki garmi se machines garam ho gayi.,sun,EN EN HI EN HI HI HI EN HI HI HI
+2052,Travel booking ke baad hum sun set dekhne jaayenge.,sun,EN EN HI HI HI EN EN HI HI
+2053,Office ki balcony mein sun ki roshni aati hai.,sun,EN HI EN HI EN HI HI HI HI
+2054,Tez sun mein bahar jaane se pehle cap pehen lo.,sun,HI EN HI HI HI HI HI EN HI HI
+2055,Payment ke baad hum beach par sun ka maza lenge.,sun,EN HI HI HI EN HI EN HI HI HI
+2056,Office mein kaam karte hue thoda break lekar sun ki roshni lo.,sun,EN HI HI HI HI HI EN HI EN HI HI HI
+2057,Bus ki khidki se sun seedha aankhon mein aa raha hai.,sun,EN HI HI HI EN HI HI HI HI HI HI
+2058,Kal subah sun rise dekhne ke liye jaldi uthna.,sun,HI HI EN EN HI HI HI HI HI
+2059,Pizza order karke hum sun dhalne ka wait kar rahe hain.,sun,EN EN HI HI EN HI HI EN HI HI HI
+2060,"Bhai mobile repair karwa raha hai, aur bahar sun bahut tez hai.",sun,HI EN EN HI HI HI HI HI EN HI HI HI
+2061,Parents ke saath aise restaurant chalte hain jahan se sun set dikhta hai.,sun,EN HI HI HI EN HI HI HI HI EN EN HI HI
+2062,"Shopping ke liye chalo, sun dhalne se pehle wapas aa jaayenge.",sun,EN HI HI HI EN HI HI HI HI HI HI
+2063,Sun ki roshni ke bina paudhe nahi ugte.,sun,EN HI HI HI HI HI HI HI
+2064,Office se aakar main balcony mein baithkar sun dekh raha hoon.,sun,EN HI HI HI EN HI HI EN HI HI HI
+2065,Office ki window se sun ki dhoop andar aa rahi hai.,sun,EN HI EN HI EN HI HI HI HI HI HI
+2066,Is travel package mein sun set cruise bhi hai.,sun,HI EN EN HI EN EN EN HI HI
+2067,Lunch ke liye aisi jagah chalo jahan sun ki dhoop na ho.,sun,EN HI HI HI HI HI HI EN HI HI HI HI
+2068,Sun ke saamne maine family ke saath kuch pictures li.,sun,EN HI HI HI EN HI HI HI EN HI
+2069,Tez sun mein shopping karke main thak gaya.,sun,HI EN HI EN HI HI HI HI
+2070,Solar panels sun ki energy se bijli banate hain.,sun,EN EN EN HI EN HI HI HI HI
+2071,Sun ki garmi se aaj bahut pasina aa raha hai.,sun,EN HI HI HI HI HI HI HI HI HI
+2072,Sun ki roshni se solar charger chalta hai.,sun,EN HI HI HI EN EN HI HI
+2073,Cheque ko sun ki roshni mein dekh kar check kar lo.,sun,EN HI EN HI HI HI HI HI EN HI HI
+2074,Rishi ne saalon tak jungle mein tap kiya.,tap,HI HI HI HI HI HI HI HI
+2075,Kehte hain ki tap karne se man shaant hota hai.,tap,HI HI HI HI HI HI HI HI HI HI
+2076,Purane zamaane mein log bhagwan ko paane ke liye tap karte the.,tap,HI HI HI HI HI HI HI HI HI HI HI HI
+2077,Sant ne pahaadon par jaakar tap kiya.,tap,HI HI HI HI HI HI HI
+2078,Uski saalon ki tap ka phal use aaj mila.,tap,HI HI HI HI HI HI EN HI HI
+2079,Dadi kehti hain ki mehnat bhi ek tarah ka tap hai.,tap,HI HI HI HI HI HI HI HI HI HI HI
+2080,Parvati ne Shiv ko paane ke liye kathin tap kiya tha.,tap,NAME HI NAME HI HI HI HI HI HI HI HI
+2081,Tap aur dhyaan se hi gyaan milta hai.,tap,HI HI HI HI HI HI HI HI
+2082,Office ke kaam mein lagan bhi ek tap hai.,tap,EN HI HI HI HI HI HI HI HI
+2083,Saadhu baba himalaya mein tap kar rahe hain.,tap,HI HI NAME HI HI HI HI HI
+2084,Kahaani mein raja ne bhi tap karke vardaan paaya.,tap,HI HI HI HI HI HI HI HI HI
+2085,Tap karne se pehle snaan karna zaroori hai.,tap,HI HI HI HI HI HI HI HI
+2086,Maa ki saalon ki tap se hamara parivaar khush hai.,tap,HI HI HI HI HI HI HI HI HI HI
+2087,Rishi ki tap se devta prasann ho gaye.,tap,HI HI HI HI HI HI HI HI
+2088,"Tap ke bina safalta nahi milti, aisa guru ji kehte hain.",tap,HI HI HI HI HI HI HI HI HI HI HI
+2089,Yeh mandir us jagah bana hai jahan rishi ne tap kiya tha.,tap,HI HI HI HI HI HI HI HI HI HI HI HI
+2090,Sabse pehle apne man ko tap se shuddh karo.,tap,HI HI HI HI HI HI HI HI HI
+2091,Tap se aatma ko shaanti milti hai.,tap,HI HI HI HI HI HI HI
+2092,Exam ki taiyari bhi ek tap ki tarah hai.,tap,EN HI HI HI HI HI HI HI HI
+2093,Kisaan ki mehnat kisi tap se kam nahi.,tap,HI HI HI HI HI HI HI HI
+2094,Pahaadon mein aaj bhi kai sadhu tap karte hain.,tap,HI HI HI HI HI HI HI HI HI
+2095,"Guru ji ne kaha, tap aur seva dono zaroori hain.",tap,HI HI HI HI HI HI HI HI HI HI
+2096,Parivaar ke liye maa ka tyaag ek tap hai.,tap,HI HI HI HI HI HI HI HI HI
+2097,Dhruv ne bachpan mein hi kathin tap kiya.,tap,NAME HI HI HI HI HI HI HI
+2098,Kahaniyon mein rishi tap karke shakti paate the.,tap,HI HI HI HI HI HI HI HI
+2099,Office mein tap se paani nahi aa raha.,tap,EN HI EN HI HI HI HI HI
+2100,Kitchen ka tap poori raat tapakta raha.,tap,EN HI EN HI HI HI HI
+2101,Phone par payment ke liye bas tap karna hai.,tap,EN HI EN HI HI HI EN HI HI
+2102,Bhaiya ne bathroom ka naya tap lagaya.,tap,HI HI EN HI HI EN HI
+2103,Bus ticket confirm karne ke liye button par tap karo.,tap,EN EN EN HI HI HI EN HI EN HI
+2104,Meri wife garden ke liye ek naya tap lagwa rahi hai.,tap,HI EN EN HI HI HI HI EN HI HI HI
+2105,Laptop ke touchpad par do baar tap karo.,tap,EN HI EN HI HI HI EN HI
+2106,Shopping mein maine bathroom ke liye steel tap khareeda.,tap,EN HI HI EN HI HI EN EN HI
+2107,Naye ghar mein har tap se saaf paani aata hai.,tap,HI HI HI HI EN HI HI HI HI HI
+2108,Maine tap khola par paani nahi aaya.,tap,HI EN HI HI HI HI HI
+2109,Office mein water tap leak ho raha hai.,tap,EN HI EN EN EN HI HI HI
+2110,Mobile phone par card tap karke payment kaise karte hain?,tap,EN EN HI EN EN HI EN HI HI HI
+2111,Mumbai mein subah tap mein paani sirf do ghante aata hai.,tap,NAME HI HI EN HI HI HI HI HI HI HI
+2112,Trip par jaane se pehle ghar ke saare tap band kar dena.,tap,EN HI HI HI HI HI HI HI EN HI HI HI
+2113,Online shopping karte waqt galti se buy button par tap ho gaya.,tap,EN EN HI HI HI HI EN EN HI EN HI HI
+2114,"Screen par tap karo, mouse ki zaroorat nahi hai.",tap,EN HI EN HI EN HI HI HI HI
+2115,Bhaiya ne tap ke paani se haath dhoye.,tap,HI HI EN HI HI HI HI HI
+2116,Mom ne kaha ki kitchen ka tap band karna mat bhoolna.,tap,EN HI HI HI EN HI EN HI HI HI HI
+2117,Agar tap theek se band nahi kiya toh paani waste hoga.,tap,HI EN HI HI HI HI HI HI HI EN HI
+2118,Office mein tap kharab hone se thodi delay hui.,tap,EN HI EN HI HI HI HI EN HI
+2119,Maa ne chai banane ke liye tap khola.,tap,HI HI HI HI HI HI EN HI
+2120,Market mein plumber se naya tap fit karwaya.,tap,EN HI EN HI HI EN EN HI
+2121,Tech support ko call karne ke liye screen par number tap karo.,tap,EN EN HI EN HI HI HI EN HI EN EN HI
+2122,Bhai ne mobile screen par tap karke touch test kiya.,tap,HI HI EN EN HI EN HI EN EN HI
+2123,Baat karte-karte maine paani ka tap band kar diya.,tap,HI HI HI HI HI EN HI HI HI
+2124,Aap cash se payment karenge ya credit card se?,ya,HI EN HI EN HI HI EN EN HI
+2125,Aap office se kaam karte hain ya ghar se?,ya,HI EN HI HI HI HI HI HI HI
+2126,Train se aaoge ya bus se?,ya,EN HI HI HI EN HI
+2127,Pizza order karna hai ya burger?,ya,EN EN HI HI HI EN
+2128,Mamaji aur chachaji aayenge ya nahi?,ya,HI HI HI HI HI HI
+2129,Jeans khareedni hai ya shirt?,ya,EN HI HI HI EN
+2130,Problem computer mein hai ya phone mein?,ya,EN EN HI HI HI EN HI
+2131,Online payment karengi ya cash dengi?,ya,EN EN HI HI EN HI
+2132,Koi sawaal ya advice ho toh batao.,ya,HI HI HI EN HI HI HI
+2133,Office jaane se pehle ya baad mein laptop ka backup le lena.,ya,EN HI HI HI HI HI HI EN HI EN HI HI
+2134,Credit card se payment karo ya net banking se.,ya,EN EN HI EN HI HI EN EN HI
+2135,Naya uniform mila ya purana hi pehnoge?,ya,HI EN HI HI HI HI HI
+2136,Ticket train ka book karun ya bus ka?,ya,EN EN HI EN HI HI EN HI
+2137,Family mein koi milne aayega ya nahi?,ya,EN HI HI HI HI HI HI
+2138,Shopping bazaar mein karoge ya online?,ya,EN HI HI HI HI EN
+2139,Repair waale ne kaha ki problem USB mein hai ya charger mein.,ya,EN HI HI HI HI EN EN HI HI HI EN HI
+2140,Paneer tikka khaoge ya butter chicken?,ya,HI HI HI HI EN EN
+2141,Paise transfer karne hain ya debit card se nikaalne hain?,ya,HI EN HI HI HI EN EN HI HI HI
+2142,App se ticket book karoge ya website se?,ya,EN HI EN EN HI HI EN HI
+2143,Phone upgrade karein ya naya mobile lein?,ya,EN EN HI HI HI EN HI
+2144,Main credit card ya debit card se payment kar sakta hoon.,ya,HI EN EN HI EN EN HI EN HI HI HI
+2145,Meeting sirf tumhare saath hogi ya poori team ke saath?,ya,EN HI HI HI HI HI HI EN HI HI
+2146,Bus ka ticket book karna hai ya train ka?,ya,EN HI EN EN HI HI HI EN HI
+2147,"Is restaurant mein veg ya non-veg, dono dishes milti hain.",ya,HI EN HI EN HI EN HI EN HI HI
+2148,Mera bhai ghar mein hai ya office mein?,ya,HI HI HI HI HI HI EN HI
+2149,"Payment ho gaya? Ya, ho gaya, par message nahi aaya.",ya,EN HI HI EN HI HI HI EN HI HI
+2150,"Meeting 11 baje hai na? Ya, sab aa rahe hain.",ya,EN HI HI HI HI EN HI HI HI HI
+2151,"Kabhi Mumbai gayi ho? Ya, pichle saal gayi thi.",ya,HI NAME HI HI EN HI HI HI HI
+2152,"Bhaiya khana order kar rahe hain? Ya, abhi kar rahe hain.",ya,HI HI EN HI HI HI EN HI HI HI HI
+2153,"Shopping chalogi? Ya, sure, chalo.",ya,EN HI EN EN HI
+2154,"Ghar aakar chai piyoge? Ya, why not.",ya,HI HI HI HI EN EN EN
+2155,"Kya yeh product return kar rahe ho? Ya, size chhota hai.",ya,HI HI EN EN HI HI HI EN EN HI HI
+2156,"Office ka kaam manage ho raha hai? Ya, sab theek hai.",ya,EN HI HI EN HI HI HI EN HI HI HI
+2157,"Last month ka bill bheja? Ya, check kar lo.",ya,EN EN HI EN HI EN EN HI HI
+2158,"Meeting 2 baje hai? Ya, chai pi kar chalte hain.",ya,EN HI HI HI EN HI HI HI HI HI
+2159,"Bus station tak 30 minute lagenge? Ya, luggage ready rakho.",ya,EN EN HI HI EN HI EN EN EN HI
+2160,"Delhi waali train late hai? Ya, do ghante late hai.",ya,NAME HI EN EN HI EN HI HI EN HI
+2161,"Naye phone ki settings samajh aayi? Ya, thodi-thodi.",ya,HI EN HI EN HI HI EN HI
+2162,"Ghar mein internet lag gaya? Ya, ab video call kar sakte hain.",ya,HI HI EN HI HI EN HI EN EN HI HI HI
+2163,"Yeh jeans fit hai? Ya, perfect fit hai.",ya,HI EN EN HI EN EN EN HI
+2164,"Maa aur baba theek hain? Ya, dono theek hain.",ya,HI HI HI HI HI EN HI HI HI
+2165,"Dinner ke liye restaurant book karein? Ya, kar lo.",ya,EN HI HI EN EN HI EN HI HI
+2166,"Naya software install ho gaya? Ya, ab test kar lo.",ya,HI EN EN HI HI EN HI EN HI HI
+2167,"Card se payment karoge? Ya, that works.",ya,EN HI EN HI EN EN EN
+2168,"Bus mein crowd kam tha? Ya, bilkul kam.",ya,EN HI EN HI HI EN HI HI
+2169,"Bhaiya ke saath shopping gaye the? Ya, kal gaye the.",ya,HI HI HI EN HI HI EN HI HI HI
+2170,"Ghar wapas chalein? Ya, let's go.",ya,HI HI HI EN EN EN
+2171,"Parivaar ke saath khana khaoge? Ya, zaroor.",ya,HI HI HI HI HI EN HI
+2172,"Train ticket book kar lein? Ya, abhi kar lo.",ya,EN EN EN HI HI EN HI HI HI
+2173,"Phone ki battery low hai? Ya, recharge karna hai.",ya,EN HI EN EN HI EN EN HI HI
+2174,"Are, payment ho gaya par confirmation message nahi aaya.",are,HI EN HI HI HI EN EN HI HI
+2175,"Are, boss ne meeting ki date badal di.",are,HI EN HI EN HI EN HI HI
+2176,"Are, bus ticket par toh discount mil raha hai!",are,HI EN EN HI HI EN HI HI HI
+2177,"Are bhaiya, phone ki screen ko kya hua?",are,HI HI EN HI EN HI HI HI
+2178,"Are, behen ke liye gift lena bhool gaya.",are,HI HI HI HI EN HI HI HI
+2179,"Are, is dress ka price itna zyada?",are,HI HI EN HI EN HI HI
+2180,"Are, jaldi karo, train chhoot jayegi.",are,HI HI HI EN HI HI
+2181,"Are, maa ne dinner bana diya hai.",are,HI HI HI EN HI HI HI
+2182,"Are, yeh app kaam kyun nahi kar raha?",are,HI HI EN HI HI HI HI HI
+2183,"Are, phir se order cancel karna padega.",are,HI HI HI EN EN HI HI
+2184,"Are, bina confirm kiye bus ki booking mat karo.",are,HI HI EN HI EN HI EN HI HI
+2185,"Are, aaj office mein kaam nahi hua, bas chai peete rahe.",are,HI HI EN HI HI HI HI HI HI HI HI
+2186,"Are, yeh payment gateway toh kaafi easy hai.",are,HI HI EN EN HI HI EN HI
+2187,"Are, aaj dost ke saath mall ghoomne mein bahut maza aayega.",are,HI HI HI HI HI EN HI HI HI HI HI
+2188,"Are, mera phone bahut jaldi discharge ho raha hai.",are,HI HI EN HI HI EN HI HI HI
+2189,"Are, bhai ke saath train mein bahut der ho gayi.",are,HI HI HI HI EN HI HI HI HI HI
+2190,"Are, is restaurant ka khana itna tasty hai ki baar-baar aane ka man karta hai.",are,HI HI EN HI HI HI EN HI HI HI HI HI HI HI HI
+2191,"Are, mera laptop crash ho gaya, tech support ko call karo.",are,HI HI EN EN HI HI EN EN HI EN HI
+2192,"Are, bachpan mein hum kitna khelte the.",are,HI HI HI HI HI HI HI
+2193,"Are, mobile recharge karne ke paise hi nahi bache.",are,HI EN EN HI HI HI HI HI HI
+2194,"Are, aapka payment clear ho gaya!",are,HI HI EN EN HI HI
+2195,"Are, server down hai, yeh kya kar rahe ho?",are,HI EN EN HI HI HI HI HI HI
+2196,"Are, plane ka ticket book karna bhool gaye!",are,HI EN HI EN EN HI HI HI
+2197,"Are, mummy-papa ki koi khabar aayi?",are,HI HI HI HI HI HI
+2198,"Are, battery full hai phir bhi phone on nahi ho raha.",are,HI EN EN HI HI HI EN EN HI HI HI
+2199,Credit card se payment ho gaya; baaki bills bhi are ready for payment.,are,EN EN HI EN HI HI HI EN HI EN EN EN EN
+2200,Train tickets confirm hain; we are going to the station in the morning.,are,EN EN EN HI EN EN EN EN EN EN EN EN EN
+2201,"Battery low hai, kya aap log charging point dhoondh rahe hain? We are also looking.",are,EN EN HI HI HI HI EN EN HI HI HI EN EN EN EN
+2202,"Family event aane wala hai, you are invited, sab saath rahenge.",are,EN EN HI HI HI EN EN EN HI HI HI
+2203,"Online shopping ke liye items select kar liye, they are in the cart.",are,EN EN HI HI EN EN HI HI EN EN EN EN EN
+2204,Restaurant mein special dishes are available today.,are,EN HI EN EN EN EN EN
+2205,"Car maintenance ke liye gayi thi, ab saare parts are fine.",are,EN EN HI HI HI HI HI HI EN EN EN
+2206,"Sab log aa rahe hain, so we are ready for the party.",are,HI HI HI HI HI HI EN EN EN EN EN EN
+2207,"Bus ticket book karna hai, baaki details are coming soon.",are,EN EN EN HI HI HI EN EN EN EN
+2208,"Pizza order karte waqt dekha, the numbers are wrong.",are,EN EN HI HI HI EN EN EN EN
+2209,Computer ke virus scan results are pending.,are,EN HI EN EN EN EN EN
+2210,"Mera bhai aur behen, both are fine.",are,HI HI HI HI EN EN EN
+2211,Shaadi ki shopping ki lists are ready.,are,HI HI EN HI EN EN EN
+2212,"Main travel kar raha hoon, the flight details are here.",are,HI EN HI HI HI EN EN EN EN EN
+2213,Tech support calls are still pending.,are,EN EN EN EN EN EN
+2214,Bank statements are kahan se milte hain?,are,EN EN EN HI HI HI HI
+2215,"Office mein aaj two meetings are scheduled, phir main jaldi nikal jaunga.",are,EN HI HI EN EN EN EN HI HI HI HI HI
+2216,"Laptop par kaafi software installed hain, which ones are useful?",are,EN HI HI EN EN HI EN EN EN EN
+2217,Milne se pehle check karna hai ki uske numbers are active.,are,HI HI HI EN HI HI HI HI EN EN EN
+2218,Train ke tickets are cancelled.,are,EN HI EN EN EN
+2219,"Mobile phone batteries are low, recharge karna padega.",are,EN EN EN EN EN EN HI HI
+2220,Hamari flight tickets are not confirmed.,are,HI EN EN EN EN EN
+2221,"Data backup karna bhool gaya, ab files are missing.",are,EN EN HI HI HI HI EN EN EN
+2222,"Payment clear ho gaya, but the funds are still low.",are,EN EN HI HI EN EN EN EN EN EN
+2223,"Chalo bus stop, trains are running late today.",are,HI EN EN EN EN EN EN EN

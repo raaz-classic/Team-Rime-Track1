@@ -1,0 +1,237 @@
+sentence_id,sentence,target,corrected_labels
+738,"Kal bank khule the, isliye maine saari payments kar di.",the,HI EN HI HI HI HI HI EN HI HI
+739,Hum office se kaam karne ke liye nikle the.,the,HI EN HI HI HI HI HI HI HI
+740,"Hum airport tak taxi book karne wale the, yaar.",the,HI EN HI EN EN HI HI HI HI
+741,Yahan ke pizza pehle bhi achhe the.,the,HI HI EN HI HI HI HI
+742,Baba ke saath kuch log baat kar rahe the.,the,HI HI HI HI HI HI HI HI HI
+743,"Market se jo saamaan laaye the, woh sab bhej do.",the,EN HI HI HI HI HI HI HI HI HI
+744,"Tech support waale kal yahin the, unse pooch lo.",the,EN EN HI HI HI HI HI HI HI
+745,Humne bus ke ticket pehle hi book karwa liye the.,the,HI EN HI EN HI HI EN HI HI HI
+746,Phone par call karne ke baad sab theek ho gaye the.,the,EN HI EN HI HI HI HI HI HI HI HI
+747,"Hum payment late kar rahe the, isliye penalty lagi.",the,HI EN EN HI HI HI HI EN HI
+748,Train late thi aur hum bhi late ho gaye the.,the,EN EN HI HI HI HI EN HI HI HI
+749,Yeh dishes kisne banaye the?,the,HI EN HI HI HI
+750,Tumhare bhai ke birthday par kitne log aaye the?,the,HI HI HI EN HI HI HI HI HI
+751,Mere laptop mein kuch problems the jo fix karni thi.,the,HI EN HI HI EN HI HI EN HI HI
+752,Tumhare paas shopping ke liye kitne paise the?,the,HI HI EN HI HI HI HI HI
+753,"Office mein bahut kaam tha, par hum sab saath the toh complete ho gaya.",the,EN HI HI HI HI HI HI HI HI HI HI EN HI HI
+754,Hum flight ke ticket book kar rahe the.,the,HI EN HI EN EN HI HI HI
+755,Hum log daadi ke ghar the aur wahan khana bana rahe the.,the,HI HI HI HI HI HI HI HI HI HI HI HI
+756,"Hum shopping karne gaye the, magar budget kam tha.",the,HI EN HI HI HI HI EN HI HI
+757,"Phone mein kuch problems the, isliye hum support ko call kar rahe the.",the,EN HI HI EN HI HI HI EN HI EN HI HI HI
+758,"Hum bus stand par the, par bus late ho gayi.",the,HI EN EN HI HI HI EN EN HI HI
+759,"Kal aap office mein the, kya meeting hui?",the,HI HI EN HI HI HI EN HI
+760,Pehle hum sab online payment karte the.,the,HI HI HI EN EN HI HI
+761,Hum woh payment process kar rahe the jo pehle se schedule kiya tha.,the,HI HI EN EN HI HI HI HI HI HI EN HI HI
+762,Hum office mein kaam karte the aur kya karte?,the,HI EN HI HI HI HI HI HI HI
+763,"Mere credit card ka payment ho gaya, par maine the bill abhi tak nahi dekha.",the,HI EN EN HI EN HI HI HI HI EN EN HI HI HI HI
+764,Family ke saath trip karni hai; the best time for travel is January.,the,EN HI HI EN HI HI EN EN EN EN EN EN EN
+765,Mere laptop mein virus hai; the tech support team ne kya kaha?,the,HI EN HI EN HI EN EN EN EN HI HI HI
+766,Is saal the budget thoda cut hua hai.,the,HI HI EN EN HI EN HI HI
+767,Meri bhabhi ne the best restaurant suggest kiya.,the,HI HI HI EN EN EN EN HI
+768,Maine the bag shop mein dhoondha par nahi mila.,the,HI EN EN EN HI HI HI HI HI
+769,Is baar ki office party the best thi.,the,HI HI HI EN EN EN EN HI
+770,Meri behen ne the best book suggest ki.,the,HI HI HI EN EN EN EN HI
+771,Kya tum the meeting ke liye ready ho?,the,HI HI EN EN HI HI EN HI
+772,Main the card se payment bhej raha hoon.,the,HI EN EN HI EN HI HI HI
+773,"Yaad karo, the bus ka ticket book karne ka time ho gaya hai.",the,HI HI EN EN HI EN EN HI HI EN HI HI HI
+774,Kal the new restaurant ki opening hai.,the,HI EN EN EN HI EN HI
+775,Dadaji ko the new smartphone mil gaya hai.,the,HI HI EN EN EN HI HI HI
+776,The bazaar mein shopping kaisi rahi?,the,EN HI HI EN HI HI
+777,Papa the doctor ka appointment le rahe hain.,the,HI EN EN HI EN HI HI HI
+778,The travel agency ne booking kar di hai.,the,EN EN EN HI EN HI HI HI
+779,The office se lautte hi payment ka message aaya.,the,EN EN HI HI HI EN HI EN HI
+780,Payment ke liye the bank se check karo.,the,EN HI HI EN EN HI EN HI
+781,Travel booking ke liye yeh the best site hai.,the,EN EN HI HI HI EN EN EN HI
+782,Kya aapko the restaurant ka address pata hai?,the,HI HI EN EN HI EN HI HI
+783,Kya yeh the new office ke security rules hain?,the,HI HI EN EN EN HI EN EN HI
+784,The best option bus hi hai.,the,EN EN EN EN HI HI
+785,Iske liye the online payment form bharna padta hai.,the,HI HI EN EN EN EN HI HI HI
+786,The new phone bahut achha lag raha hai.,the,EN EN EN HI HI HI HI HI
+787,Ek baar the mall mein shopping karne chalo.,the,HI HI EN EN HI EN HI HI
+788,Mera payment process to sirf 5 minute mein ho gaya.,to,HI EN EN HI HI HI EN HI HI HI
+789,"Office ke baad main shopping karunga, aur dost saath hoga to aur maza aayega.",to,EN HI HI HI EN HI HI HI HI HI HI HI HI HI
+790,Main to travel ki booking karna hi bhool gaya tha.,to,HI HI EN HI EN HI HI HI HI HI
+791,Mera lunch to kab ka order ho gaya.,to,HI EN HI HI HI EN HI HI
+792,Meri bahu to aaj ghar nahi aayi.,to,HI HI HI HI HI HI HI
+793,Phone to abhi setup karna baaki hai.,to,EN HI HI EN HI HI HI
+794,Main to office mein bhi yahi kehti hoon.,to,HI HI EN HI HI HI HI HI
+795,Ek aur bachcha to aaj hi paida hua.,to,HI HI HI HI HI HI HI HI
+796,Maine to kitne dinon se shopping nahi ki.,to,HI HI HI HI HI EN HI HI
+797,Main to computer software ke baare mein poochne aaya tha.,to,HI HI EN EN HI HI HI HI HI HI
+798,"Mere paas cash nahi hai, to credit card use karna padega.",to,HI HI EN HI HI HI EN EN EN HI HI
+799,"Office mein bahut kaam hai, to main ghar se kaam karunga.",to,EN HI HI HI HI HI HI HI HI HI HI
+800,"Train to time par thi, par phir bhi delay ho gaya.",to,EN HI EN HI HI HI HI HI EN HI HI
+801,"Yeh biryani achhi lagi, to phir se order karenge.",to,HI HI HI HI HI HI HI EN HI
+802,Papa ji aaye to unka welcome karna.,to,HI HI HI HI HI EN HI
+803,Shopping ke time to main bahut khush hota tha.,to,EN HI EN HI HI HI HI HI HI
+804,"Computer ka error to fix karna hai, kaunsa software use karun?",to,EN HI EN HI EN HI HI HI EN EN HI
+805,Market se kuch cheezein to khareedni hain.,to,EN HI HI HI HI HI HI
+806,Apne friend ko birthday gift to bhejna chahiye.,to,HI EN HI EN EN HI HI HI
+807,Main to baarish ka mausam bahut pasand karta hoon.,to,HI HI HI HI HI HI HI HI HI
+808,Payment confirm karna hai to pehle card details update karo.,to,EN EN HI HI HI HI EN EN EN HI
+809,Office ke liye to main 10 baje tak aa jaunga.,to,EN HI HI HI HI HI HI HI HI HI
+810,Travel plan banate samay to budget bhi dekh lo.,to,EN EN HI HI HI EN HI HI HI
+811,Dinner ke liye to main samose banakar laungi.,to,EN HI HI HI HI HI HI HI
+812,Maa ke birthday ke liye to main special cake order karunga.,to,HI HI EN HI HI HI HI EN EN EN HI
+813,Apni travel plan karne ke liye ek baar yahan se help le lo; it is easy to plan.,to,HI EN EN HI HI HI HI HI HI HI EN HI HI EN EN EN EN EN
+814,"Bhaiya, mujhe bhi laptop chahiye, I want to buy one.",to,HI HI HI EN HI EN EN EN EN EN
+815,"Sabse pehle payments karni hain, then we need to go.",to,HI HI EN HI HI EN EN EN EN EN
+816,"Main future mein travel karna chahta hoon, I plan to visit Europe.",to,HI EN HI EN HI HI HI EN EN EN EN NAME
+817,"Yahan par ek gadget zaroori hai, you have to check it.",to,HI HI HI EN HI HI EN EN EN EN EN
+818,"Maine payment kar diya, but I am not able to login.",to,HI EN HI HI EN EN EN EN EN EN EN
+819,"Hum office jaane se pehle coffee peete hain, then we go to office.",to,HI EN HI HI HI EN HI HI EN EN EN EN EN
+820,"Shopping se pehle budget banana zaroori hai, we need to save money.",to,EN HI HI EN HI HI HI EN EN EN EN EN
+821,"Tech support ke liye helpline call karo, talk to the agent.",to,EN EN HI HI EN EN HI EN EN EN EN
+822,"Ab main office nahi jaana chahta, I want to work from home.",to,HI HI EN HI HI HI EN EN EN EN EN EN
+823,Aapko aaj kahan jaana hai? Are you going to Delhi?,to,HI HI HI HI HI EN EN EN EN NAME
+824,Office mein kya ho raha hai? Hamari team ko us meeting ki zaroorat hai.,us,EN HI HI HI HI HI HI EN HI HI EN HI HI HI
+825,Us bus ticket ka payment aapne kar diya.,us,HI EN EN HI EN HI HI HI
+826,Main doston ke saath us restaurant mein gaya tha.,us,HI HI HI HI HI EN HI HI HI
+827,Behen ke saath maine us movie ko dekha.,us,HI HI HI HI HI EN HI HI
+828,Unki dukaan mein us cheez ko kahan rakha hai?,us,HI HI HI HI HI HI HI HI HI
+829,Mera mobile us time koi app download kar raha tha.,us,HI EN HI EN HI EN EN HI HI HI
+830,Yeh file us computer par download hui hai.,us,HI EN HI EN HI EN HI HI
+831,Aaj us din ki yaad aa gayi.,us,HI HI HI HI HI HI HI
+832,Us dukaan mein ghar ki kaafi cheezein mil jaayengi.,us,HI HI HI HI HI HI HI HI HI
+833,Train ka ticket us app se book karwa diya.,us,EN HI EN HI EN HI EN HI HI
+834,Office mein us team ke saath conference call karni padegi.,us,EN HI HI EN HI HI EN EN HI HI
+835,Us sabzi mein thoda aur chicken daal do please.,us,HI HI HI HI HI EN HI HI EN
+836,Hum us payment ka wait kar rahe hain jo abhi baaki hai.,us,HI HI EN HI EN HI HI HI HI HI HI HI
+837,Office mein hum log us chat app ko use karte hain.,us,EN HI HI HI HI EN EN HI EN HI HI
+838,Bus ticket book karne ke liye hum us app ko use kar rahe hain.,us,EN EN EN HI HI HI HI HI EN HI EN HI HI HI
+839,Ab hamara parivaar us restaurant mein khana khane ja raha hai.,us,HI HI HI HI EN HI HI HI HI HI HI
+840,Us shopping centre mein kya-kya milta hai?,us,HI EN EN HI HI HI HI
+841,Tech support ke liye hum us service centre ja rahe hain.,us,EN EN HI HI HI HI EN EN HI HI HI
+842,Hum log us train ka ticket book kar rahe hain.,us,HI HI HI EN HI EN EN HI HI HI
+843,Us restaurant mein khana khane ke baad hum ghar jaate hain.,us,HI EN HI HI HI HI HI HI HI HI HI
+844,Office ki kuch cheezein us drawer mein rakhi hain.,us,EN HI HI HI HI EN HI HI HI
+845,Hamara payment us card se hoga jisse hum hamesha payment karte hain.,us,HI EN HI EN HI HI HI HI HI EN HI HI
+846,Hamari project meeting us hafte ke end mein hogi.,us,HI EN EN HI HI HI EN HI HI
+847,Hamari travel booking us hotel ki website se hogi.,us,HI EN EN HI EN HI EN HI HI
+848,Us saal hamare ghar mein ek nanha bachcha aaya tha.,us,HI HI HI HI HI HI HI HI HI HI
+849,Please confirm the booking and inform us.,us,EN EN EN EN EN EN EN
+850,"Office mein boss ne kaha, let us finish this kaam first.",us,EN HI EN HI HI EN EN EN EN HI EN
+851,"Agent ne ticket book karke kaha, I have sent us the details.",us,EN HI EN EN HI HI EN EN EN EN EN EN
+852,"Restaurant ke owner ne kaha, please visit us again.",us,EN HI EN HI HI EN EN EN EN
+853,"Hamare dost ne gift bheja aur likha, remember us.",us,HI HI HI EN HI HI HI EN EN
+854,"Laptop online order kar diya, company will contact us.",us,EN EN EN HI HI EN EN EN EN
+855,"Shopping ke liye chalo, join us at the mall.",us,EN HI HI HI EN EN EN EN EN
+856,"Office mein manager ne kaha, let us start the work.",us,EN HI EN HI HI EN EN EN EN EN
+857,"Train ka ticket humne bachaya, it saved us some money.",us,EN HI EN HI HI EN EN EN EN EN
+858,"Payment confirm karne ke liye site ne kaha, please verify us with OTP.",us,EN EN HI HI HI EN HI HI EN EN EN EN EN
+859,"Payment confirm ho gaya, the bank sent us a receipt.",us,EN EN HI HI EN EN EN EN EN EN
+860,"Office mein boss ne meeting ke baad kaha, the client trusts us.",us,EN HI EN HI EN HI HI HI EN EN EN EN
+861,"Bus ticket booking mein bahut time laga, it took us an hour.",us,EN EN EN HI HI EN HI EN EN EN EN EN
+862,"Mummy ne kaha, give us three plates please.",us,HI HI HI EN EN EN EN EN
+863,"Shopping ke baad dukaandaar ne kaha, thank you for visiting us.",us,EN HI HI HI HI HI EN EN EN EN EN
+864,"Laptop ki problem ke liye support team ne kaha, email us the details.",us,EN HI EN HI HI EN EN HI HI EN EN EN EN
+865,"Office ki meeting mein client ne kaha, tell us your plan.",us,EN HI EN HI EN HI HI EN EN EN EN
+866,"Delhi se Lucknow ka ticket book karna hai, can you help us?",us,NAME HI NAME HI EN EN HI HI EN EN EN EN
+867,"Dost ne kaha, kaam khatam karke call us.",us,HI HI HI HI HI HI EN EN
+868,"Kisi ne kuch nahi bataya, nobody told us anything.",us,HI HI HI HI HI EN EN EN EN
+869,"Teacher ne kaha, don't disturb us during class.",us,EN HI HI EN EN EN EN EN
+870,"Office waale ne payment details check karke kaha, leave it to us.",us,EN HI HI EN EN EN HI HI EN EN EN EN
+871,"Train mein seat nahi mili, the TT did not allow us inside.",us,EN HI EN HI HI EN EN EN EN EN EN EN
+872,"Phone company ne naya offer bheja, they gave us a free phone.",us,EN EN HI HI EN HI EN EN EN EN EN EN
+873,"Dadaji ne gift diya aur kaha, it is from us.",us,HI HI EN HI HI HI EN EN EN EN
+874,"Office mein ek naya payment system hai, use samajhna bahut complex hai.",use,EN HI HI HI EN EN HI HI HI HI EN HI
+875,"Mere travel agent ne discount diya, maine use thank you kaha.",use,HI EN EN HI EN HI HI HI EN EN HI
+876,"Party mein mera dost aaya, maine use delicious food khilaya.",use,EN HI HI HI HI HI HI EN EN HI
+877,"Mera bhai bahar gaya hai, use phone karke bula lo.",use,HI HI HI HI HI HI EN HI HI HI
+878,"Mummy ne homework diya hai, use aaj hi khatam karna hai.",use,HI HI EN HI HI HI HI HI HI HI HI
+879,"Papa naraaz the, maine use phone karke manaya.",use,HI HI HI HI HI EN HI HI
+880,"Office ki file aayi hai, use apne team ke saath share karo.",use,EN HI EN HI HI HI HI EN HI HI EN HI
+881,"Shopping list bana di hai, use apne dost ko bhej do.",use,EN EN HI HI HI HI HI HI HI HI HI
+882,"Mera friend udaas tha, maine use ek message bheja.",use,HI EN HI HI HI HI HI EN HI
+883,"Meri car kharab thi, maine use repair karwaya.",use,HI EN HI HI HI HI EN HI
+884,"Office mein jo project mila, use team milkar kar rahi hai.",use,EN HI HI EN HI HI EN HI HI HI HI
+885,"Maine apne dost par bharosa kiya, aur use yeh kaam diya.",use,HI HI HI HI HI HI HI HI HI HI HI
+886,"Aaj restaurant mein jo dish try ki, use sab ne pasand kiya.",use,HI EN HI HI EN EN HI HI HI HI HI HI
+887,"Mere bhai ko naya smartphone chahiye tha, maine use le diya.",use,HI HI HI HI EN HI HI HI HI HI HI
+888,"Choti behen ro rahi thi, maine use chocolate di.",use,HI HI HI HI HI HI HI EN HI
+889,Tech support team ne problem dekhi aur use fix kar diya.,use,EN EN EN HI EN HI HI HI EN HI HI
+890,"Payment ka message aaya hai, use dhyan se padho.",use,EN HI EN HI HI HI HI HI HI
+891,"Laptop slow chal raha hai, use ek baar restart karo.",use,EN EN HI HI HI HI HI HI EN HI
+892,"Dadi ka birthday tha, maine use ek special gift bheja.",use,HI HI EN HI HI HI HI EN EN HI
+893,"Mera dost office mein late aaya, boss ne use daant diya.",use,HI HI EN HI EN HI EN HI HI HI HI
+894,"Yeh card mila hai, use sambhal ke rakhna.",use,HI EN HI HI HI HI HI HI
+895,"Bhaiya ko train ticket chahiye, use bata do kaise book karna hai.",use,HI HI EN EN HI HI HI HI HI EN HI HI
+896,Didi ne bhai ko phone kiya aur use ghar bulaya.,use,HI HI HI HI EN HI HI HI HI HI
+897,"Woh khana ab thanda ho gaya hai, use garam kar do.",use,HI HI HI HI HI HI HI HI HI HI HI
+898,"Bus ka ticket mil gaya hai, use apne paas rakhna.",use,EN HI EN HI HI HI HI HI HI HI
+899,Maine phone par naya app download kiya; ab payment karte samay use karta hoon.,use,HI EN HI HI EN EN HI HI EN HI HI EN HI HI
+900,"Office mein naya software install hua hai, sab log use karte hain.",use,EN HI HI EN EN HI HI HI HI EN HI HI
+901,Train ticket online book karne ke liye yeh app use karo.,use,EN EN EN EN HI HI HI HI EN EN HI
+902,Menu dekho aur order karne ke liye yeh tablet use karo.,use,EN HI HI EN HI HI HI HI EN EN HI
+903,"Bhai ko ek naya laptop diya, woh roz use karta hai.",use,HI HI HI HI EN HI HI HI EN HI HI
+904,Shopping site par discount ke liye yeh coupon use karo.,use,EN EN HI EN HI HI HI EN EN HI
+905,Bachchon ke tablet par parental controls use karo.,use,HI HI EN HI EN EN EN HI
+906,Bus ticket book karne ke liye app use karo.,use,EN EN EN HI HI HI EN EN HI
+907,Main phone waala app use karke payment kar raha hoon.,use,HI EN HI EN EN HI EN HI HI HI
+908,Kya tum yeh wallet app use karte ho ya nahi?,use,HI HI HI EN EN EN HI HI HI HI
+909,Main payment karne ke liye online banking use karta hoon.,use,HI EN HI HI HI EN EN EN HI HI
+910,Is movie ke dialogue ko apne video mein use karna theek hai?,use,HI EN HI EN HI HI EN HI EN HI HI HI
+911,Yeh naya app use karke shopping karna zyada easy hai.,use,HI HI EN EN HI EN HI HI EN HI
+912,Apne mobile par Google Maps use karke location track kar sakte hain.,use,HI EN HI NAME NAME EN HI EN EN HI HI HI
+913,Problem solve karne ke liye apna dimaag use karo.,use,EN EN HI HI HI HI HI EN HI
+914,Train mein hum log internet use karke online chat karte hain.,use,EN HI HI HI EN EN HI EN EN HI HI
+915,Credit card se payment karne ke liye mere bank ka app use karo.,use,EN EN HI EN HI HI HI HI EN HI EN EN HI
+916,Office ke kaam ke liye yeh schedule template use karo.,use,EN HI HI HI HI HI EN EN EN HI
+917,Bus ke tickets book karne ke liye online platform use karo.,use,EN HI EN EN HI HI HI EN EN EN HI
+918,Bus ticket ke liye phone par ek app download karke use karo.,use,EN EN HI HI EN HI HI EN EN HI EN HI
+919,Computer mein technical issue hai toh remote support tool use karo.,use,EN HI EN EN HI HI EN EN EN EN HI
+920,Mere computer ka CPU use bahut high chal raha hai.,use,HI EN HI EN EN HI EN HI HI HI
+921,"Yeh online payment system bahut achha hai, use karke dekho.",use,HI EN EN EN HI HI HI EN HI HI
+922,Is kaam mein yeh machine use karni padti hai.,use,HI HI HI HI EN EN HI HI HI
+923,Mere mobile ki battery life itni kam hai ki thodi der use karne ke baad charge karna padta hai.,use,HI EN HI EN EN HI HI HI HI HI HI EN HI HI HI EN HI HI HI
+924,Kal hum van mein trekking karne jaayenge.,van,HI HI HI HI EN HI HI
+925,Maine aur bhai ne van mein camping ka trip plan kiya hai.,van,HI HI HI HI HI HI EN HI EN EN HI HI
+926,"Van mein network nahi hota, isliye payment mein time lag sakta hai.",van,HI HI EN HI HI HI EN HI EN HI HI HI
+927,"Van mein bijli nahi hoti, isliye maine phone charge karne ke liye power bank liya.",van,HI HI HI HI HI HI HI EN EN HI HI HI EN EN HI
+928,Mere cousin ka ghar ek van ke paas hai jahan bahut hariyali hai.,van,HI EN HI HI HI HI HI HI HI HI HI HI HI
+929,Main family ke saath van mein picnic plan kar raha hoon.,van,HI EN HI HI HI HI EN EN HI HI HI
+930,Gaon ke log van se lakdi lekar aate hain.,van,HI HI HI HI HI HI HI HI HI
+931,Van ke andar network milte hi payment ho gaya.,van,HI HI HI EN HI HI EN HI HI
+932,Ek baar travel karte waqt hum van mein raasta bhatak gaye the.,van,HI HI EN HI HI HI HI HI HI HI HI HI
+933,Raat ko van mein jaana khatarnaak hota hai.,van,HI HI HI HI HI HI HI HI
+934,Travel agent ne kaha ki is van mein koi khatra nahi hai.,van,EN EN HI HI HI HI HI HI HI HI HI HI
+935,Main aur meri family ne van mein picnic ka plan banaya hai.,van,HI HI HI EN HI HI HI EN HI EN HI HI
+936,"Van mein koi dukaan nahi hai, isliye pehle hi payment kar lo.",van,HI HI HI HI HI HI HI HI HI EN HI HI
+937,Aaj van mein ghoomkar bahut sukoon mila.,van,HI HI HI HI HI HI HI
+938,Van mein mobile network bilkul nahi aata.,van,HI HI EN EN HI HI HI
+939,Hamare office ke saamne waala van bahut sundar hai.,van,HI EN HI HI HI HI HI HI HI
+940,"Mere paas kam paise hain, phir bhi main van safari ke liye ticket book kar raha hoon.",van,HI HI HI HI HI HI HI HI HI EN HI HI EN EN HI HI HI
+941,Main us van mein ghoomta hoon jahan mera ek pyaara dost rehta hai.,van,HI HI HI HI HI HI HI HI HI HI HI HI HI
+942,Van ke raaste mein bahut saare jaanwar dikhte hain.,van,HI HI HI HI HI HI HI HI HI
+943,Papa ne van vibhaag ki fees ka payment kar diya.,van,HI HI HI HI HI EN HI EN HI HI
+944,Bhai ka smartwatch van ke andar bhi achhe se kaam karta hai.,van,HI HI EN HI HI HI HI HI HI HI HI HI
+945,Aaj main van mein ghoomne ja raha hoon.,van,HI HI HI HI HI HI HI HI
+946,Main van mein travel karte hue kuch pictures bhi khinch raha hoon.,van,HI HI HI EN HI HI HI EN HI HI HI HI
+947,Kal office mein van aur paryavaran ki theme par event hoga.,van,HI EN HI HI HI HI HI EN HI EN HI
+948,Van ki shaanti mein mujhe baat karne ka mood nahi hai.,van,HI HI HI HI HI HI HI HI EN HI HI
+949,Office ke bahar van park karne ki jagah nahi hai.,van,EN HI HI EN EN HI HI HI HI HI
+950,Khana kahan se aa raha hai? Kya delivery van se laaya jaayega?,van,HI HI HI HI HI HI HI EN EN HI HI HI
+951,Maine apni van ki EMI payment kar di.,van,HI HI EN HI EN EN HI HI
+952,"Agar tumne travel booking nahi ki, toh hum apni van se chalenge.",van,HI HI EN EN HI HI HI HI HI EN HI HI
+953,Mera bhai humari van mein khel raha hai.,van,HI HI HI EN HI HI HI HI
+954,Market mein shopping karke maine saara saamaan van mein rakh diya.,van,EN HI EN HI HI HI HI EN HI HI HI
+955,"Bhaiya, meri van ka tyre puncture ho gaya, kya repair ho jayega?",van,HI HI EN HI EN EN HI HI HI EN HI HI
+956,"Main aaj apni van se ghar aa raha hoon, kya tum bhi chaloge?",van,HI HI HI EN HI HI HI HI HI HI HI HI HI
+957,"Meri van mein koi issue aa gaya hai, mechanic ko bulana padega.",van,HI EN HI HI EN HI HI HI EN HI HI HI
+958,Kya tum meri van mein baith sakte ho? Ticket ki zaroorat nahi hai.,van,HI HI HI EN HI HI HI HI EN HI HI HI HI
+959,Maine office shifting ke liye ek van book kar di hai.,van,HI EN EN HI HI HI EN EN HI HI HI
+960,"Bhaiya, school van ka payment bank se ho gaya.",van,HI EN EN HI EN EN HI HI HI
+961,"Mere friend ki van break down ho gayi, isliye woh ticket cancel kar raha hai.",van,HI EN HI EN EN EN HI HI HI HI EN EN HI HI HI
+962,Aapka order hamari delivery van se deliver kar diya gaya hai.,van,HI EN HI EN EN HI EN HI HI HI HI
+963,Saamaan shift karne ke liye humein ek badi van chahiye.,van,HI EN HI HI HI HI HI HI EN HI
+964,Mujhe yahan se bus ya van mein travel karna hai.,van,HI HI HI EN HI EN HI EN HI HI
+965,Office ke computers le jaane ke liye ek van book karni padegi.,van,EN HI EN HI HI HI HI HI EN EN HI HI
+966,Mera dost office van se aa raha hai.,van,HI HI EN EN HI HI HI HI
+967,"Van mein saamaan bhar gaya hai, ab aur jagah nahi hai.",van,EN HI HI HI HI HI HI HI HI HI HI
+968,Maine van ke owner ko 20000 rupees bhej diye.,van,HI EN HI EN HI HI EN HI HI
+969,Hum log office ki van ki maintenance karte hain.,van,HI HI EN HI EN HI EN HI HI
+970,Hum bus aur van dono mein travel karte hain.,van,HI EN HI EN HI HI EN HI HI
+971,Maine van ki rent ke liye 2000 rupees bheje the.,van,HI EN HI EN HI HI HI EN HI HI
+972,Mere bhai ne family ke travel ke liye ek van bheji thi.,van,HI HI HI EN HI EN HI HI HI EN HI HI
+973,Hum log market mein shopping karne ke liye van lekar gaye the.,van,HI HI EN HI EN HI HI HI EN HI HI HI
