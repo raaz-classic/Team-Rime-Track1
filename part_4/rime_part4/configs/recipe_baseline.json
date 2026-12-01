@@ -1,0 +1,12 @@
+{
+ "name": "baseline_public_evaluators",
+ "description": "Scored baseline: one existing public evaluator per criterion, each output reported as-is (no normalisation, fusion, calibration or tie-breaking). A clip with no audible speech (missing, unreadable, empty or silent file) gets each evaluator's lowest value. Naturalness = UTMOS22-strong predicted MOS (SpeechMOS, 1-5). Pronunciation = character accuracy max(0, 1 - CER) of Whisper-large-v3 (PS fixed tool; language set; PS text normalisation). Speaker similarity = cosine between WavLM-base-plus-SV x-vectors of the clip and the whole reference (PS fixed tool). predicted_word = whichever of the target or contrast sentence Whisper-large-v3 finds more likely for the audio (raw log-likelihood margin, no prior or calibration).",
+ "scoring": "raw",
+ "stages": ["whisper", "utmos22", "spk_wavlm"],
+ "criteria": {
+  "naturalness": {"feature": "nat_utmos22", "missing": 1.0, "floor": 1.0},
+  "pronunciation": {"feature": "pr_whisper_cer", "transform": "accuracy", "missing": 0.0, "floor": 0.0},
+  "speaker_similarity": {"feature": "spk_wavlm_whole", "missing": 0.0, "floor": 0.0}
+ },
+ "minimal_pair": {"components": [{"feature": "mp_whisper_dx", "weight": 1.0}], "context_prior": 0.0}
+}

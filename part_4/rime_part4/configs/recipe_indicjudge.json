@@ -1,0 +1,169 @@
+{
+ "name": "indicjudge",
+ "description": "IndicJudge: the public evaluators plus Indic-specific enhancements. Naturalness = UTMOSv2 (5 folds x 3 crops) + 0.5 x F0 range; pronunciation = contrastive phonological probing with LM-free CTC (MMS-1B, wav2vec2-Indic) + 0.25-weight LM-free CER guard (MMS, wav2vec2-Indic, Whisper-large-v3); speaker = z-scored WavLM-SV + ECAPA + WeSpeaker ResNet-293/221 cosines to a multi-window reference centroid; minimal pair = MMS + wav2vec2-Indic + Whisper margins with Whisper null-audio prior correction, MMS-TTS anchored thresholds, listener context prior and an unclear rule.",
+ "stages": [
+  "prosody",
+  "anchors",
+  "ctc_mms",
+  "ctc_vak",
+  "whisper",
+  "utmosv2",
+  "spk_wavlm",
+  "spk_ecapa",
+  "spk_resnet293",
+  "spk_resnet221"
+ ],
+ "criteria": {
+  "naturalness": {
+   "hi": [
+    {
+     "feature": "nat_utmosv2",
+     "weight": 1.0
+    },
+    {
+     "feature": "nat_f0_range",
+     "weight": 0.5
+    }
+   ],
+   "ta": [
+    {
+     "feature": "nat_utmosv2",
+     "weight": 1.0
+    },
+    {
+     "feature": "nat_f0_range",
+     "weight": 0.5
+    }
+   ]
+  },
+  "pronunciation": {
+   "hi": [
+    {
+     "feature": "pr_mms_probe_ls4",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_vak_probe_ls1",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_mms_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_vak_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_whisper_cer",
+     "sign": -1,
+     "weight": 0.25
+    }
+   ],
+   "ta": [
+    {
+     "feature": "pr_mms_probe_ls4",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_vak_probe_ls1",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_mms_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_vak_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_whisper_cer",
+     "sign": -1,
+     "weight": 0.25
+    }
+   ]
+  },
+  "speaker_similarity": {
+   "hi": [
+    {
+     "feature": "spk_wavlm_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_ecapa_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet293_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet221_centroid",
+     "weight": 1.0
+    }
+   ],
+   "ta": [
+    {
+     "feature": "spk_wavlm_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_ecapa_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet293_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet221_centroid",
+     "weight": 1.0
+    }
+   ]
+  }
+ },
+ "minimal_pair": {
+  "components": [
+   {
+    "feature": "mp_mms_d",
+    "anchor": [
+     "mp_mms_aT",
+     "mp_mms_aC"
+    ],
+    "weight": 1.0
+   },
+   {
+    "feature": "mp_vak_d",
+    "anchor": [
+     "mp_vak_aT",
+     "mp_vak_aC"
+    ],
+    "weight": 1.0
+   },
+   {
+    "feature": "mp_whisper_dx",
+    "minus": "mp_whisper_d0",
+    "lambda": 0.5,
+    "anchor": [
+     "mp_whisper_aT",
+     "mp_whisper_aC"
+    ],
+    "weight": 1.0
+   }
+  ],
+  "context_prior": 0.25,
+  "unclear_if_garbled": {
+   "features": [
+    "pr_mms_cer",
+    "pr_vak_cer"
+   ],
+   "gt": 0.6
+  }
+ },
+ "normalization": {}
+}

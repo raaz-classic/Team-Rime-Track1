@@ -1,0 +1,13 @@
+clip_id,criterion,score,predicted_word
+ex_hi_clean,naturalness,3.490959,बाल
+ex_hi_clean,pronunciation,0.965517,बाल
+ex_hi_clean,speaker_similarity,0.935171,बाल
+ex_hi_noisy,naturalness,1.305306,बाल
+ex_hi_noisy,pronunciation,0.965517,बाल
+ex_hi_noisy,speaker_similarity,0.86971,बाल
+ex_ta_clean,naturalness,3.75607,பால்
+ex_ta_clean,pronunciation,0.964286,பால்
+ex_ta_clean,speaker_similarity,0.907087,பால்
+ex_ta_noisy,naturalness,1.372039,பால்
+ex_ta_noisy,pronunciation,1.0,பால்
+ex_ta_noisy,speaker_similarity,0.833579,பால்
