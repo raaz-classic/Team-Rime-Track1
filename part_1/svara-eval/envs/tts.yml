@@ -1,0 +1,10 @@
+# Main environment for svara-eval: conda env create -f envs/tts.yml
+name: tts
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - pip:
+      - -r tts.requirements.txt
