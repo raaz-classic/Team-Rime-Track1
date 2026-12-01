@@ -1,3 +1,20 @@
+# Combined Part 3 environment: frontend + speech synthesis.
+# Base lock environment: x86-64 Linux, Python 3.10.20.
+#
+# Install torch separately using the appropriate CPU/CUDA PyTorch index:
+#   python -m pip install torch==2.5.1 --index-url <PyTorch index>
+# Then install this file:
+#   python -m pip install -r requirements.txt
+#
+# Use pip 24.0; pip 24.1+ may reject omegaconf==2.0.6.
+#
+# The synthesis dependencies below were unpinned in the original
+# requirements_synthesis.txt. They remain unpinned until exact versions
+# are captured from the environment used for final output generation.
+# Pin them with `pip freeze` before claiming a fully reproducible freeze.
+#
+# FFmpeg is a system dependency, not a Python package.
+#
 # Part 3 frontend: FULL pinned environment (every package, including indirect ones).
 # Generated from a tested environment: x86-64 Linux, Python 3.10.20, pip 24.0.
 #
@@ -90,3 +107,12 @@ urllib3==2.8.0
 werkzeug==3.1.9
 zope-event==6.2
 zope-interface==8.6
+
+# --- Additional runtime and speech synthesis dependencies ---
+torchaudio==2.5.1
+snac
+peft
+librosa
+noisereduce
+soundfile
+accelerate
