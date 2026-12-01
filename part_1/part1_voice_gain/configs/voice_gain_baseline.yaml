@@ -1,0 +1,56 @@
+# Voice-Gain Baseline configuration (Team 3962)
+# Identical to final_system.yaml except training_data.manifest_path and output checkpoint.
+
+team_id: "3962"
+role: "voice_gain_baseline"
+language: "Maithili"
+
+model:
+  base_model: "kenpath/svara-tts-v1"
+  base_revision: "db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e"
+  checkpoint_path: "../svara-eval/models/svara_checkpoints/merged_model"
+  checkpoint_weights: "../svara-eval/models/svara_checkpoints/merged_model/model.safetensors"
+
+training_data:
+  manifest_path: "../baseline_pipeline_manifest.csv"
+  dataset_dir: "data/baseline_tokenized"
+
+lora:
+  rank: 64
+  alpha: 64
+  dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  seed: 2026
+  epochs: 3
+  batch_size: 1
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  bf16: true
+  fp16: false
+  load_in_4bit: false
+  max_sequence_length: 8192
+  eval_steps: 50
+  save_steps: 50
+  output_dir: "checkpoints/voice_gain_baseline"
+  merged_dir: "../svara-eval/models/svara_checkpoints/merged_model"
+
+inference:
+  pipeline: "run_compare_model_a"
+  language: "Maithili"
+  gender: "Female"
+  seed: 2026
+  temperature: 0.7
+  top_p: 0.95
+  max_new_tokens: 2400
+  normalize: false
+  only_model_a: true

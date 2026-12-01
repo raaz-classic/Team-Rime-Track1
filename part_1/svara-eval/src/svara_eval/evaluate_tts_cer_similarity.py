@@ -406,7 +406,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-retries",
         type=int,
-        default=2,
+        default=0,
         help="Regenerate audio when ASR detects repetition; default: 2.",
     )
     parser.add_argument(

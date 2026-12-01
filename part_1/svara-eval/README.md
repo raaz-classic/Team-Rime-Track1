@@ -11,8 +11,9 @@ Evaluates a Svara TTS model. For every sentence in a text file it:
 Supported evaluation languages: **English, Hindi, Tamil** (ASR: Whisper large-v3) and
 **Maithili** (ASR: AI4Bharat IndicConformer).
 
-A second script, `compare_two_models.py`, runs two models on the same sentences in all
-four languages and reports both metrics side by side (see
+A second script, `compare_two_models.py`, runs two models on every sentence in one
+text file, detects each sentence's language with IndicLID unless `--language` is
+provided, and reports both metrics side by side (see
 [Compare two models](#compare-two-models)).
 
 Every model used, with its exact version and SHA-256, is listed in
@@ -305,38 +306,50 @@ numbers as words in the text file or compare runs with the same setting.
 
 ## Compare two models
 
-`compare_two_models.py` synthesizes the same sentences with two models (N per
-language: English, Hindi, Tamil, Maithili, default 20) in the voice of one reference
-recording, and scores both with the same CER and WavLM similarity.
+`compare_two_models.py` synthesizes every non-empty line in one text file with
+both models in the voice of one reference recording, and scores both with CER
+and WavLM similarity. It no longer requires a balanced set or a minimum count
+for each language.
 
 Each model runs in one of two modes:
 
-| Mode | Reference transcript | Text normalization | Reference audio cleanup | Two leading spaces |
+| Mode | Reference transcript | Text normalization | Reference audio cleanup | Leading-space behavior |
 |---|---|---|---|---|
-| `full` | yes (automatic, or `--reference-transcript`) | yes (`--no-normalize` turns it off) | yes | yes |
-| `pure` | no | no | no | no |
+| `full` | yes (automatic, or `--reference-transcript`) | yes (`--no-normalize` turns it off) | yes | Caller adds two spaces |
+| `pure` | no | no | no | Caller does not add them; inference still applies its reference-audio prompt padding |
 
 Defaults: model A = `models/svara_checkpoints/merged_model` in `full` mode, model B =
 `models/svara_checkpoints/merged_model_small` in `pure` mode (the original comparison).
 Get both with `python scripts/setup_models.py --with-compare`.
 
-Inputs:
-
-- `data/sentences/tts_test_sentences.csv` with columns `id,language,sentence` and rows
-  for `english`, `hindi`, `tamil` (at least N each);
-- `data/sentences/maithili_subset.txt` with one Maithili sentence per line (at least N).
-  Lines of the form `<anything>|<sentence>` also work; only the text after `|` is used.
+Input: a UTF-8 text file with one sentence per line. Blank lines are ignored.
+Unless `--language` is supplied, the script runs IndicLID on each sentence and
+uses the detected language. A supplied `--language` applies to every sentence.
+Automatic detection can return languages beyond the available CER ASR routes;
+the comparison currently computes CER only for English, Hindi, Tamil
+(Whisper), and Maithili (IndicConformer), and reports unsupported detected
+languages before generating audio. WavLM similarity is computed for each
+generated sentence.
 
 Run:
 
 ```bash
 conda activate tts
-bash scripts/run_compare.sh --reference-audio data/speakers/ref_spk_tamil.wav
+bash scripts/run_compare.sh \
+  --text-file data/sentences/maithili.txt \
+  --reference-audio data/speakers/ref_spk_maithili.wav
 
-# other models, modes, or sentence count
+# Force a language for the entire file
+python src/svara_eval/compare_two_models.py \
+  --text-file data/sentences/hindi.txt \
+  --language Hindi \
+  --reference-audio data/speakers/ref_spk_hindi.wav
+
+# Other models or modes
 MODEL_A=models/svara_checkpoints/after_004000 MODEL_B=/path/to/other_model \
   bash scripts/run_compare.sh --reference-audio data/speakers/ref_spk_tamil.wav \
-  --label-a after_004000 --label-b other --mode-b full --sentences-per-language 10
+  --text-file data/sentences/mixed_supported_languages.txt \
+  --label-a after_004000 --label-b other --mode-b full
 ```
 
 Output in `OUTPUT_DIR` (default `output/compare_<timestamp>`):
@@ -344,7 +357,7 @@ Output in `OUTPUT_DIR` (default `output/compare_<timestamp>`):
 ```
 audio/<label>/<language>/<id>.wav    generated speech per model
 sentence_scores.csv                  one row per sentence and model: transcription, CER, similarity
-comparison_summary.csv               average similarity and CER per model and language, plus Overall
+comparison_summary.csv               average similarity and CER per model and detected language, plus Overall
 ```
 
 All flags: `python src/svara_eval/compare_two_models.py --help`. Generation is seeded
@@ -397,7 +410,7 @@ reasons:
 models.freeze.txt                  exact version + SHA-256 of every model used
 src/svara_eval/
   evaluate_tts_cer_similarity.py   main script
-  compare_two_models.py            compare two models (4 languages)
+  compare_two_models.py            compare two models on one text file
   svara_tts_inference.py           Svara model loading, voice cloning, ASR routing
   wavlm_speaker_similarity.py      speaker embeddings
   indic_tn_normalizer.py           bridge to the indic_tn env
