@@ -29,40 +29,111 @@ import eval_config  # noqa: E402
 OUTPUT = REPO_DIR / "models.freeze.txt"
 BASE = "kenpath/svara-tts-v1"
 
-# Checkpoints from the Drive folder: (path under models/, manifest, model name and version)
-CHECKPOINTS = [
-    ("svara_checkpoints/after_004000/model.safetensors", "models.sha256",
-     f"Svara-TTS v1 fine-tuned on Maithili, incremental pipeline checkpoint after_004000 "
-     f"(LoRA r=64 after 4,000 training pairs, merged into {BASE}@{eval_config.HF_REVISIONS[BASE][:8]})"),
-    ("svara_checkpoints/merged_model/model.safetensors", "models_compare.sha256",
-     f"Svara-TTS v1 fine-tuned on Maithili known speakers, merged_model "
-     f"(LoRA r=64, 3 epochs, lr 2e-4, merged into {BASE})"),
-    ("svara_checkpoints/merged_model_small/model.safetensors", "models_compare.sha256",
-     f"Svara-TTS v1 fine-tuned on a small Maithili subset, merged_model_small "
-     f"(LoRA r=64, 3 epochs, lr 1e-4, merged into {BASE})"),
-    ("indicconformer_stt_mai_hybrid_rnnt_large.nemo", "models.sha256",
-     "AI4Bharat IndicConformer Maithili hybrid CTC/RNNT large (Maithili ASR); identical to "
-     "ai4bharat/indicconformer_stt_mai_hybrid_rnnt_large@5f8353c8f4ba564a013791a10790ee2552e63825 (gated)"),
-    ("indiclid/indiclid-ftn/model_baseline_roman.bin", "models.sha256",
-     "AI4Bharat IndicLID-FTN v1.0, native-script language ID "
-     "(https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/indiclid-ftn.zip)"),
-    ("indiclid/indiclid-ftr/model_baseline_roman.bin", "models.sha256",
-     "AI4Bharat IndicLID-FTR v1.0, roman-script language ID "
-     "(https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/indiclid-ftr.zip)"),
-    ("indiclid/indiclid-bert/basline_nn_simple.pt", "models.sha256",
-     "AI4Bharat IndicLID-BERT v1.0, roman-script language ID "
-     "(https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/indiclid-bert.zip)"),
+# Team Drive model groups: each file in the corresponding setup manifest is
+# included, not just the main weights. Locally present files are re-hashed.
+TEAM_MODELS = [
+    (
+        "Final System: improved-pipeline Svara-TTS v1 checkpoint "
+        "(full merged model; pipeline_manifest_final.csv; LoRA r=64, 3 epochs)",
+        "models.sha256",
+        [
+            f"svara_checkpoints/after_004000/{filename}"
+            for filename in (
+                "chat_template.jinja",
+                "config.json",
+                "generation_config.json",
+                "model.safetensors",
+                "tokenizer_config.json",
+                "tokenizer.json",
+            )
+        ],
+    ),
+    (
+        "Voice-Gain Baseline: baseline-pipeline Svara-TTS v1 checkpoint "
+        "(full merged model; baseline_pipeline_manifest.csv; LoRA r=64, 3 epochs)",
+        "models_compare.sha256",
+        [
+            f"svara_checkpoints/merged_model/{filename}"
+            for filename in (
+                "chat_template.jinja",
+                "config.json",
+                "generation_config.json",
+                "model.safetensors",
+                "tokenizer_config.json",
+                "tokenizer.json",
+            )
+        ],
+    ),
+    (
+        "Svara-TTS v1 merged_model_small checkpoint (comparison model; not used by "
+        "the locked Part 1 baseline/final inference)",
+        "models_compare.sha256",
+        [
+            f"svara_checkpoints/merged_model_small/{filename}"
+            for filename in (
+                "chat_template.jinja",
+                "config.json",
+                "generation_config.json",
+                "model.safetensors",
+                "tokenizer_config.json",
+                "tokenizer.json",
+            )
+        ],
+    ),
+    (
+        "AI4Bharat IndicConformer Maithili hybrid CTC/RNNT large ASR checkpoint; "
+        "corresponds to ai4bharat/indicconformer_stt_mai_hybrid_rnnt_large"
+        "@5f8353c8f4ba564a013791a10790ee2552e63825 (gated)",
+        "models.sha256",
+        ["indicconformer_stt_mai_hybrid_rnnt_large.nemo"],
+    ),
+    (
+        "AI4Bharat IndicLID-FTN v1.0 FastText native-script LID checkpoint. "
+        "The release filename is model_baseline_roman.bin; IndicLID's native_inference "
+        "loads it as FTN. Source archive: "
+        "https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/indiclid-ftn.zip",
+        "models.sha256",
+        ["indiclid/indiclid-ftn/model_baseline_roman.bin"],
+    ),
+    (
+        "AI4Bharat IndicLID-FTR v1.0 FastText roman-script LID checkpoint. "
+        "Source archive: "
+        "https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/indiclid-ftr.zip",
+        "models.sha256",
+        ["indiclid/indiclid-ftr/model_baseline_roman.bin"],
+    ),
+    (
+        "AI4Bharat IndicLID-BERT v1.0 roman-script fallback classifier. "
+        "The source/training code spells its filename basline_nn_simple.pt. "
+        "Source archive: "
+        "https://github.com/AI4Bharat/IndicLID/releases/download/v1.0/indiclid-bert.zip",
+        "models.sha256",
+        ["indiclid/indiclid-bert/basline_nn_simple.pt"],
+    ),
 ]
 
 # Public Hugging Face models: (repo, files, what it is used for)
 HF_MODELS = [
     (BASE, ["model-00001-of-00003.safetensors", "model-00002-of-00003.safetensors",
-            "model-00003-of-00003.safetensors", "tokenizer.json"],
-     "base model; loaded only when --model-path is a LoRA adapter"),
-    ("hubertsiuzdak/snac_24khz", ["pytorch_model.bin"], "SNAC 24 kHz audio codec"),
-    ("openai/whisper-large-v3", ["model.safetensors"], "ASR for English, Hindi, Tamil"),
-    ("microsoft/wavlm-base-plus-sv", ["pytorch_model.bin"], "speaker similarity"),
-    ("ai4bharat/IndicBERTv2-MLM-only", ["tokenizer.json"], "tokenizer for IndicLID-BERT"),
+            "model-00003-of-00003.safetensors", "model.safetensors.index.json",
+            "config.json", "chat_template.jinja", "special_tokens_map.json",
+            "tokenizer.json", "tokenizer_config.json"],
+     "Svara-TTS v1 base; used for training and LoRA-adapter inference. The two "
+     "frozen Part 1 checkpoints are full merged models and load without this base."),
+    ("hubertsiuzdak/snac_24khz", ["config.json", "pytorch_model.bin"],
+     "SNAC 24 kHz audio codec required by Svara inference"),
+    ("openai/whisper-large-v3",
+     ["config.json", "generation_config.json", "model.safetensors",
+      "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json",
+      "special_tokens_map.json", "added_tokens.json", "normalizer.json",
+      "merges.txt", "vocab.json"],
+     "Whisper ASR for English, Hindi, and Tamil; includes model and processor/tokenizer assets"),
+    ("microsoft/wavlm-base-plus-sv",
+     ["config.json", "preprocessor_config.json", "pytorch_model.bin"],
+     "WavLM speaker-similarity model and feature extractor; pinned revision uses pytorch_model.bin"),
+    ("ai4bharat/IndicBERTv2-MLM-only",
+     ["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json"],
+     "IndicLID-BERT tokenizer/config assets for the roman-script fallback; classifier weights are the team .pt file"),
 ]
 
 
@@ -101,18 +172,30 @@ def build() -> str:
         "# Model freeze: every checkpoint used by svara-eval, with exact version and SHA-256.",
         "# Generated by scripts/write_models_freeze.py. Do not edit by hand.",
         "# Checkpoint paths are where scripts/setup_models.py puts the files from the team",
-        "# Google Drive folder. Hugging Face models are loaded at the pinned Revision",
-        "# (src/svara_eval/eval_config.py) and cached in ~/.cache/huggingface.",
+        "# Google Drive folder. Team hashes come from the setup SHA-256 manifests and",
+        "# are checked against local files when present. Hugging Face assets are pinned",
+        "# by src/svara_eval/eval_config.py and cached in ~/.cache/huggingface.",
         "",
         "## Checkpoints (team Google Drive folder)",
     ]
-    for relative, manifest, name in CHECKPOINTS:
-        digest = manifest_hash(manifest, relative)
-        local = REPO_DIR / "models" / relative
-        if local.is_file() and sha256(local) != digest:
-            raise SystemExit(f"models/{relative} does not match scripts/{manifest}; fix that first.")
-        blocks += ["", f"Model:\n{name}", "", f"Checkpoint:\n{prefix}models/{relative}", "", f"SHA-256:\n{digest}",
-                   "", "---"]
+    for name, manifest, files in TEAM_MODELS:
+        for relative in files:
+            digest = manifest_hash(manifest, relative)
+            local = REPO_DIR / "models" / relative
+            if local.is_file() and sha256(local) != digest:
+                raise SystemExit(
+                    f"models/{relative} does not match scripts/{manifest}; fix that first."
+                )
+            blocks += [
+                "",
+                f"Model:\n{name}",
+                "",
+                f"Checkpoint:\n{prefix}models/{relative}",
+                "",
+                f"SHA-256:\n{digest}",
+                "",
+                "---",
+            ]
 
     blocks += ["", "## Public Hugging Face models"]
     for repo, files, use in HF_MODELS:
