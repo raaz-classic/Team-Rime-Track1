@@ -88,7 +88,7 @@ def main() -> int:
         fin_cmd.append("--normalize")
     run_cmd(fin_cmd, cwd=svara_eval_dir, env=fin_env)
 
-    # 2. Voice-Gain Baseline via run_compare.sh --only-model-a (merged_model, no-normalize)
+    # 2. Voice-Gain Baseline via run_compare.sh --only-model-a (merged_model, pure mode)
     base_inf = base_cfg["inference"]
     base_env = os.environ.copy()
     base_env["MODEL_A"] = str((part1_vg_root / base_cfg["model"]["checkpoint_path"]).resolve())
@@ -97,6 +97,7 @@ def main() -> int:
         "bash",
         "scripts/run_compare.sh",
         "--only-model-a",
+        "--mode-a", "pure",
         "--text-file", str(sentences_txt),
         "--reference-audio", str(speaker_audio),
         "--language", base_inf["language"],
