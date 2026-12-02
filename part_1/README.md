@@ -699,9 +699,3 @@ python scripts/02_verify_freeze.py
 
 ---
 
-## Pre-Submission Verification Checklist
-- [ ] `freeze.txt` matches the frozen git commit and `svara-eval/models.freeze.txt` SHA-256 hashes.
-- [ ] `outputs.zip` contains all 30 Final System WAVs and all 30 Baseline WAVs (verified automatically by `04_run_inference.py`) and matches `outputs_hash.txt`.
-- [ ] `evaluation.zip` includes `selection/selection_verification.csv`, `evaluation/bootstrap_results.json`, and `evaluation/bootstrap_summary.csv`.
-- [ ] **Anonymity:** All scripts, configs, metadata, and docs reference only Team ID `3962` (no institute names).
-
