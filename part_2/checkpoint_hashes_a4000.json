@@ -1,7 +1,6 @@
 {
   "source": "A4000 Hugging Face cache",
   "captured_utc": "2026-12-02",
-  "cache_root": "/mnt/DATA/CS24B057/hf_cache/hub",
   "files": [
     {
       "repo_id": "kenpath/svara-tts-v1",
