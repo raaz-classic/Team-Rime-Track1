@@ -11,6 +11,10 @@ one of two modes:
   pure  no reference transcript, text normalization, or reference-audio
         preprocessing, implicit leading prompt padding, or reference clipping.
 
+With --only-model-a, automatic reference transcription and six-second
+reference clipping are disabled for model A, even in full mode. An explicitly
+provided --reference-transcript is still used.
+
 Defaults reproduce the original comparison: model A = merged_model (full),
 model B = merged_model_small (pure).
 
@@ -119,9 +123,15 @@ def generate_model_audio(
     device: torch.device,
 ) -> dict[tuple[str, str], Path]:
     full = model["mode"] == "full"
-    print(f"[{model['label']}] mode={model['mode']} "
-          f"(reference transcript, normalization, audio preprocessing, explicit target-text padding: "
-          f"{'on' if full else 'off'}; normalization also needs --normalize)")
+    use_reference_transcript = full and reference_transcript is not None
+    max_reference_seconds = 6.0 if full and not args.only_model_a else 0.0
+    print(
+        f"[{model['label']}] mode={model['mode']} "
+        f"(reference transcript: {'on' if use_reference_transcript else 'off'}; "
+        f"reference clipping: {'6 s' if max_reference_seconds else 'off'}; "
+        f"text normalization, audio preprocessing, explicit target-text padding: "
+        f"{'on' if full else 'off'}; normalization also needs --normalize)"
+    )
     svara = load_svara(model["path"], args.base_model, device, preprocess=full)
     paths: dict[tuple[str, str], Path] = {}
     try:
@@ -142,12 +152,14 @@ def generate_model_audio(
                 language=row["language"],
                 gender=args.gender,
                 reference_audio=args.reference_audio,
-                reference_transcript=reference_transcript if full else None,
+                reference_transcript=(
+                    reference_transcript if use_reference_transcript else None
+                ),
                 max_new_tokens=args.max_new_tokens,
                 do_sample=not args.no_sample,
                 temperature=args.temperature,
                 top_p=args.top_p,
-                max_reference_seconds=6.0 if full else 0.0,
+                max_reference_seconds=max_reference_seconds,
                 add_reference_prompt_padding=full,
             )
             save_wave_file(audio, audio_path)
@@ -211,7 +223,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--label-b", default="merged_model_small")
     parser.add_argument("--mode-b", choices=("full", "pure"), default="pure")
     parser.add_argument("--only-model-a", action="store_true",
-                        help="Run only model A and skip model B.")
+                        help="Run only model A; skip automatic reference transcription and 6-second reference clipping.")
     parser.add_argument("--base-model", default=MODEL_NAME, help="Base model for LoRA adapter folders.")
     parser.add_argument("--reference-audio", type=Path, required=True)
     parser.add_argument("--reference-transcript", default=None,
@@ -277,7 +289,14 @@ def main() -> int:
         args.output_dir.mkdir(parents=True, exist_ok=True)
 
         reference_transcript = args.reference_transcript
-        if reference_transcript is None and any(model["mode"] == "full" for model in models):
+        if args.only_model_a:
+            print(
+                "[REF] --only-model-a: skipping automatic reference "
+                "transcription and reference-audio clipping."
+            )
+        if reference_transcript is None and not args.only_model_a and any(
+            model["mode"] == "full" for model in models
+        ):
             reference_transcript = transcribe_reference_audio(
                 args.reference_audio, "all",
                 asr_python=args.asr_python, asr_script=args.asr_script,
