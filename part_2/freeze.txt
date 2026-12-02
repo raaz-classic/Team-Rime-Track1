@@ -20,8 +20,8 @@ Official team code: NOT RECORDED IN LOCAL SOURCE
 [GIT IDENTITY — KEEP DISTINCT]
 Official frozen commit SHA: NOT AVAILABLE; historical source directories had no .git metadata.
 Historical A4000 run source SHA: NOT RECORDED.
-Post-deadline refactor source commit: to be recorded in GITHUB_DELIVERY.md after push.
-Final pushed branch commit SHA: to be recorded in GITHUB_DELIVERY.md after push.
+Post-deadline refactor source commit: 56bc6b229e00668d71e7bc1d73668746821d549e (code snapshot; before this metadata-only update).
+Final pushed branch commit SHA: see the final delivery message and the live GitHub branch; it is intentionally distinct from the code snapshot SHA above.
 Working-tree state at the official freeze: NOT VERIFIABLE.
 Official freeze receipt/date: NOT PRESENT IN INSPECTED LOCAL FILES.
 
