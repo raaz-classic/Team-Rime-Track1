@@ -222,13 +222,14 @@ python scripts/02_verify_freeze.py
 
    ```bash
    python scripts/03_select_eval_items.py \
-     --seed <OFFICIAL_SEED> \
-     --team-id 3962 \
-     --language Maithili \
-     --sentences-pool <POOLED_SENTENCES_CSV_OR_JSON> \
-     --speakers-pool <POOLED_SPEAKERS_CSV_OR_JSON>
+      --seed "$OFFICIAL_SEED" \
+      --team-id 3962 \
+      --language Maithili \
+      --sentences-pool /path/to/pooled_sentences.csv \
+      --speakers-pool /path/to/pooled_speakers.csv
+      --output-dir /path/to/selection_output
    ```
-   Outputs written to `selection/`:
+   Outputs written to `selection_output/`:
    - `selected_sentences.txt` — selected sentence text in rank order
    - `selected_items.json` — canonical selected IDs, seed, language, and speaker audio path
    - `selection_verification.csv` — canonical IDs, SHA-256 digests, and ranks for `evaluation.zip`
@@ -236,13 +237,16 @@ python scripts/02_verify_freeze.py
 2. **Locked Inference, Completeness Check & Packaging (`04_run_inference.py`)**  
    Generates **exactly 1 WAV per sentence** for both models (no retries, `--max-retries 0`, normalization off), validates that all 30 + 30 files are non-empty mono WAVs matching the selected IDs, and packages them:
    ```bash
-   python scripts/04_run_inference.py
+   python scripts/04_run_inference.py \
+      --selection-manifest /path/to/selection_output/selected_items.json \
+      --output-dir /path/to/final_output/outputs \
+      --zip-path /path/to/final_output/outputs.zip \
+      --hash-path /path/to/final_output/outputs_hash.txt
    ```
    **Deliverables produced:**
    - `outputs.zip` (30 `final_system/*.wav` + 30 `baseline/*.wav`)
    - `outputs_hash.txt` (SHA-256 hash of `outputs.zip`)
 
-   *(Do not cherry-pick across seeds, normalize, or edit WAVs after generation.)*
 
 ---
 
@@ -252,9 +256,9 @@ python scripts/02_verify_freeze.py
    Once blind-listening results have been reduced to exactly one preference score per selected sentence, provide a CSV with `item_id,score` or a JSON object mapping canonical IDs to scores. Do not treat individual listener responses as bootstrap items: Appendix A resamples sentences. The script checks the score IDs and seed against `selection/selected_items.json`, then computes observed preference $x$, gap closed $g = (x - 0.5)/0.5$, 95% CI (`diffs[24]`, `diffs[974]`), Level (0–4), and points:
    ```bash
    python scripts/05_bootstrap_score.py \
-     --seed <OFFICIAL_SEED> \
-     --scores-file <ITEM_SCORES_CSV_OR_JSON> \
-     --selection-manifest selection/selected_items.json
+      --seed "$OFFICIAL_SEED" \
+      --scores-file /path/to/item_scores.csv \
+      --selection-manifest /path/to/selection_output/selected_items.json
    ```
    **Deliverable produced (for `evaluation.zip`):** `evaluation/bootstrap_results.json` and `evaluation/bootstrap_summary.csv` (alongside `selection/selection_verification.csv`).
 
