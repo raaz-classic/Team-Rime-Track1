@@ -200,18 +200,38 @@ python scripts/02_verify_freeze.py
 ### Checkpoint B: Deterministic Selection & Outputs Lock (After Seed Release)
 
 1. **Deterministic Appendix A Selection (`03_select_eval_items.py`)**  
-   Uses exact UTF-8 SHA-256 sorting (`SHA-256(f"{seed}|{selection}|{item_id}")`, tie-broken by UTF-8 byte order), to select **30 sentences** (`part1_sentences`) and **1 enrollment speaker** (`part1_speaker`). Pools with a `team_id` column or IDs prefixed with `3962/` exclude Team `3962`; if the provided pool is already filtered and has no team IDs, no additional team exclusion is applied. Sentence CSVs may use either `item_id` or `sentence_id`, plus a `text` column:
+   Uses the exact UTF-8 SHA-256 selection key and tie-break from Appendix A. It creates pooled IDs as `team_id/item_id`, excludes Team `3962`, filters a sentence pool to Maithili if it has a `language` column, and selects the first **30 sentences** (`part1_sentences`) and **1 speaker** (`part1_speaker`) or all eligible items if a pool is smaller.
+
+   The sentence pool must be a pooled CSV/JSON array with an `item_id` or `sentence_id` and `text`. Provide `team_id` as a separate column, or put the already-canonical `team_id/item_id` in the ID column. If it includes multiple languages, provide a `language` column (Maithili is the default filter; `mai` is accepted too). The speaker pool must have `speaker_id` (or `item_id`) and `audio_path`, with team IDs provided the same way. Relative speaker paths are resolved relative to the speaker-pool file. Local IDs must be unique within each team's submitted collection and use only ASCII letters, digits, periods, underscores, and hyphens. The selected ID and score-file ID will be the canonical pooled ID, e.g. `team-1200/mai_014`.
+
+   Example sentence CSV:
+   ```csv
+   team_id,sentence_id,language,text
+   3962,mai_001,Maithili,भोरे बाजार जाएसँ पहिले...
+   team-1200,mai_014,Maithili,आँगनमे राखल तुलसी...
+   ```
+
+   Example speaker CSV:
+   ```csv
+   team_id,speaker_id,audio_path
+   3962,spk1,/data/own_enrollment.wav
+   team-1200,spk9,./audio/team-1200/spk9.wav
+   ```
+
+   Your submitted `part-1/inputs/sentences.csv` is only your team's local sentence list, not the pooled held-out sentence pool. Likewise, `part-2/inputs/reference_sentences.csv` is not a speaker inventory. Prepare pooled candidate manifests from the eligible submissions and make the referenced enrollment audio files available locally.
+
    ```bash
    python scripts/03_select_eval_items.py \
      --seed <OFFICIAL_SEED> \
      --team-id 3962 \
+     --language Maithili \
      --sentences-pool <POOLED_SENTENCES_CSV_OR_JSON> \
      --speakers-pool <POOLED_SPEAKERS_CSV_OR_JSON>
    ```
    Outputs written to `selection/`:
-   - `selected_sentences.txt` — 30 selected sentences in rank order
-   - `selected_items.json` — selected speaker + sentence IDs and metadata
-   - `selection_verification.csv` — SHA-256 digests and ranks for `evaluation.zip`
+   - `selected_sentences.txt` — selected sentence text in rank order
+   - `selected_items.json` — canonical selected IDs, seed, language, and speaker audio path
+   - `selection_verification.csv` — canonical IDs, SHA-256 digests, and ranks for `evaluation.zip`
 
 2. **Locked Inference, Completeness Check & Packaging (`04_run_inference.py`)**  
    Generates **exactly 1 WAV per sentence** for both models (no retries, `--max-retries 0`, normalization off), validates that all 30 + 30 files are non-empty mono WAVs matching the selected IDs, and packages them:
@@ -229,11 +249,12 @@ python scripts/02_verify_freeze.py
 ### Checkpoint C: Bootstrap Evaluation & End-Term Submission
 
 1. **Appendix A 1,000-Replicate Bootstrap CI (`05_bootstrap_score.py`)**  
-   Once blind listening test preference scores (`item_id,score` CSV or `{item_id: score}` JSON) are available, compute the observed preference $x$, gap closed $g = (x - 0.5)/0.5$, 95% CI (`diffs[24]`, `diffs[974]`), Level (0–4), and points:
+   Once blind-listening results have been reduced to exactly one preference score per selected sentence, provide a CSV with `item_id,score` or a JSON object mapping canonical IDs to scores. Do not treat individual listener responses as bootstrap items: Appendix A resamples sentences. The script checks the score IDs and seed against `selection/selected_items.json`, then computes observed preference $x$, gap closed $g = (x - 0.5)/0.5$, 95% CI (`diffs[24]`, `diffs[974]`), Level (0–4), and points:
    ```bash
    python scripts/05_bootstrap_score.py \
      --seed <OFFICIAL_SEED> \
-     --scores-file <LISTENER_SCORES_CSV_OR_JSON>
+     --scores-file <ITEM_SCORES_CSV_OR_JSON> \
+     --selection-manifest selection/selected_items.json
    ```
    **Deliverable produced (for `evaluation.zip`):** `evaluation/bootstrap_results.json` and `evaluation/bootstrap_summary.csv` (alongside `selection/selection_verification.csv`).
 
