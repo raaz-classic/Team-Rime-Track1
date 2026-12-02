@@ -359,3 +359,4 @@ Every failed command and how it was fixed, plus key findings.
 - Third F5 import failure after adding Cloud Storage: `cached_path` eagerly imports its R2 scheme and `boto3` is missing. Added pinned `boto3==1.38.46`; existing cached_path/huggingface-hub version-range warnings remain recorded and will be checked after API import.
 - Fourth F5 import failure: the F5 API imports `hydra.utils`, but hydra-core was absent because the upstream package was installed with `--no-deps`. Added `hydra-core==1.3.2` as an explicit runtime dependency; retrying without allowing Torch/Transformers to change.
 - Fifth F5 import failure: hydra-core's ANTLR parser dependency was absent after the deliberate `--no-deps` install. Added its compatible pinned dependency `antlr4-python3-runtime==4.9.3`; continuing validation.
+- Sixth F5 import failure: F5 model modules require `rjieba`, which was absent from the IndicF5 environment. Added pinned `rjieba==0.2.2`; retrying the API import.
