@@ -42,6 +42,7 @@ requests==2.34.2
 pydub==0.25.1
 # English F5-TTS runtime dependency (F5-TTS source is installed from the pinned Git revision in README).
 google-api-core==2.28.0
+google-cloud-storage==3.17.1
 # IndicF5 runtime (see README): install the full-commit git URL with --no-deps and cached_path==1.8.10.
 jieba==0.42.1
 pypinyin==0.55.0
