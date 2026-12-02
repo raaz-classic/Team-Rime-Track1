@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """PART-04 freeze record, reproducibility manifest and checkpoint hashes.
 
-  python scripts/make_freeze.py                     write freeze/freeze_part4.txt,
+  python scripts/make_freeze.py                     write freeze.txt,
                                                     freeze/reproducibility_manifest.json,
                                                     freeze/checkpoints.sha256
   python scripts/make_freeze.py --verify            re-hash the local weights and compare with
@@ -365,8 +365,8 @@ def main():
     L += ["", "[NEEDS HUMAN CONFIRMATION]",
           "- scored baseline approved by a judge on Discord: CONFIRMED (team-reported; 2026-12-02; Discord evidence not archived)",
           "- dataset revision: fixed by the organisers' released inputs: " + PENDING, ""]
-    open(os.path.join(OUT, "freeze_part4.txt"), "w", encoding="utf-8").write("\n".join(L))
-    print(f"wrote freeze/freeze_part4.txt, freeze/reproducibility_manifest.json, freeze/checkpoints.sha256 "
+    open(os.path.join(ROOT, "freeze.txt"), "w", encoding="utf-8").write("\n".join(L))
+    print(f"wrote freeze.txt, freeze/reproducibility_manifest.json, freeze/checkpoints.sha256 "
           f"(commit {g['commit'][:10]}, {len(rows)} checkpoint files{', DIRTY' if not g['working_tree_clean'] else ''}"
           f"{', ' + str(len(missing)) + ' MISSING' if missing else ''})")
     return 0

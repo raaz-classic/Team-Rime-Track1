@@ -184,7 +184,7 @@ checkpoint, so this extra model repository is not a runtime dependency.
 | Released seed | does not affect the scores; it is used only by the Appendix A bootstrap in `scripts/score_part4.py` |
 
 **Freeze record.** `python scripts/make_freeze.py`, run after committing on the machine that holds the weights, writes
-`freeze/freeze_part4.txt`. It contains:
+`freeze.txt` at the root of `part_4/`. It contains:
 * the commit, the tree hash and the hash of each code file
 * the hashes of both configs and `requirements.txt`
 * the exact system, baseline and scoring commands
