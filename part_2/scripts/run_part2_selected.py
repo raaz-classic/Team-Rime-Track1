@@ -77,7 +77,7 @@ def verify_system_run(out: Path, speaker_id: str, expected_svara_repo: str, expe
     reports = out / "reports"
     stage_path = reports / "stage_status.json"
     status = json.loads(stage_path.read_text()) if stage_path.is_file() else {}
-    failed = {name: status.get(name, "MISSING") for name in ("svara_ft", "indicf5", "rerank")
+    failed = {name: status.get(name, "MISSING") for name in ("svara_ft", "indicf5", "english_f5", "rerank")
               if not str(status.get(name, "")).startswith("EXECUTED")}
     if failed:
         raise SystemExit(f"ensemble stages failed for {speaker_id}: {failed}; see {stage_path}")
@@ -205,7 +205,7 @@ def main() -> None:
         cmd = [sys.executable, str(ROOT / "run_all.py"), "--refs", ref_wav, "--ref-lang", ref_lang,
                "--mode", args.mode, "--n", str(args.n), "--sentences-file", str(group_csv),
                "--out", str(out), "--skip-iteration1-ablation", "--stages", "text", "preprocess",
-               "svara_ft", "indicf5", "rerank"]
+               "svara_ft", "indicf5", "english_f5", "rerank"]
         commands.append({"speaker_id": speaker_id, "reference_wav": ref_wav,
                          "sentence_count": len(rows), "command": cmd})
         speaker_key = Path(ref_wav).stem

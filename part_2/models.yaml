@@ -4,6 +4,16 @@ status_note: Revisions below are immutable Hub commits observed in the A4000 cac
   unless the evidence is present in this repository; run scripts/hash_checkpoints.py
   against the actual downloaded snapshots to produce the checksum manifest.
 models:
+- id: SWivid/F5-TTS
+  role: English F5-TTS alternative to Svara; English-only candidate branch
+  revision: d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd
+  license: CC-BY-NC-4.0 (model card; verify competition use is permitted)
+  code_path: engines.py
+  weights: F5TTS_v1_Base/model_1250000.safetensors plus vocab.txt
+  source_url: https://huggingface.co/SWivid/F5-TTS
+  source_code_revision: e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: NOT_YET_HASHED
 - id: kenpath/svara-tts-v1
   role: Svara base-model ablation; source for local FP16 export
   revision: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e

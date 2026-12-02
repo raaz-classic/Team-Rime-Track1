@@ -5,7 +5,7 @@
 # its status to <out>/reports/stage_status.json.
 #
 # What FULL means here (config.yaml): N=4 candidates per engine, all 36 test sentences x every reference,
-# BOTH engines on every sentence (ensemble, rerank picks across engines), Svara in BF16 (the int8 path is MPS-only),
+# Language-supported candidate engines, Svara in BF16 (the int8 path is MPS-only),
 # Resemble-Enhance without the LITE time limit, 3 loop retries.
 #
 # Usage:
@@ -33,8 +33,9 @@ PY
   python -m pip install -q -r requirements-a4000-cu126.txt
   DS_BUILD_OPS=0 python -m pip install -q --no-deps deepspeed==0.20.0 resemble-enhance==0.0.1
   python scripts/patch_resemble_enhance.py
-  # IndicF5 runtime (its remote code imports f5_tts). --no-deps keeps our torch/transformers pins.
+# IndicF5 runtime (its remote code imports f5_tts). --no-deps keeps our torch/transformers pins.
   python -m pip install -q --no-deps "git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7" cached_path==1.8.10
+  python -m pip install -q --no-deps "git+https://github.com/SWivid/F5-TTS.git@e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac"
 fi
 
 python - <<'PY'
@@ -73,6 +74,7 @@ python scripts/hash_checkpoints.py \
   "$HUB/models--InterIIT-RIME--svara_4ksamples_finetuned/snapshots/1291e61afe3e61e9c084aab20f4f65e391210c23" \
   "$HUB/models--hubertsiuzdak--snac_24khz/snapshots/d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec" \
   "$HUB/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf" \
+  "$HUB/models--SWivid--F5-TTS/snapshots/d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd" \
   "$HUB/models--charactr--vocos-mel-24khz/snapshots/0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21" \
   "$HUB/models--ResembleAI--resemble-enhance/snapshots/4e3510ce4a8391159f665903544c5150bee7b2cb" \
   "$HUB/models--speechbrain--spkrec-ecapa-voxceleb/snapshots/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286" \

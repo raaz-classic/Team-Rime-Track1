@@ -31,6 +31,7 @@ model_revisions:
   ai4bharat/indic-conformer-600m-multilingual: 2a77d305038dfc502fd9464e7d028b90381976cb
   facebook/wav2vec2-large-960h-lv60-self: 54074b1c16f4de6a5ad59affb4caa8f2ea03a119
   facebook/mms-1b-all: 3d33597edbdaaba14a8e858e2c8caa76e3cec0cd
+  SWivid/F5-TTS: d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd
 
 preprocess:
   work_sr: 44100
@@ -130,6 +131,15 @@ engines:
     languages: [as, bn, gu, hi, kn, ml, mr, or, pa, ta, te]
     nfe_steps: [32, 32, 32, 32]
     seeds: [11, 23, 37, 53]
+  english_f5:
+    repo: SWivid/F5-TTS
+    revision: d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd
+    model: F5TTS_v1_Base
+    vocoder_repo: charactr/vocos-mel-24khz
+    vocoder_revision: 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+    sample_rate: 24000
+    nfe_steps: 32
+    seeds: [11, 23, 37, 53]
   router:
     svara: [en, mai, code_mixed]
     indicf5: [hi, ta]
@@ -171,6 +181,7 @@ rerank:
   whisper_loop_guard: true          # re-decode when the transcript's gzip compression ratio > 2.4 (Whisper's own default)
   intelligibility_gate: {langs: [en], max_whisper_cer: 0.30}   # 2026-11-30 (post-hoc, after the A4000 run): an English take must be understood before voice match decides
   normalization: absolute            # fixed scales (rerank.ABS_SCALE); 'minmax' = original per-sentence rescaling, see RUN_LOG 2026-11-25
+  repetition_guard: {enabled: true, free_repeat_tokens: 2, max_penalty: 1.0}
 
 evaluate:
   wavlm_models: [microsoft/wavlm-base-plus-sv]

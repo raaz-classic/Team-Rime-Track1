@@ -1,8 +1,9 @@
-# Rime PS Track 1 Part 2 — Dual-Engine Voice Cloning (Svara + IndicF5)
+# Rime PS Track 1 Part 2 — Language-Routed Voice Cloning Ensemble
 
-Implements the architecture in `CFB5_2-3.pdf`: a reference-audio branch, a text branch, two TTS engines
-(Svara fine-tuned + base; IndicF5), guards, a leak-free reranker, and a held-out evaluation over 3 speakers × 4 languages
-(hi, en, ta, mai).
+Implements the architecture in `CFB5_2-3.pdf`: reference and text branches, candidate TTS engines, guards, a leak-free
+reranker, and held-out evaluation over 3 speakers × 4 languages (hi, en, ta, mai). Svara supports the current target
+set. IndicF5 supplies supported Indic targets such as Hindi and Tamil. English uses Svara plus English F5-TTS because
+IndicF5 is not an English synthesizer. Maithili currently has Svara only.
 
 The reproducibility record and per-file model checkpoint hashes are in `freeze.txt`; pinned model IDs and revisions
 are also listed in `models.yaml`. Release-dependent facts (final common commit, official pooled manifest/seed) are
@@ -15,19 +16,22 @@ flowchart LR
   A[Enrollment audio, <=30 s] --> B[Preprocess, enhance, transcript, SNAC]
   C[Target sentence + language] --> D[Normalize and route]
   B --> E[Svara fine-tune]
-  B --> F[IndicF5]
+  B --> F[IndicF5: hi and ta]
+  B --> K[English F5-TTS: en]
   D --> E
   D --> F
   E --> G[Candidate guards]
   F --> G
+  K --> G
   G --> H[Fixed acoustic reranker]
   H --> I[One selected final WAV per input]
   I --> J[Held-out evaluation]
 ```
 
-Both engines are run for each eligible input. The configured candidate count and sampling parameters are in
-`config.yaml`; the reranker selects the final output from the generated candidates. WavLM-SV and IndicConformer are
-held out in `evaluate.py` and are not imported into the reranker.
+The candidate pair is chosen by language: Svara + IndicF5 for Hindi/Tamil, Svara + English F5-TTS for English, and
+Svara alone for Maithili. Candidate counts and seeds are in `config.yaml`; the reranker selects one final. WavLM-SV
+and IndicConformer remain held out in `evaluate.py`. English F5-TTS is licensed CC BY-NC 4.0; check the terms before
+non-academic or commercial use.
 
 ## One-command run
 
@@ -42,9 +46,10 @@ The run executes these stages:
 3. `preprocess`: reference audio to anchors.
 4. `svara_ft`, `svara_base`: Svara engines.
 5. `indicf5`: IndicF5 engine.
-6. `rerank`: guards and reranking, producing the finals.
-7. `evaluate`: held-out evaluation, plots and ablation.
-8. `report`: writes `AUTO_RESULTS.md`.
+6. `english_f5`: English F5-TTS candidates.
+7. `rerank`: guards and reranking, producing the finals.
+8. `evaluate`: held-out evaluation, plots and ablation.
+9. `report`: writes `AUTO_RESULTS.md`.
 
 Options:
 
@@ -76,7 +81,7 @@ machine used for any new reproduction.
 * Svara generates sentences expected to last more than 8 s clause by clause and joins them
   (`engines.svara.split_above_s`). This avoids the 1400-token cap, which truncated long English sentences.
 * English digit runs are read in groups (`text.digit_group_langs`).
-* The fixed ensemble is unchanged: IndicF5 still generates English takes alongside Svara, and the reranker decides.
+* IndicF5 does not synthesize English. English candidates come from Svara and English F5-TTS; repeated-word loops receive an ASR-side rerank penalty.
 
 ### Clone a new voice / your own sentences
 
@@ -91,7 +96,7 @@ python run_all.py --refs asha_hi.wav --text "आज मौसम बहुत �
 * `--sentences-file`: CSV with columns `sentence_id,text[,language]` (the PS `inputs/sentences.csv` format).
 * The reference language comes from `--ref-lang`, or else from a `_hi`/`_en`/`_ta` filename suffix. Otherwise the run
   stops and asks for it (no silent Hindi default).
-* Every sentence goes through the Branch-2 normaliser and both engines; the reranker picks the final.
+* Every sentence goes through the Branch-2 normaliser; candidate engines are selected by language support and the reranker picks the final.
 * Target languages: hi, en, ta, mai (the normaliser's languages).
 
 ### PS Part 2 score card
@@ -123,6 +128,7 @@ python -m pip install -r requirements-a4000-cu126.txt
 DS_BUILD_OPS=0 python -m pip install --no-deps deepspeed==0.20.0 resemble-enhance==0.0.1
 python scripts/patch_resemble_enhance.py        # NumPy-2 fix for resemble-enhance (idempotent)
 python -m pip install --no-deps "git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7" cached_path==1.8.10
+python -m pip install --no-deps "git+https://github.com/SWivid/F5-TTS.git@e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac"
 hf auth login                                   # run interactively; credentials are not stored in this repo
 python scripts/env_manifest.py --output outputs/reports/environment_manifest.json
 python -m pytest -q tests
@@ -138,6 +144,7 @@ python -m pip install -r requirements-macos.txt
 DS_BUILD_OPS=0 python -m pip install --no-deps deepspeed==0.20.0 resemble-enhance==0.0.1
 python scripts/patch_resemble_enhance.py
 python -m pip install --no-deps "git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7" cached_path==1.8.10
+python -m pip install --no-deps "git+https://github.com/SWivid/F5-TTS.git@e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac"
 hf auth login
 python -m pytest -q tests
 ```
@@ -296,8 +303,8 @@ instructions and retain the portal receipt; this checkout does not contain that 
 SHA. The freeze file records the reproducibility facts and clearly marks release-dependent fields that must be filled
 from the official release.
 
-The fixed two-engine Svara + IndicF5 architecture is retained. The configured candidate generation and reranker
-settings are recorded in `config.yaml`; the system writes one selected final WAV per input, while intermediate
+The language-routed architecture uses Svara + IndicF5 for Hindi/Tamil, Svara + English F5-TTS for English, and Svara
+for Maithili. The configured candidate generation and reranker settings are recorded in `config.yaml`; the system writes one selected final WAV per input, while intermediate
 candidates are stored separately for internal audit. This codebase does not claim that development scores are
 organizer pooled-item scores.
 

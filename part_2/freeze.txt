@@ -3,7 +3,7 @@ Prepared: 2026-12-02 (Asia/Kolkata). Use the organizers’ current released sche
 
 MODULE
 Track 1 Part 2 — My Voice, My Languages (target languages: Hindi, Tamil, English). Maithili is the team’s Part 1 language and is retained as a separate supplementary track, not one of the Appendix A Part 2 selections.
-Fixed system: both Svara fine-tune and IndicF5 generate candidates for each selected item; physical guards and the configured reranker choose one final WAV per item. Preserve the single-generation-per-item submission mapping. Any organizer rule interpretation about reranking must follow the current written instructions.
+Development system update (2026-12-02): Svara + IndicF5 candidates for supported Hindi/Tamil items; Svara + English F5-TTS candidates for English; Svara only for supplementary Maithili. Physical guards and the configured reranker choose one final WAV per item. This is a code change from the earlier two-engine description; use only if permitted by the current organizer rules and freeze the resulting commit before official generation.
 Repository: https://github.com/raaz-classic/Team-Rime-Track1 ; code directory: part_2/ ; prepared branch: codex/part-2-reproducibility-audit.
 Common final GitHub commit: TO BE FILLED ONCE AFTER ALL PARTS ARE MERGED (use the same SHA in each compiled freeze record). Do not treat this branch commit as the final common SHA.
 Official team ID, organizer selection seed, input release ID, and official freeze receipt: enter from organizer release/portal; none is hard-coded here.
@@ -18,6 +18,8 @@ IndicF5 (second candidate engine): ai4bharat/IndicF5 @ fb652a96e508091045890dae5
 Svara base ablation: kenpath/svara-tts-v1 @ db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
 Svara codec: hubertsiuzdak/snac_24khz @ d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec
 IndicF5 vocoder: charactr/vocos-mel-24khz @ 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+English TTS: SWivid/F5-TTS F5TTS_v1_Base @ d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd (English only; upstream model card license CC BY-NC 4.0; source https://huggingface.co/SWivid/F5-TTS)
+English TTS source: https://github.com/SWivid/F5-TTS @ e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac
 Reference enhancer: ResembleAI/resemble-enhance @ 4e3510ce4a8391159f665903544c5150bee7b2cb
 Speaker embedder: speechbrain/spkrec-ecapa-voxceleb @ 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
 Generation/rerank ASR: openai/whisper-large-v3 @ 06f233fe06e710322aca913c1bc4249a0d71fce1
@@ -100,7 +102,7 @@ facebook/wav2vec2-large-960h-lv60-self @ 54074b1c16f4de6a5ad59affb4caa8f2ea03a11
 
 FROZEN RUNTIME AND SAMPLING
 Canonical settings: config.yaml; pinned models: models.yaml; Python requirements: requirements-a4000-cu126.txt for RTX A4000/CUDA 12.6, requirements.txt for common dependencies. Historical A4000: Python 3.11.18, PyTorch 2.14.1+cu126, torchaudio 2.11.0+cu126, CUDA 12.6, RTX A4000 16 GiB.
-FULL mode; N=4 candidates per engine; both engines enabled. Svara seeds [11,23,37,53], temperatures [0.7,0.8,0.6,0.9], top_p 0.95; IndicF5 seeds [11,23,37,53], NFE [32,32,32,32]. TTS sampling seeds are independent of the Appendix A organizer seed. Reranker weights: ECAPA 0.40, ASR 0.30, NISQA 0.20, prosody 0.10; fixed absolute normalization. Full thresholds and signal-processing parameters are in config.yaml.
+FULL mode; N=4 candidates per available engine. Svara seeds [11,23,37,53], temperatures [0.7,0.8,0.6,0.9], top_p 0.95; IndicF5 seeds [11,23,37,53], NFE [32,32,32,32]; English F5-TTS seeds [11,23,37,53], NFE 32. TTS sampling seeds are independent of the Appendix A organizer seed. Reranker weights: ECAPA 0.40, ASR 0.30, NISQA 0.20, prosody 0.10; fixed absolute normalization. Full thresholds and signal-processing parameters are in config.yaml. The English anti-repeat score augments the ASR loss; raw Whisper CER is retained for reporting.
 
 MID-TERM BASELINE RUN CONFIGURATION
 Separate from ensemble selection: one Svara output per selected item, using the same pinned 4k fine-tuned checkpoint above; reference = light baseline export (librosa trim at configured top_db, naive 24 kHz resample, capped at configured duration, no anchor curation/enhancement/LUFS normalization); prompt transcript = baseline reference transcript; target text = raw input, without the parallel text normalizer; no IndicF5, no ensemble, no reranking. Configured baseline sampling seed=11, temperature=0.7, top_p=0.95; up to two EOS retries; long-text splitting enabled only to prevent truncation. Settings are in `engines.svara.midterm_baseline` in config.yaml. This is an operational reconstruction from the team's description; compare to the actual mid-term run record before claiming bit-for-bit reproduction.

@@ -76,6 +76,27 @@ def spoken_form(hyp: str, lang: str) -> str:
         return hyp
 
 
+def repetition_penalty(hyp: str) -> float:
+    """Bounded penalty for pathological consecutive repeated words in ASR text.
+
+    This catches Whisper-visible loops such as 'hey hey hey hey' without treating
+    ordinary repeated function words elsewhere in a sentence as a loop.
+    """
+    import re
+    cfg = R.get("repetition_guard", {})
+    if not cfg.get("enabled", True):
+        return 0.0
+    toks = re.findall(r"[\w']+", hyp.casefold())
+    if not toks:
+        return 0.0
+    longest = run = 1
+    for prev, cur in zip(toks, toks[1:]):
+        run = run + 1 if cur == prev else 1
+        longest = max(longest, run)
+    excess = max(0, longest - int(cfg.get("free_repeat_tokens", 2)))
+    return float(min(float(cfg.get("max_penalty", 1.0)), excess / max(1, len(toks))))
+
+
 def _cached(kind: str, y: np.ndarray, fn):
     """Disk cache for the CPU-only terms (pYIN F0 stats, NISQA), keyed by a SHA-1 of the exact float32 samples, so a
     cached value is bit-for-bit the value fn(y) would return. Lets scripts/precompute_rerank_cpu.py fill it while an
@@ -149,7 +170,7 @@ def rescore(rows: list[dict], normalization: str | None = None) -> list[dict]:
     (the raw terms are what score_candidates measured; nothing is re-measured)."""
     raw = {k: np.array([r[f"L_{k}_raw"] for r in rows], float) for k in TERMS}
     total, norm = combine(raw, normalization=normalization)
-    best = pick(total, [r.get("whisper_cer") for r in rows], rows[0].get("lang", ""))
+    best = pick(total, [r.get("asr_gate_loss", r.get("whisper_cer")) for r in rows], rows[0].get("lang", ""))
     for i, r in enumerate(rows):
         for k in TERMS:
             r[f"L_{k}_norm"] = round(float(norm[k][i]), 4)
@@ -190,7 +211,9 @@ def score_candidates(cands: list[dict], text: str, lang: str, anchor16: np.ndarr
         hyp = _cached(f"asr_{asr_model.split('/')[-1]}_{lang}", y16,
                       lambda y: au.transcribe(y, lang, asr_model, loop_guard=bool(R.get("whisper_loop_guard", False))))
         cer_ = au.cer(text, spoken_form(hyp, lang))
-        asr_l = cer_
+        rep_penalty = repetition_penalty(hyp)
+        asr_l = min(float(R.get("repetition_guard", {}).get("max_penalty", 1.0)),
+                    cer_ + rep_penalty)
         conf = None
         if lang == "mai" and use_mms:
             conf = mms_ctc_confidence(y16)
@@ -200,10 +223,11 @@ def score_candidates(cands: list[dict], text: str, lang: str, anchor16: np.ndarr
         for k, v in zip(TERMS, (e, asr_l, (5 - q["mos"]) / 4, pr)):
             raw[k].append(v)
         rows.append({"candidate": c["id"], "ecapa_cos": round(cos_whole, 4), "ecapa_win_low": round(low, 4), "whisper_hyp": hyp, "whisper_cer": round(cer_, 4),
+                     "asr_repetition_penalty": round(rep_penalty, 4), "asr_gate_loss": round(asr_l, 4),
                      "mms_ctc_conf": None if conf is None else round(conf, 4), "nisqa_mos": round(q["mos"], 3),
                      "prosody_raw": round(pr, 4)})
     total, norm = combine({k: np.array(v) for k, v in raw.items()})
-    best = pick(total, [r["whisper_cer"] for r in rows], lang)
+    best = pick(total, [r["asr_gate_loss"] for r in rows], lang)
     for i, r in enumerate(rows):
         for k in TERMS:
             r[f"L_{k}_raw"] = round(float(raw[k][i]), 4)

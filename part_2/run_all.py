@@ -30,7 +30,7 @@ import audio_utils as au  # noqa: E402
 
 CFG = au.CFG
 log = logging.getLogger("rime.run")
-STAGES = ["probe", "text", "preprocess", "svara_ft", "svara_base", "indicf5", "rerank", "evaluate", "report"]
+STAGES = ["probe", "text", "preprocess", "svara_ft", "svara_base", "indicf5", "english_f5", "rerank", "evaluate", "report"]
 SPEAKER_LANG = {"spk1_hi": "hi", "spk2_en": "en", "spk3_ta": "ta"}
 REP = ROOT / CFG["paths"]["reports"]
 
@@ -95,7 +95,7 @@ def jobs_for(engine: str, mode: str, texts: dict, speakers: list[str]):
     ids = subset_ids(mode, texts)
     n = CFG["engines"]["n_candidates"][mode]
     svara_ok = set(CFG["lite"]["svara_subset"]) if mode == "LITE" else set(ids)
-    me = "svara" if engine.startswith("svara") else "indicf5"
+    me = "svara" if engine.startswith("svara") else ("f5tts" if engine == "english_f5" else "indicf5")
     over = CFG["engines"].get("n_candidates_override", {}).get(mode, {}).get(me, {})   # e.g. LITE svara en: 4
     for spk in speakers:
         for sid in ids:
@@ -103,7 +103,11 @@ def jobs_for(engine: str, mode: str, texts: dict, speakers: list[str]):
             n = over.get(t["language"], CFG["engines"]["n_candidates"][mode])
             if t["engine"] != me:
                 # ensemble: the non-router engine also generates N candidates ('final_alt'); rerank picks across engines
-                if CFG["engines"].get("ensemble") and engine in ("svara_ft", "indicf5"):
+                if CFG["engines"].get("ensemble") and engine in ("svara_ft", "indicf5", "english_f5"):
+                    if engine == "indicf5" and t["language"] not in CFG["engines"]["indicf5"]["languages"]:
+                        continue
+                    if engine == "english_f5" and t["language"] != "en":
+                        continue
                     for k in range(n):
                         yield spk, sid, "final_alt", k, "anchor", "normalized"
                 continue
@@ -405,6 +409,34 @@ def run_indicf5(mode: str, texts: dict, speakers: list[str]):
     return mem
 
 
+def run_english_f5(mode: str, texts: dict, speakers: list[str]):
+    """English-only F5-TTS candidate branch; IndicF5 is not an English synthesizer."""
+    from engines import EnglishF5Engine
+    todo = [j for j in jobs_for("english_f5", mode, texts, speakers)]
+    todo = [j for j in todo if not (cand_dir(j[0], "en") / f"{j[1]}__{j[2]}__c{j[3]}.json").exists()]
+    log.info("[english_f5] %d generations to run", len(todo))
+    if not todo:
+        return {}
+    eng = EnglishF5Engine()
+    peak = 0.0
+    seeds = CFG["engines"]["english_f5"]["seeds"]
+    for spk, sid, variant, k, ref_kind, tfield in todo:
+        t = texts[sid]; ap = anchor_paths(spk)
+        audio, _, meta = eng.generate(t[tfield], str(ap["anchor24"]), ap["ref_text"], seed=seeds[k])
+        peak = max(peak, au.peak_memory_gb())
+        log.info("[english_f5] %s %s %s c%d %.1fs dur=%.2fs", spk, sid, variant, k, meta["gen_s"], len(audio)/24000)
+        save_cand(cand_dir(spk, "en") / f"{sid}__{variant}__c{k}", audio,
+                  {"engine":"english_f5", "repo":eng.repo, "revision":eng.revision, "speaker":spk,
+                   "sid":sid, "lang":"en", "variant":variant, "k":k, "ref":"anchor",
+                   "text_used":t[tfield], "ref_text":ap["ref_text"], "seed":seeds[k], **meta})
+    eng.close(); del eng
+    au.free_memory()
+    mem = {"stage":"english_f5", "repo":CFG["engines"]["english_f5"]["repo"], "device":au.device(),
+           "peak_memory_gb":round(peak, 2)}
+    _merge_json(REP / "engine_memory.json", "english_f5", mem)
+    return mem
+
+
 def _merge_json(path: Path, key: str, val):
     d = json.loads(path.read_text()) if path.exists() else {}
     d[key] = val
@@ -627,11 +659,16 @@ def main():
         if "midterm_baseline" in a.stages:
             mark("midterm_baseline", "NOT EXECUTED - OFFLINE mode")
         return
-    for stage in ("svara_ft", "svara_base", "indicf5"):
+    for stage in ("svara_ft", "svara_base", "indicf5", "english_f5"):
         if stage in a.stages:
             t0 = time.time()
             try:
-                (run_svara(stage, mode, texts, speakers) if stage.startswith("svara") else run_indicf5(mode, texts, speakers))
+                if stage.startswith("svara"):
+                    run_svara(stage, mode, texts, speakers)
+                elif stage == "indicf5":
+                    run_indicf5(mode, texts, speakers)
+                else:
+                    run_english_f5(mode, texts, speakers)
                 mark(stage, f"EXECUTED ({time.time() - t0:.0f}s)")
             except Exception as e:  # noqa
                 log.exception(f"{stage} failed")

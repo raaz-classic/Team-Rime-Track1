@@ -269,3 +269,48 @@ class IndicF5Engine:
     def close(self):
         del self.model
         au.free_memory()
+
+
+class EnglishF5Engine:
+    """English-capable F5-TTS voice-cloning candidate engine (separate from IndicF5)."""
+    name = "english_f5"
+
+    def __init__(self):
+        from f5_tts.api import F5TTS
+        import os
+        cfg = CFG["engines"]["english_f5"]
+        os.environ.setdefault("WANDB_MODE", "disabled")
+        self.repo = cfg["repo"]
+        self.revision = cfg["revision"]
+        self.dev = au.device()
+        self.sr = int(cfg.get("sample_rate", 24000))
+        # F5-TTS API loads pinned weights/vocabulary from the local HF snapshot;
+        # this keeps the runtime independent of the mutable model-card default.
+        from huggingface_hub import snapshot_download
+        snap = Path(snapshot_download(self.repo, revision=self.revision,
+                                      allow_patterns=["F5TTS_v1_Base/model_1250000.safetensors",
+                                                      "F5TTS_v1_Base/vocab.txt"]))
+        model_dir = snap / "F5TTS_v1_Base"
+        vocoder_repo = cfg["vocoder_repo"]
+        vocoder_rev = cfg["vocoder_revision"]
+        vocoder_dir = Path(snapshot_download(vocoder_repo, revision=vocoder_rev,
+                                             allow_patterns=["config.yaml", "pytorch_model.bin"]))
+        self.model = F5TTS(model="F5TTS_v1_Base",
+                           ckpt_file=str(model_dir / "model_1250000.safetensors"),
+                           vocab_file=str(model_dir / "vocab.txt"), vocoder_local_path=str(vocoder_dir),
+                           device=self.dev)
+
+    def generate(self, text: str, ref_wav_24k: str, ref_text: str, *, seed: int):
+        t0 = time.time()
+        wav, sr, _ = self.model.infer(ref_file=ref_wav_24k, ref_text=ref_text, gen_text=text,
+                                      nfe_step=int(CFG["engines"]["english_f5"]["nfe_steps"]),
+                                      seed=int(seed), show_info=lambda *_: None)
+        y = np.asarray(wav, dtype=np.float32).reshape(-1)
+        if sr != self.sr:
+            y = au.resample(y, int(sr), self.sr)
+        return y, None, {"gen_s": round(time.time() - t0, 2), "sample_rate": self.sr,
+                         "complete_eos": True, "seed": int(seed)}
+
+    def close(self):
+        del self.model
+        au.free_memory()
