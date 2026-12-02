@@ -67,7 +67,9 @@ INDICLID_TO_SVARA = {
 INDICLID_FALLBACK_LANGUAGE = "Hindi"
 
 MODEL_NAME = "InterIIT-RIME/svara_4ksamples_finetuned"
+MODEL_REVISION = "1291e61afe3e61e9c084aab20f4f65e391210c23"
 SNAC_MODEL_NAME = "hubertsiuzdak/snac_24khz"
+SNAC_REVISION = "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec"
 SAMPLE_RATE = 24000
 REFERENCE_PREPROCESSING_DEFAULT = True
 # Python executables of the separate indic_tn and indicconformer environments.
@@ -422,6 +424,8 @@ class SvaraTTSInference:
         device=None,
         preprocess_reference_audio: bool = REFERENCE_PREPROCESSING_DEFAULT,
         adapter_path: str | Path | None = None,
+        model_revision: str | None = None,
+        snac_revision: str | None = None,
     ):
         import torch
         from peft import PeftModel
@@ -430,18 +434,30 @@ class SvaraTTSInference:
 
         self.device = device or detect_device()
         self.model_name = model_name
+        if model_revision is None and model_name == MODEL_NAME:
+            model_revision = MODEL_REVISION
+        if snac_revision is None:
+            snac_revision = SNAC_REVISION
+        self.model_revision = model_revision
+        self.snac_revision = snac_revision
         self.preprocess_reference_audio = preprocess_reference_audio
         self.adapter_path = Path(adapter_path) if adapter_path else None
         self.hf_token = os.getenv("HF_TOKEN")
 
         tokenizer_source = self.adapter_path if self.adapter_path else model_name
-        print(f"Loading tokenizer for {tokenizer_source}...")
+        tokenizer_kwargs = {"token": self.hf_token}
+        if self.model_revision and not self.adapter_path:
+            tokenizer_kwargs["revision"] = self.model_revision
+        print(f"Loading tokenizer for {tokenizer_source} @ {self.model_revision or 'local/default'}...")
         self.tokenizer = AutoTokenizer.from_pretrained(
-            str(tokenizer_source), token=self.hf_token
+            str(tokenizer_source), **tokenizer_kwargs
         )
 
-        print(f"Loading model {model_name} on {self.device}...")
-        self.model = AutoModelForCausalLM.from_pretrained(model_name, token=self.hf_token)
+        model_kwargs = {"token": self.hf_token}
+        if self.model_revision:
+            model_kwargs["revision"] = self.model_revision
+        print(f"Loading model {model_name} @ {self.model_revision or 'local/default'} on {self.device}...")
+        self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_kwargs)
         self.model.to(self.device)
         if self.adapter_path:
             print(f"Loading LoRA adapter from {self.adapter_path}...")
@@ -451,8 +467,10 @@ class SvaraTTSInference:
             )
         self.model.eval()
 
-        print(f"Loading SNAC model {SNAC_MODEL_NAME} on {self.device}...")
-        self.snac_model = SNAC.from_pretrained(SNAC_MODEL_NAME)
+        print(f"Loading SNAC model {SNAC_MODEL_NAME} @ {self.snac_revision} on {self.device}...")
+        self.snac_model = SNAC.from_pretrained(
+            SNAC_MODEL_NAME, revision=self.snac_revision
+        )
         self.snac_model.to(self.device)
         self.snac_model.eval()
 

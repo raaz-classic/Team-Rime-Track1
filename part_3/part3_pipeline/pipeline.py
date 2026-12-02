@@ -9,12 +9,11 @@ Sections
 1. Text normalization for TTS   -> normalize_text
 2. Word-level language ID       -> identify_words, normalize_label
 3. Hindi transliteration        -> HindiTransliterator
-4. LLM ambiguity resolution     -> resolve_hinglish_ambiguity
-5. IPA -> English/Hindi/Tamil   -> ipa_to_english, ipa_to_hindi, ipa_to_tamil
-6. Grapheme-to-phoneme (G2P)    -> get_phonemes, is_english, contains_hindi
+4. IPA -> English/Hindi/Tamil   -> ipa_to_english, ipa_to_hindi, ipa_to_tamil
+5. Grapheme-to-phoneme (G2P)    -> get_phonemes, is_english, contains_hindi
 
 Importing this module is cheap and has no side effects: no model is downloaded
-or loaded until the first call that needs it (LID, Qwen, G2P, transliteration).
+or loaded until the first call that needs it (LID, G2P, transliteration).
 Sections 1 and 5 are pure Python and need no ML dependencies at all.
 
 Example
@@ -38,8 +37,6 @@ __all__ = [
     "identify_words", "normalize_label", "get_lid_pipeline",
     # transliteration
     "HindiTransliterator",
-    # LLM resolver
-    "resolve_hinglish_ambiguity", "load_qwen",
     # IPA converters
     "parse_word", "ipa_to_english", "ipa_to_hindi", "ipa_to_tamil",
     # G2P
@@ -51,7 +48,6 @@ __all__ = [
 # ============================================================
 
 LID_MODEL_NAME = "PhysicsWallahAI/muril-hinglish-lid"
-QWEN_MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
 G2P_TOKENIZER_NAME = "google/byt5-small"
 G2P_MODEL_NAME = "charsiu/g2p_multilingual_byT5_tiny_16_layers_100"
 
@@ -60,7 +56,6 @@ G2P_MODEL_NAME = "charsiu/g2p_multilingual_byT5_tiny_16_layers_100"
 # A local directory (e.g. the fine-tuned tagger) needs no revision.
 REVISIONS = {
     LID_MODEL_NAME: "78c7329b9e6b713a6399d05e9cf13d7cff9c7a82",
-    QWEN_MODEL_ID: "a09a35458c702b33eeacc393d103063234e8bc28",
     G2P_TOKENIZER_NAME: "68377bdc18a2ffec8a0533fef03b1c513a4dd49d",
     G2P_MODEL_NAME: "0586e9cb4632aa3909ec9e00539064af70c1a6b2",
 }
@@ -936,81 +931,7 @@ class HindiTransliterator:
 
 
 # ############################################################
-# 4. LLM AMBIGUITY RESOLUTION (Qwen2.5-7B-Instruct, 8-bit)
-# ############################################################
-
-_qwen = None
-_TAG_RE = re.compile(r"<([^<>/]+)/([^<>]+)>")
-
-
-def load_qwen():
-    """Load Qwen2.5-7B-Instruct in 8-bit once and cache it. Returns (tokenizer, model, device)."""
-    global _qwen
-    if _qwen is None:
-        from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-
-        tok = AutoTokenizer.from_pretrained(QWEN_MODEL_ID, revision=_rev(QWEN_MODEL_ID))
-        model = AutoModelForCausalLM.from_pretrained(
-            QWEN_MODEL_ID,
-            revision=_rev(QWEN_MODEL_ID),
-            quantization_config=BitsAndBytesConfig(load_in_8bit=True),
-            device_map="auto",
-        )
-        model.eval()
-        _qwen = (tok, model, model.device)
-    return _qwen
-
-
-def _pick_language(tokenizer, model, device, slot_sentence, english, hindi):
-    """Ask the SLM which spelling fits the [[ ? ]] slot.
-    Reads the logits for the digit tokens '1' and '2' directly, so the
-    model can only answer with one of the two options."""
-    import torch
-
-    messages = [
-        {"role": "system", "content": (
-            "You pick the correct spelling for one missing word in a Hinglish sentence. "
-            "Reply with 1 or 2 only.")},
-        {"role": "user", "content": (
-            f"Sentence: {slot_sentence}\n"
-            f"1 = {english}\n"
-            f"2 = {hindi}\n"
-            "Which option fits the [[ ? ]] slot?")},
-    ]
-    text = tokenizer.apply_chat_template(
-        messages, tokenize=False, add_generation_prompt=True
-    )
-    inputs = tokenizer([text], return_tensors="pt").to(device)
-
-    with torch.no_grad():
-        logits = model(**inputs).logits[0, -1]
-
-    id1 = tokenizer.encode("1", add_special_tokens=False)[0]
-    id2 = tokenizer.encode("2", add_special_tokens=False)[0]
-    return english if logits[id1] >= logits[id2] else hindi
-
-
-def resolve_hinglish_ambiguity(input_sentence):
-    """Resolve every <english/hindi> tag to a single spelling.
-    The model only chooses between the two options; it never rewrites the sentence."""
-    if not _TAG_RE.search(input_sentence):
-        return input_sentence          # nothing ambiguous: skip loading the 7B model
-    tokenizer, model, device = load_qwen()
-
-    sentence = input_sentence
-    while True:
-        m = _TAG_RE.search(sentence)
-        if not m:
-            break
-        english, hindi = m.group(1), m.group(2)
-        slot = sentence[:m.start()] + "[[ ? ]]" + sentence[m.end():]
-        chosen = _pick_language(tokenizer, model, device, slot, english, hindi)
-        sentence = sentence[:m.start()] + chosen + sentence[m.end():]
-    return sentence
-
-
-# ############################################################
-# 5. IPA -> ENGLISH / HINDI / TAMIL
+# 4. IPA -> ENGLISH / HINDI / TAMIL
 # ############################################################
 
 # ------------------------------------------------------------

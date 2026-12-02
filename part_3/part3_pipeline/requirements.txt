@@ -1,29 +1,17 @@
-# Combined Part 3 environment: frontend + speech synthesis.
-# Base lock environment: x86-64 Linux, Python 3.10.20.
+# Unified Part 3 environment: frontend + speech synthesis.
+# Tested frontend environment: x86-64 Linux, Python 3.10.20, pip 24.0.
 #
-# Install torch separately using the appropriate CPU/CUDA PyTorch index:
-#   python -m pip install torch==2.5.1 --index-url <PyTorch index>
-# Then install this file:
+# Use pip 24.0; pip 24.1+ may reject omegaconf==2.0.6 (required by fairseq).
+# Install torch==2.5.1 from the PyTorch index that matches the machine (CPU/CUDA),
+# then install this file. torch==2.5.1
+torchaudio==2.5.1 is included below and must use the same index.
+#   python -m pip install torch==2.5.1 --index-url <matching PyTorch index>
 #   python -m pip install -r requirements.txt
 #
-# Use pip 24.0; pip 24.1+ may reject omegaconf==2.0.6.
-#
-# The synthesis dependencies below were unpinned in the original
-# requirements_synthesis.txt. They remain unpinned until exact versions
-# are captured from the environment used for final output generation.
-# Pin them with `pip freeze` before claiming a fully reproducible freeze.
-#
+# Frontend dependencies are pinned, including indirect packages. Packages specific
+# to CUDA (nvidia-*, triton) are omitted. Speech synthesis extras near the end are
+# currently unpinned because their exact generation environment has not been captured.
 # FFmpeg is a system dependency, not a Python package.
-#
-# Part 3 frontend: FULL pinned environment (every package, including indirect ones).
-# Generated from a tested environment: x86-64 Linux, Python 3.10.20, pip 24.0.
-#
-# Install AFTER torch and torchaudio (README.md step 4). They are not listed here
-# because their build depends on the machine (CUDA or CPU), so they come from the PyTorch index:
-#   torch==2.5.1  torchaudio==2.5.1
-#
-# Use pip 24.0 (README step 3). pip 24.1+ refuses omegaconf==2.0.6, a fairseq dependency.
-# Packages that only exist for CUDA (nvidia-*, triton) are left out on purpose.
 ai4bharat-transliteration==1.1.3
 alabaster==1.0.0
 antlr4-python3-runtime==4.8
@@ -108,7 +96,8 @@ werkzeug==3.1.9
 zope-event==6.2
 zope-interface==8.6
 
-# --- Additional runtime and speech synthesis dependencies ---
+# Additional synthesis runtime packages; capture exact versions before claiming a fully reproducible audio run.
+torch==2.5.1
 torchaudio==2.5.1
 snac
 peft

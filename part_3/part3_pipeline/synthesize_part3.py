@@ -37,6 +37,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 SR = 24000
+SVARA_MODEL_REVISION = "1291e61afe3e61e9c084aab20f4f65e391210c23"
+SNAC_MODEL_REVISION = "d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec"
 TOKENS_PER_SECOND = 82            # SNAC 24 kHz: 7 codes per ~85 ms frame
 ID_LIKE = re.compile(r"^[A-Za-z]+_[A-Za-z]+_\d+$")
 
@@ -113,7 +115,12 @@ class Synth:
 
         self.torch, self.args = torch, args
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        self.svara = SvaraTTSInference(model_name=args.model, device=device)
+        self.svara = SvaraTTSInference(
+            model_name=args.model,
+            device=device,
+            model_revision=args.model_revision,
+            snac_revision=args.snac_revision,
+        )
         self.ref_tokens = self.svara._encode_reference_audio(args.reference)
         self.transcript = args.reference_transcript
         if self.transcript and os.path.isfile(self.transcript):
@@ -179,6 +186,8 @@ def main():
     ap.add_argument("--reference-transcript", default=None, help="text or a .txt file (optional)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--model", default="InterIIT-RIME/svara_4ksamples_finetuned")
+    ap.add_argument("--model-revision", default=SVARA_MODEL_REVISION)
+    ap.add_argument("--snac-revision", default=SNAC_MODEL_REVISION)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--top-p", type=float, default=0.95)
@@ -243,6 +252,8 @@ def main():
     manifest = {
         "input": args.input, "input_sha256": sha_file(args.input), "n": len(items),
         "settings": {k: v for k, v in vars(args).items() if k not in ("input", "out")},
+        "voice_model": {"id": args.model, "revision": args.model_revision},
+        "snac_model": {"id": "hubertsiuzdak/snac_24khz", "revision": args.snac_revision},
         "reference_sha256": sha_file(args.reference),
         "inference_py_sha256": sha_file(os.path.join(HERE, "inference.py")),
         "model_load_seconds": load_seconds,

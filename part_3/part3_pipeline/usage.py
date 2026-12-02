@@ -6,7 +6,6 @@
 
 Modes (the controlled comparison; everything except the decision is identical):
     lid        E1  pretrained PhysicsWallahAI/muril-hinglish-lid, no resolver
-    lid_qwen   E2  E1 + prompted Qwen2.5-7B-Instruct for homonyms.csv words
     tagger     E3  the team's fine-tuned word tagger (tagger/train_tagger.py)
 
 Rendering, by priority:
@@ -50,7 +49,7 @@ def file_sha(path):
 
 class Frontend:
     def __init__(self, mode, tagger_dir=None, english="g2p", homonyms_csv=None):
-        if mode not in ("lid", "lid_qwen", "tagger"):
+        if mode not in ("lid", "tagger"):
             raise ValueError(f"unknown mode {mode}")
         if mode == "tagger" and not (tagger_dir and os.path.isdir(tagger_dir)):
             raise FileNotFoundError(f"--tagger directory not found: {tagger_dir}")
@@ -74,19 +73,6 @@ class Frontend:
         if lang_pair == "ta-en":
             return ["ENGLISH"] * len(words)       # pre-audit behaviour: no LID for ta-en
         labels = [lab for _, lab in p.identify_words(" ".join(words))]
-        if self.mode == "lid_qwen":
-            tok = model = dev = None
-            for i, (w, from_rules) in enumerate(zip(words, flags)):
-                m = WORD.match(w)
-                c = m.group(2).lower() if m else ""
-                if from_rules or c not in self.homonyms:
-                    continue
-                if tok is None:
-                    tok, model, dev = p.load_qwen()
-                slot = " ".join(words[:i] + ["[[ ? ]]"] + words[i + 1:])
-                hindi = self.homonyms[c]
-                pick = p._pick_language(tok, model, dev, slot, m.group(2), hindi)
-                labels[i] = "HINDI" if pick == hindi else "ENGLISH"
         return labels
 
     def route(self, core, from_rules, label, script):
@@ -166,12 +152,8 @@ def read_replies(path, id_col, lang_col, text_col):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--replies", default=os.path.join(HERE, "answers", "answers", "replies.csv"))
-    ap.add_argument("--mode", default="tagger", choices=["lid", "lid_qwen", "tagger"])
-    default_tagger = next((d for d in (os.path.join(HERE, "tagger_model_round002"),
-                                       os.path.join(HERE, "tagger", "tagger_model")) if os.path.isdir(d)),
-                          os.path.join(HERE, "tagger_model_round002"))
-    ap.add_argument("--tagger", default=default_tagger,
-                    help="trained tagger folder (default: tagger_model_round002 next to this file)")
+    ap.add_argument("--mode", default="tagger", choices=["lid", "tagger"])
+    ap.add_argument("--tagger", default=os.path.join(HERE, "tagger", "tagger_model"))
     ap.add_argument("--english", default="g2p", choices=["g2p", "latin"])
     ap.add_argument("--out", required=True, help="JSON {reply_id: text} for synthesize_part3.py")
     ap.add_argument("--id-col", default="reply_id")
