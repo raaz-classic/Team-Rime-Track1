@@ -1,0 +1,189 @@
+# Rime PS Track 1 Part 2: every threshold lives here. Nothing is hard-coded in the modules.
+
+paths:
+  outputs: outputs
+  anchors: outputs/anchors
+  candidates: outputs/candidates
+  final: outputs/final
+  plots: outputs/plots
+  reports: outputs/reports
+  logs: logs
+
+languages: [hi, en, ta, mai]
+
+# Immutable Hugging Face snapshots observed in the A4000 cache used for the FULL
+# run. Keep these commit IDs explicit. The base Svara weights were exported to
+# a local FP16 directory; its source snapshot commit is recorded separately in
+# the freeze file and hashes are produced by scripts/hash_checkpoints.py.
+model_revisions:
+  kenpath/svara-tts-v1: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
+  InterIIT-RIME/svara_4ksamples_finetuned: 1291e61afe3e61e9c084aab20f4f65e391210c23
+  hubertsiuzdak/snac_24khz: d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec
+  ai4bharat/IndicF5: fb652a96e508091045890dae5bb99fe511facbcf
+  charactr/vocos-mel-24khz: 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+  ResembleAI/resemble-enhance: 4e3510ce4a8391159f665903544c5150bee7b2cb
+  speechbrain/spkrec-ecapa-voxceleb: 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
+  openai/whisper-large-v3: 06f233fe06e710322aca913c1bc4249a0d71fce1
+  openai/whisper-medium: abdf7c39ab9d0397620ccaea8974cc764cd0953e
+  openai/whisper-small: 973afd24965f72e36ca33b3055d56a652f456b4d
+  microsoft/wavlm-base-plus-sv: feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+  ai4bharat/indic-conformer-600m-multilingual: 2a77d305038dfc502fd9464e7d028b90381976cb
+  facebook/wav2vec2-large-960h-lv60-self: 54074b1c16f4de6a5ad59affb4caa8f2ea03a119
+  facebook/mms-1b-all: 3d33597edbdaaba14a8e858e2c8caa76e3cec0cd
+
+preprocess:
+  work_sr: 44100
+  hpf_fc_hz: 55.0
+  hpf_order: 4
+  vad:
+    sr: 16000
+    tau_on: 0.50
+    tau_off: 0.35
+    min_silence_ms: 400
+    speech_pad_ms: 120
+    seg_min_s: 2.5
+    seg_max_s: 12.0
+    # energy + spectral-flatness fallback
+    fallback_frame_ms: 30
+    fallback_energy_db_above_floor: 12.0
+    fallback_flatness_max: 0.45
+  enhance:
+    repo: ResembleAI/resemble-enhance
+    revision: 4e3510ce4a8391159f665903544c5150bee7b2cb
+    nisqa_mos_trigger: 4.25        # run enhancer only if MOS_raw < this
+    nfe: 32
+    lambd: 0.50
+    tau: 0.5
+    ecapa_lock: 0.85               # reject enhanced audio if cos(raw, enh) < this
+    max_seconds_per_segment_lite: 60.0
+    spectral_gate_prop_decrease: 0.6
+  loudness:
+    target_lufs: -23.0
+    true_peak_linear: 0.89125      # -1.0 dBFS
+    limiter_knee: 0.7              # soft knee starts at knee * ceiling
+  nisqa_gate:
+    mos_min: 3.80
+    noi_min: 3.50
+    dis_min: 3.50
+    weights: {mos: 0.50, noi: 0.25, dis: 0.15, col: 0.10}
+    fallback_top_k: 2
+  anchor:
+    min_s: 10.0
+    max_s: 12.0
+    join_silence_ms: 250
+  asr:
+    whisper_gpu: openai/whisper-large-v3
+    whisper_cpu: openai/whisper-small
+    second_asr: openai/whisper-medium   # dual-ASR consensus partner (MMS-1B is the alternative on GPU)
+    consensus_cer_warn: 0.15
+  baseline:
+    max_s: 30.0
+    trim_top_db: 30
+
+text:
+  max_words: 40
+  date_format: DD/MM/YYYY
+  digit_group_langs: [en]            # 2026-11-29: long digit runs read in groups with a pause (98765, 43210) - fewer slurred digits
+  digit_by_digit_min_len: 4          # bare digit runs of >= 4 digits (no grouping commas) are read digit by digit
+  dense_ta_en_min_latin_words: 2
+
+engines:
+  svara:
+    base_repo: ~/.cache/rime/models/svara-tts-v1-fp16   # FP16 copy of kenpath/svara-tts-v1 (FP32 cache deleted for disk)
+    base_repo_hub: kenpath/svara-tts-v1                  # used when base_repo (local FP16 copy) does not exist, e.g. on Colab
+    finetuned_repo: InterIIT-RIME/svara_4ksamples_finetuned   # the task owner's Svara fine-tune for Maithili (used for all Svara outputs)
+    base_revision: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
+    finetuned_revision: 1291e61afe3e61e9c084aab20f4f65e391210c23
+    maithili_repo: InterIIT-RIME/svara_lora_finetuned_maithili   # separate repo, NOT used (finetuned_repo is the Maithili fine-tune)
+    snac_repo: hubertsiuzdak/snac_24khz
+    snac_revision: d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec
+    mps_int8_weights: true      # MPS only (8 GB Mac): FP16 Svara OOMs; Linear weights -> int8 weight-only. CUDA stays BF16
+    rep_penalty_start: 1.10
+    rep_penalty_max: 1.25
+    rep_penalty_step: 0.05
+    max_new_tokens: null            # 2026-11-29: no fixed cap (1400 = 16.7 s cut off long sentences in hi/ta/mai/en); the per-text limit (max_dur_factor x expected) remains
+    split_above_s: 8.0              # 2026-11-29: texts expected longer than this are generated clause by clause and joined
+    split_pause_s: 0.12             # silence between joined clauses
+    chunk_eos_retries: 2            # 2026-11-29: re-generate a clause (new seed, +0.05 repetition penalty) when it ends without EOS
+    expected_s_per_char: {latin: 0.075, devanagari: 0.085, tamil: 0.075}   # cap = min(guard Tmax, factor * expected)
+    max_dur_factor: 1.6
+    loop_retries: {FULL: 3, LITE: 1}
+    final_model: finetuned          # Engine 1 for Final = InterIIT fine-tune; base is the ablation
+    temperatures: [0.7, 0.8, 0.6, 0.9]
+    temperatures_by_lang: {}   # tried en [0.5,0.6,0.4,0.7] on 2026-11-29: English CER worse (RUN_LOG.md); reverted
+    top_p: 0.95
+    seeds: [11, 23, 37, 53]
+  indicf5:
+    repo: ai4bharat/IndicF5
+    revision: fb652a96e508091045890dae5bb99fe511facbcf
+    char_duration: true     # patch f5_tts duration rule: UTF-8 bytes -> Unicode char count (RUN_LOG.md)
+    languages: [as, bn, gu, hi, kn, ml, mr, or, pa, ta, te]
+    nfe_steps: [32, 32, 32, 32]
+    seeds: [11, 23, 37, 53]
+  router:
+    svara: [en, mai, code_mixed]
+    indicf5: [hi, ta]
+  n_candidates: {FULL: 4, LITE: 2, OFFLINE: 0}
+  ensemble: true   # user decision 2026-11-24: BOTH engines generate N candidates for every sentence; rerank picks across engines.
+                   # The router engine's candidates are variant 'final', the other engine's 'final_alt'.
+
+guards:
+  sr: 24000
+  target_lufs: -23.0
+  clip_threshold: 0.999
+  silence_rms_db: -55.0
+  # Duration bounds: seconds per spoken unit. Units are characters with spaces removed for Indic scripts
+  # (aksharas ~ chars / 1.6), letters for Latin. Speech-rate literature for read speech: 10-20 phones/s.
+  # Values give a ~0.45x - 2.2x window around a typical rate, wide enough for slow/fast takes.
+  dur_per_char_s:
+    latin: {min: 0.035, max: 0.16}
+    devanagari: {min: 0.040, max: 0.20}
+    tamil: {min: 0.035, max: 0.17}
+  dur_abs_min_s: 0.8
+  dur_pad_s: 1.0
+  loop:
+    ngram: 7                       # one SNAC frame = 7 tokens
+    max_repeat_frames: 12           # identical 7-token frame n-gram repeated more than this -> loop
+    acf_min_lag_s: 0.4
+    acf_max_lag_s: 3.0
+    acf_threshold: 0.92             # envelope autocorrelation peak above this -> cyclic loop
+    snac_codebook_size: 4096
+
+rerank:
+  weights: {ecapa: 0.40, asr: 0.30, nisqa: 0.20, prosody: 0.10}
+  asr_model_gpu: openai/whisper-large-v3
+  asr_model_cpu: openai/whisper-small
+  maithili_ctc_model: facebook/mms-1b-all
+  maithili_ctc_weight: 0.5          # L_ASR(mai) = (1-w)*CER + w*(1 - CTC confidence)
+  use_mms_for_maithili: false       # untested code path (never run locally); set true on a GPU after a smoke test
+  ecapa_window: {win_s: 2.0, hop_s: 1.0, percentile: 10, weight_low: 0.5}   # 2026-11-29: ECAPA term = 0.5 x whole-clip cos + 0.5 x 10th-percentile 2 s-window cos (voice drift on single words)
+  reject_svara_no_eos: true         # 2026-11-29: a Svara take (or chunk) without end-of-speech was cut at the length limit -> guard failure
+  whisper_loop_guard: true          # re-decode when the transcript's gzip compression ratio > 2.4 (Whisper's own default)
+  intelligibility_gate: {langs: [en], max_whisper_cer: 0.30}   # 2026-11-30 (post-hoc, after the A4000 run): an English take must be understood before voice match decides
+  normalization: absolute            # fixed scales (rerank.ABS_SCALE); 'minmax' = original per-sentence rescaling, see RUN_LOG 2026-11-25
+
+evaluate:
+  wavlm_models: [microsoft/wavlm-base-plus-sv]
+  wavlm_revision: feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+  indicconformer: ai4bharat/indic-conformer-600m-multilingual
+  indicconformer_revision: 2a77d305038dfc502fd9464e7d028b90381976cb
+  indicconformer_langs: [hi, ta, mai]
+  english_asr: facebook/wav2vec2-large-960h-lv60-self   # IndicConformer has no English
+  english_asr_revision: 54074b1c16f4de6a5ad59affb4caa8f2ea03a119
+  lpc_order_extra: 2                 # order = 2 + sr/1000
+  formant_sr: 10000
+
+kpi:
+  nisqa_min: 3.80
+  ecapa_lock_min: 0.85
+  vram_max_gb: 11.0
+  wavlm_target: 0.85
+  loop_failure_max_pct: 0.0
+
+lite:
+  eval_sentences_per_lang: 2         # plus the mandatory anchors
+  # 3 mandatory + 2 per language (4 languages) = 11 sentences
+  subset: [hi_00, hi_04, hi_07, en_00, en_04, en_07, ta_00, ta_04, ta_07, mai_00, mai_07]
+  # user decision (2026-11-24, morning): Svara only on [en_00, mai_00] at ~0.9 tok/s (FP16).
+  # user decision (2026-11-24, 15:30): with int8 Svara (~17 tok/s) run every Svara-routed LITE sentence.
+  svara_subset: [en_00, en_04, en_07, mai_00, mai_07]

@@ -1,0 +1,142 @@
+RIME INTER-IIT TECH MEET 15.0 — TRACK 1, PART 2 FREEZE RECORD
+Status: POST-DEADLINE REPRODUCIBILITY RECORD; NOT EVIDENCE OF AN OFFICIAL FREEZE SUBMISSION
+Prepared: 2026-12-02 (Asia/Kolkata)
+
+The End-Term guideline's official freeze deadline was 2026-11-30 23:59 IST. This file was prepared after that
+deadline. No already-submitted freeze.txt or organizer receipt was present in the inspected local source directories,
+and the historical A4000 checkout had no Git metadata. This record must not be represented as replacing or modifying
+the team's official frozen submission. The team should retain the original portal-submitted freeze and its hashes.
+
+[MODULE]
+Module: Track 1 Part 2 — My Voice, My Languages
+System: Svara fine-tuned model + IndicF5; both engines generate candidates; guards and the configured reranker
+        select the single final output written for each input.
+Repository: https://github.com/raaz-classic/Team-Rime-Track1
+GitHub destination: part_2/
+Branch planned for this reproducibility refactor: codex/part-2-reproducibility-audit
+Experiment ID: LOCAL_A4000_FULL_HISTORICAL_RUN (manual label; no organizer experiment ID recorded)
+Official team code: NOT RECORDED IN LOCAL SOURCE
+
+[GIT IDENTITY — KEEP DISTINCT]
+Official frozen commit SHA: NOT AVAILABLE; historical source directories had no .git metadata.
+Historical A4000 run source SHA: NOT RECORDED.
+Post-deadline refactor source commit: to be recorded in GITHUB_DELIVERY.md after push.
+Final pushed branch commit SHA: to be recorded in GITHUB_DELIVERY.md after push.
+Working-tree state at the official freeze: NOT VERIFIABLE.
+Official freeze receipt/date: NOT PRESENT IN INSPECTED LOCAL FILES.
+
+[PRIMARY SYSTEM AND MODEL REVISIONS]
+The immutable Hub revisions below were observed in the A4000 Hugging Face cache and are pinned in config.yaml / models.yaml.
+Observed revision does not prove that this exact revision was used by the historical frozen run.
+
+Svara fine-tune: InterIIT-RIME/svara_4ksamples_finetuned
+  revision: 1291e61afe3e61e9c084aab20f4f65e391210c23
+  role: generation engine; used across target languages in the ensemble
+  checkpoint files / byte sizes / SHA-256: see outputs/reports/checkpoint_hashes.json when generated on the actual cache;
+    post-run snapshot hash is recorded in checkpoint_hashes_a4000.json; the historical run did not log it.
+Svara base ablation: kenpath/svara-tts-v1
+  revision: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
+  local A4000 export format/path/hash: NOT RECORDED
+SNAC: hubertsiuzdak/snac_24khz
+  revision: d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec
+IndicF5: ai4bharat/IndicF5
+  revision: fb652a96e508091045890dae5bb99fe511facbcf
+  gated access was granted to the account used for the A4000 run.
+Vocos: charactr/vocos-mel-24khz
+  revision: 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+Reference enhancement: ResembleAI/resemble-enhance
+  revision: 4e3510ce4a8391159f665903544c5150bee7b2cb
+Speaker embedding/reranking: speechbrain/spkrec-ecapa-voxceleb
+  revision: 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
+Reference transcription and reranking ASR: openai/whisper-large-v3
+  revision: 06f233fe06e710322aca913c1bc4249a0d71fce1
+Secondary reference ASR: openai/whisper-medium
+  revision: abdf7c39ab9d0397620ccaea8974cc764cd0953e
+CPU ASR fallback: openai/whisper-small
+  revision: 973afd24965f72e36ca33b3055d56a652f456b4d
+Held-out speaker metric: microsoft/wavlm-base-plus-sv
+  revision: feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+Held-out Indic ASR: ai4bharat/indic-conformer-600m-multilingual
+  revision: 2a77d305038dfc502fd9464e7d028b90381976cb
+English ASR evaluator: facebook/wav2vec2-large-960h-lv60-self
+  revision: 54074b1c16f4de6a5ad59affb4caa8f2ea03a119
+Optional MMS reranker: facebook/mms-1b-all @ 3d33597edbdaaba14a8e858e2c8caa76e3cec0cd; disabled in the recorded run.
+IndicF5 source code: https://github.com/ai4bharat/IndicF5 @
+  13f7c4d627cc10111aea8fe9c0039462cacacdc7 (local patch to Unicode duration count is documented in RUN_LOG.md).
+
+Model license statuses, roles and code paths are listed in models.yaml. The fine-tuned Svara license and several
+support-model licenses remain PENDING VERIFICATION. Do not redistribute gated weights; use the upstream download
+instructions and the relevant model terms.
+
+[CHECKPOINT HASHES]
+A post-run hash scan of the retained A4000 cache is included as checkpoint_hashes_a4000.json: 43 weight files
+were hashed across pinned snapshots; the Whisper-small fallback snapshot was absent from that cache and was not used
+in the FULL run. This is a post-run inventory, not a hash record written at the official freeze or proof of which
+filesystem bytes the historical process opened. Generate a fresh manifest from the exact snapshots used for each new
+reproduction (including every shard and any converted local base checkpoint):
+  python scripts/hash_checkpoints.py <snapshot-or-checkpoint-path> [additional paths...] \
+    --output outputs/reports/checkpoint_hashes.json
+The actual hash manifest is machine/cache-specific and must be copied into the official freeze only if it matches the
+official frozen files. The script does not claim historical hashes.
+
+[GENERATION AND EVALUATION CONFIGURATION]
+Canonical configuration: config.yaml. It is the source for sampling parameters, thresholds, language routing,
+candidate count, and preprocessing. Historical A4000 run used FULL mode with N=4 per engine; both engines were
+enabled. Svara seeds: [11, 23, 37, 53]; temperatures: [0.7, 0.8, 0.6, 0.9]; top_p=0.95; repetition penalty starts
+at 1.10 and may increase on loop/EOS retries; maximum is 1.25; long clauses are split above 8.0 expected seconds,
+with 0.12 s joins and up to two EOS retries. IndicF5 seeds: [11, 23, 37, 53]; NFE steps: [32, 32, 32, 32].
+Enhancement: NFE=32, lambda=0.50; reference preprocessing and all reranker/guard values are in config.yaml.
+Reranker: absolute fixed-term scaling; configured weights ECAPA 0.40, ASR 0.30, NISQA 0.20, prosody 0.10; English
+intelligibility gate is recorded in config.yaml and was added post-hoc, after the historical A4000 run.
+
+Historical A4000 command (as recorded in the session):
+  cd ~/rime/rime_tts
+  PATH=$HOME/miniconda3/envs/rime/bin:$PATH SKIP_INSTALL=1 setsid nohup bash scripts/gpu_full_run.sh \
+    > ~/rime/full_run.out 2>&1 < /dev/null &
+The script's default references were ../spk1_hi.wav ../spk2_en.wav ../spk3_ta.wav; mode FULL; output directory
+outputs_full. The source SHA, exact effective environment variables, and per-file model hashes were not logged with
+that run. It is therefore a reconstruction of the recorded command, not proof of exact historical reproduction.
+
+Current clean command for an A4000/CUDA 12.6 reproduction (run from this directory):
+  hf auth login
+  bash scripts/gpu_full_run.sh ../spk1_hi.wav ../spk2_en.wav ../spk3_ta.wav
+This script checks CUDA/VRAM, installs requirements-a4000-cu126.txt, checks gated model access, runs pytest, records
+the environment, executes run_all.py in FULL mode and writes reports under outputs_full/.
+
+Scored baseline: NOT VERIFIED. The local Iteration-1 baseline is reference preprocessing/normalization only and is
+not evidence of the PS-required approved public cross-lingual voice-cloning baseline. No judge approval or baseline
+checkpoint/command is present in this checkout. Do not label the local preprocessing ablation as the scored baseline.
+
+[EVALUATION]
+Part 2 official evaluation languages: Hindi, Tamil, English, equal language weighting. Maithili is the team's Part 1
+language and is recorded separately. Automatic tools/configuration: WavLM-SV and Whisper-large-v3 text normalization
+as specified by the PS; listener scores are organizer-provided and are not present here. The project's development
+speaker/sentence scores are not organizer pooled-item results. Appendix A code is in reproducibility.py and
+scripts/appendix_a_part2.py; organizer seed, pooled manifest, official team ID, and official paired baseline scores
+were not available locally, so official item selection/bootstrap results are NOT RUN.
+
+[ENVIRONMENT AND COMPUTE]
+Historical A4000: NVIDIA RTX A4000, 16 GiB class GPU; Python 3.11.18; torch 2.14.1+cu126; torchaudio 2.11.0+cu126;
+CUDA 12.6; cuDNN 91002; Ubuntu; 62 GB RAM was reported by the remote environment inspection.
+Exact OS build, GPU-hours (including failed runs), and total audio hours: NOT RECORDED.
+Capture a new environment without credentials using:
+  python scripts/env_manifest.py --output outputs/reports/environment_manifest.json
+
+[DATA AND ENROLLMENT PROVENANCE]
+See data_provenance.csv. Original enrollment WAVs are user-provided and intentionally excluded from this code package.
+Their consent evidence, source/license, exact duration/sample rate/channels for official enrollment, and hours used must
+be completed from the team's source records. The fine-tune corpus provenance/hours are not disclosed in the local
+checkout. Dataset split/order for the official pooled run: NOT AVAILABLE.
+
+[OUTPUTS AND OFFICIAL STATUS]
+Historical A4000 run artifacts were written to ~/rime/rime_tts/outputs_full and its log to ~/rime/full_run.out; the
+remote machine is not part of this local source package. The historical evaluation log included a plotting
+FileNotFoundError; score artifacts may exist, but the run was not a clean end-to-end success. This post-deadline
+working copy fixes plot-directory creation in evaluate.py and includes tests, but this does not retroactively repair
+or certify the historical official output lock.
+Official outputs_hash.txt value / portal receipt: NOT PRESENT LOCALLY.
+
+[REPRODUCIBILITY TESTS]
+The local suite covers DSP, normalization, guards, reranking, engine routing, duration behavior, PS normalization,
+Appendix A selection/bootstrap, leakage and secret scanning. Record a fresh test result in RUN_LOG.md; a passing local
+unit suite does not establish successful end-to-end generation on a new machine.

@@ -1,0 +1,3 @@
+source_id,source_name,provider,source_url,revision,license,languages,hours_used,sample_rate,channels,split,preprocessing,consent_or_permission,evidence,status
+reference_enrollment_audio,User-provided speaker clips,User-provided,,NOT_RECORDED,NOT_RECORDED,"hi;en;ta",NOT_MEASURED,NOT_MEASURED,NOT_MEASURED,NOT_APPLICABLE,"Reference preprocessing is implemented in preprocess_pipeline.py",NOT_RECORDED,NOT_INCLUDED_FOR_PRIVACY,PENDING_USER_PROVENANCE
+fine_tuning_corpus,Svara 4k fine-tune training corpus,InterIIT-RIME,,NOT_PUBLISHED_IN_LOCAL_CHECKOUT,NOT_VERIFIED,mai,NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,NOT_RECORDED,models.yaml:PENDING,PENDING_PROVIDER_METADATA

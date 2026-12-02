@@ -1,0 +1,270 @@
+# Rime PS Track 1 Part 2 — Dual-Engine Voice Cloning (Svara + IndicF5)
+
+Implements the architecture in `CFB5_2-3.pdf`: a reference-audio branch, a text branch, two TTS engines
+(Svara fine-tuned + base; IndicF5), guards, a leak-free reranker, and a held-out evaluation over 3 speakers × 4 languages
+(hi, en, ta, mai).
+
+The reproducibility record is in `freeze.txt`; exact model IDs and observed revisions are in `models.yaml`.
+Items that require organizer/team evidence (official frozen commit, checkpoint hashes, pooled manifest/seed, baseline
+approval, source data licensing/consent) are marked as pending rather than inferred.
+
+## System at a glance
+
+```mermaid
+flowchart LR
+  A[Enrollment audio, <=30 s] --> B[Preprocess, enhance, transcript, SNAC]
+  C[Target sentence + language] --> D[Normalize and route]
+  B --> E[Svara fine-tune]
+  B --> F[IndicF5]
+  D --> E
+  D --> F
+  E --> G[Candidate guards]
+  F --> G
+  G --> H[Fixed acoustic reranker]
+  H --> I[One selected final WAV per input]
+  I --> J[Held-out evaluation]
+```
+
+Both engines are run for each eligible input. The configured candidate count and sampling parameters are in
+`config.yaml`; the reranker selects the final output from the generated candidates. WavLM-SV and IndicConformer are
+held out in `evaluate.py` and are not imported into the reranker.
+
+## One-command run
+
+```bash
+python run_all.py --refs ../spk1_hi.wav ../spk2_en.wav ../spk3_ta.wav --mode auto
+```
+
+The run executes these stages:
+
+1. `probe`: environment check, then picks `FULL`, `LITE` or `OFFLINE` and writes `outputs/reports/env.json`.
+2. `text`: test sentences and normalized text.
+3. `preprocess`: reference audio to anchors.
+4. `svara_ft`, `svara_base`: Svara engines.
+5. `indicf5`: IndicF5 engine.
+6. `rerank`: guards and reranking, producing the finals.
+7. `evaluate`: held-out evaluation, plots and ablation.
+8. `report`: writes `AUTO_RESULTS.md`.
+
+Options:
+
+* `--stages ...` runs only some stages.
+* `--n K` overrides the number of candidates.
+* `--subset hi_00 en_04 ...` overrides the sentence ids.
+* Finished candidates are checkpointed (`outputs/candidates/**.json`), so a re-run skips them.
+
+| mode | when | candidates | scope |
+|---|---|---|---|
+| FULL | CUDA ≥ 12 GB and HF logged in | N=4 | all 36 sentences × 3 speakers |
+| LITE | otherwise, with internet | N=2 | 3 mandatory sentences + 2 per language (11 ids); Svara only on `en_00`, `mai_00` (CPU/MPS speed) |
+| OFFLINE | no internet | 0 | text and DSP only |
+
+### FULL run on an NVIDIA GPU (e.g. RTX A4000, 16 GB)
+
+```bash
+huggingface-cli login                       # yourself; the token is never stored in this repo
+bash scripts/gpu_full_run.sh                # FULL: N=4 per engine, all 36 sentences, both engines, BF16 Svara
+```
+
+Results go to `outputs_full/`. The FULL architecture was executed on an NVIDIA RTX A4000 (16 GB) in the recorded
+development run. That historical run's code commit and checkpoint file hashes were not captured, so the run is not a
+bit-for-bit frozen reproduction. Run `python scripts/env_manifest.py` and the checkpoint hash script below on the
+machine used for any new reproduction.
+
+### English-specific measures (2026-11-29)
+
+* Svara generates sentences expected to last more than 8 s clause by clause and joins them
+  (`engines.svara.split_above_s`). This avoids the 1400-token cap, which truncated long English sentences.
+* English digit runs are read in groups (`text.digit_group_langs`).
+* The fixed ensemble is unchanged: IndicF5 still generates English takes alongside Svara, and the reranker decides.
+
+### Clone a new voice / your own sentences
+
+```bash
+# enrollment clips (<= 30 s, one language each) + their languages, your sentences, a separate output folder
+python run_all.py --refs asha.wav ravi.wav --ref-lang hi ta \
+                  --sentences-file inputs/sentences.csv --text-lang mai --out outputs_newvoice --mode auto
+# or a few sentences inline
+python run_all.py --refs asha_hi.wav --text "आज मौसम बहुत अच्छा है" --text-lang hi --out outputs_demo --mode auto
+```
+
+* `--sentences-file`: CSV with columns `sentence_id,text[,language]` (the PS `inputs/sentences.csv` format).
+* The reference language comes from `--ref-lang`, or else from a `_hi`/`_en`/`_ta` filename suffix. Otherwise the run
+  stops and asks for it (no silent Hindi default).
+* Every sentence goes through the Branch-2 normaliser and both engines; the reranker picks the final.
+* Target languages: hi, en, ta, mai (the normaliser's languages).
+
+### PS Part 2 score card
+
+`outputs*/reports/part2_scorecard.json` gives the problem statement's automatic Part 2 measures, computed with the
+fixed tools:
+
+* WavLM-SV similarity, enrollment clip vs output.
+* Whisper-large-v3 CER with the PS text normalisation.
+
+Both are given per target language and as the hi/ta/en equal-weight mean, for the ensemble (`final`) and for the
+primary engine alone (`single_engine`). Maithili is listed separately; it is scored through Part 1's listener test.
+
+The output writer emits one final WAV per input under `outputs_full/final/`. Intermediate candidates remain separate
+for auditability and are not the submitted final-output set.
+
+## Install (Python 3.11)
+
+Use the platform-specific Torch pin. The recorded A4000 used the CUDA 12.6 wheels; other CUDA drivers must use a
+compatible PyTorch build and must be recorded as a different environment. Do not mix these lock files.
+
+### NVIDIA RTX A4000 / CUDA 12.6
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+python -m ensurepip --upgrade
+python -m pip install --upgrade pip
+python -m pip install -r requirements-a4000-cu126.txt
+DS_BUILD_OPS=0 python -m pip install --no-deps deepspeed==0.20.0 resemble-enhance==0.0.1
+python scripts/patch_resemble_enhance.py        # NumPy-2 fix for resemble-enhance (idempotent)
+python -m pip install --no-deps "git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7" cached_path==1.8.10
+hf auth login                                   # run interactively; credentials are not stored in this repo
+python scripts/env_manifest.py --output outputs/reports/environment_manifest.json
+python -m pytest -q tests
+bash scripts/gpu_full_run.sh
+```
+
+### macOS development environment
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+python -m ensurepip --upgrade
+python -m pip install -r requirements-macos.txt
+DS_BUILD_OPS=0 python -m pip install --no-deps deepspeed==0.20.0 resemble-enhance==0.0.1
+python scripts/patch_resemble_enhance.py
+python -m pip install --no-deps "git+https://github.com/ai4bharat/IndicF5.git@13f7c4d627cc10111aea8fe9c0039462cacacdc7" cached_path==1.8.10
+hf auth login
+python -m pytest -q tests
+```
+
+* **Gated models.** `ai4bharat/IndicF5` and `ai4bharat/indic-conformer-600m-multilingual` are gated. Accept their terms on
+  the Hub with the same account you logged in with. Until you do, the IndicF5 stage and the IndicConformer evaluation are
+  reported as `NOT EXECUTED`.
+* **Base Svara.** On an 8 GB Mac the base Svara model was converted to FP16 with `scripts/convert_fp16.py` (stored in
+  `~/.cache/rime/models/svara-tts-v1-fp16`). Without that copy, `kenpath/svara-tts-v1` is pulled from the Hub.
+* **iCloud.** Do not put the venv, model caches or `outputs/` under an iCloud-synced folder (e.g. `~/Desktop`). macOS
+  evicts files to "dataless" within minutes, and reads then hang or fail (see `RUN_LOG.md`). In the local run,
+  `outputs/` and `logs/` are symlinks to `~/rime_work/`.
+
+### Checkpoint hashes and run manifest
+
+After downloading the models at their pinned revisions, hash every actual weight file (including every shard):
+
+```bash
+python scripts/hash_checkpoints.py "$HF_HOME/hub/models--InterIIT-RIME--svara_4ksamples_finetuned/snapshots/1291e61afe3e61e9c084aab20f4f65e391210c23" \
+  "$HF_HOME/hub/models--ai4bharat--IndicF5/snapshots/fb652a96e508091045890dae5bb99fe511facbcf" \
+  --output outputs/reports/checkpoint_hashes.json
+```
+
+The exact snapshot paths vary by Hugging Face cache location. Hash `models.yaml` entries actually used by the run,
+plus any local converted checkpoint directory. Do not substitute an LFS pointer or partial download. The inventory
+script hashes the bytes present; it does not establish upstream provenance by itself.
+
+## Layout
+
+| file | role |
+|---|---|
+| `config.yaml` | every threshold and model id |
+| `env_probe.py` | hardware / auth probe; picks the mode |
+| `sentences.py` | 36 test sentences (9 per language, incl. the 3 mandatory anchors) |
+| `text_pipeline.py` | Branch 2: Unicode LID, deterministic normalizer (numbers, currency, dates, times, OTP/PIN), Tamil transliteration, entity check, router |
+| `preprocess_pipeline.py` | Branch 1: HPF → Silero VAD → NISQA-gated Resemble-Enhance with ECAPA lock → −23 LUFS + limiter → NISQA gate/Q rank → 10–12 s anchor → dual-ASR ref_text → SNAC; plus the Iteration-1 baseline reference |
+| `engines.py` | Svara (Orpheus-style SNAC LM) and IndicF5 wrappers; one model is resident at a time |
+| `guards.py` | duration, clipping, silence, NaN, SNAC range, token-loop and envelope-ACF loop guards |
+| `rerank.py` | 0.40 ECAPA + 0.30 ASR + 0.20 NISQA + 0.10 prosody (no held-out model imported) |
+| `evaluate.py` | held-out WavLM-SV (vs anchor, vs raw, negative control), IndicConformer / wav2vec2 CER/WER, entity accuracy, LPC/pYIN plots, ablation, 3×4 heatmap |
+| `report.py` | builds `outputs/reports/AUTO_RESULTS.md` from the produced CSV/JSON files |
+| `tests/` | DSP, text, guards/rerank, leakage (held-out models never upstream) and secret scan |
+| `RUN_LOG.md` | every failed command and its fix |
+| `models.yaml` | model roles, immutable revisions and explicit license/hash status |
+| `freeze.txt` | freeze-preparation record with unavailable historical fields marked clearly |
+| `data_provenance.csv` | provenance template requiring completion from the team's source records |
+| `scripts/hash_checkpoints.py` | SHA-256 inventory of checkpoint shards under supplied paths |
+| `scripts/env_manifest.py` | non-secret environment capture |
+| `reproducibility.py` | Appendix A SHA-256 selection/bootstrap implementation |
+
+Outputs go to:
+
+* `outputs/anchors/<spk>/`
+* `outputs/candidates/<spk>/<lang>/`
+* `outputs/final/<spk>/<sid>.wav`
+* `outputs/plots/`
+* `outputs/reports/`
+
+## Leakage rule
+
+WavLM-SV and IndicConformer are used **only** in `evaluate.py`. `tests/test_leakage_and_secrets.py` fails if either name
+appears in `preprocess_pipeline.py`, `audio_utils.py`, `guards.py`, `rerank.py` or `engines.py`.
+# Appendix A selection and paired bootstrap (Track 1)
+
+The project now includes `reproducibility.py` and
+`scripts/appendix_a_part2.py` for the End-Term Appendix A procedure. This is
+separate from TTS generation seeds and from the acoustic reranker. It runs only
+after the organizers publish the seed and pooled Part 2 item manifest.
+
+For selection, provide the pooled manifest CSV with `item_id` formatted as
+`team_id/item_id` and a `language` column, plus your official team ID. The
+script excludes your own team, hashes each remaining candidate using the exact
+UTF-8 bytes `seed|part2_items_<language>|item_id`, sorts by unsigned SHA-256
+then ID, and writes up to 25 items each for `hi`, `ta`, and `en`:
+
+```bash
+python scripts/appendix_a_part2.py select \
+  --manifest /path/to/organizer_part2_manifest.csv \
+  --seed ORGANIZER_RELEASED_INTEGER \
+  --team-id YOUR_OFFICIAL_TEAM_ID \
+  --output outputs/part2_selected_items.csv
+```
+
+For paired system-minus-baseline confidence intervals, supply one row per
+selected item in a CSV with columns `item_id,language,system_value,baseline_value`.
+Run once per measure; the `--measure` value determines the exact Appendix A
+key. The result JSON includes all 1,000 sorted differences and the 95% CI at
+zero-based positions 24 and 974:
+
+```bash
+python scripts/appendix_a_part2.py bootstrap \
+  --scores /path/to/part2_speaker_similarity_scores.csv \
+  --seed ORGANIZER_RELEASED_INTEGER \
+  --measure speaker_similarity \
+  --output outputs/part2_speaker_similarity_bootstrap.json
+```
+
+Supported measure names are `speaker_similarity`, `intelligibility`,
+`naturalness`, and `pronunciation`; the implementation maps them to the exact
+keys `part2_speaker_similarity/<language>`,
+`part2_intelligibility/<language>`, `part2_naturalness/<language>`, and
+`part2_pronunciation/<language>`. It resamples each language independently,
+uses identical draws for the paired system and baseline, and averages language
+differences equally. It requires data for all three Part 2 languages and
+rejects a non-1,000 replicate count. Do not use the current private test
+sentences as a substitute for the organizer's pooled items.
+
+**Current availability:** generation seeds are already in `config.yaml` and
+passed to both engines. The organizer selection seed and pooled item manifest
+are not present in this checkout; therefore official item selection and
+official bootstrap intervals have not been run. Listener-based naturalness
+and pronunciation also require the organizers' scores. The local WavLM/CER
+benchmarks are not the End-Term pooled-item score card.
+
+## Freeze and official-submission state
+
+The supplied guidelines set the freeze deadline at 30 November 2026, 23:59 IST. This working copy was prepared on 2
+December, so `freeze.txt` is a post-deadline reproducibility record, not a replacement for the official freeze. The
+inspected local source did not include the portal-submitted freeze or a historical Git SHA. Keep the portal-submitted
+file unchanged and compare its actual values with this record.
+
+The fixed two-engine Svara + IndicF5 architecture is retained. The configured candidate generation and reranker
+settings are recorded in `config.yaml`; the system writes one selected final WAV per input, while intermediate
+candidates are stored separately for internal audit. This codebase does not claim that development scores are
+organizer pooled-item scores.
+
+The official scored baseline and judge approval, both Part 1 manifest hashes, organizer seed/pooled-item manifest,
+enrollment consent and source provenance, and fine-tune corpus provenance were not in the inspected files. They are
+marked pending in `freeze.txt` and `data_provenance.csv` and must be completed from official team records. The internal
+Iteration-1 reference preprocessing ablation is not the scored public voice-cloning baseline.

@@ -1,0 +1,126 @@
+schema_version: 1
+status_note: Revisions below are immutable Hub commits observed in the A4000 cache
+  during the recorded FULL run. License and per-file checksum fields are not asserted
+  unless the evidence is present in this repository; run scripts/hash_checkpoints.py
+  against the actual downloaded snapshots to produce the checksum manifest.
+models:
+- id: kenpath/svara-tts-v1
+  role: Svara base-model ablation; source for local FP16 export
+  revision: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
+  license: Apache-2.0 (Hub model card; recheck when redistributing weights)
+  code_path: engines.py
+  weights: downloaded from immutable Hub revision; local FP16 export is machine-specific
+  source_url: https://huggingface.co/kenpath/svara-tts-v1
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: InterIIT-RIME/svara_4ksamples_finetuned
+  role: Fine-tuned Svara engine used for generation
+  revision: 1291e61afe3e61e9c084aab20f4f65e391210c23
+  license: PENDING_VERIFICATION
+  code_path: engines.py
+  weights: model.safetensors and tokenizer/config files at the pinned revision
+  source_url: https://huggingface.co/InterIIT-RIME/svara_4ksamples_finetuned
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: hubertsiuzdak/snac_24khz
+  role: Svara audio tokenizer/vocoder
+  revision: d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec
+  license: PENDING_VERIFICATION
+  code_path: engines.py, preprocess_pipeline.py
+  source_url: https://huggingface.co/hubertsiuzdak/snac_24khz
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: ai4bharat/IndicF5
+  role: Cross-lingual Indic speech generation
+  revision: fb652a96e508091045890dae5bb99fe511facbcf
+  license: MIT (Hub model card; verify upstream license before redistribution)
+  code_path: engines.py
+  source_url: https://huggingface.co/ai4bharat/IndicF5
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: charactr/vocos-mel-24khz
+  role: IndicF5 vocoder
+  revision: 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+  license: MIT (Hub model card)
+  code_path: IndicF5 upstream runtime
+  source_url: https://huggingface.co/charactr/vocos-mel-24khz
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: ResembleAI/resemble-enhance
+  role: Reference-audio enhancement
+  revision: 4e3510ce4a8391159f665903544c5150bee7b2cb
+  license: PENDING_VERIFICATION
+  code_path: preprocess_pipeline.py
+  source_url: https://huggingface.co/ResembleAI/resemble-enhance
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: speechbrain/spkrec-ecapa-voxceleb
+  role: ECAPA speaker-lock and reranker embedding
+  revision: 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py, rerank.py
+  source_url: https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: openai/whisper-large-v3
+  role: Reference transcript and reranker/official CER where configured
+  revision: 06f233fe06e710322aca913c1bc4249a0d71fce1
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py, evaluate.py
+  source_url: https://huggingface.co/openai/whisper-large-v3
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: openai/whisper-medium
+  role: Secondary reference transcript check
+  revision: abdf7c39ab9d0397620ccaea8974cc764cd0953e
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py
+  source_url: https://huggingface.co/openai/whisper-medium
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: openai/whisper-small
+  role: CPU transcript fallback
+  revision: 973afd24965f72e36ca33b3055d56a652f456b4d
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py
+  source_url: https://huggingface.co/openai/whisper-small
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: SNAPSHOT_MISSING_OR_NOT_CACHED
+- id: microsoft/wavlm-base-plus-sv
+  role: Held-out speaker similarity evaluator
+  revision: feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+  license: PENDING_VERIFICATION
+  code_path: evaluate.py only
+  source_url: https://huggingface.co/microsoft/wavlm-base-plus-sv
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: ai4bharat/indic-conformer-600m-multilingual
+  role: Held-out Hindi/Tamil/Maithili ASR evaluator
+  revision: 2a77d305038dfc502fd9464e7d028b90381976cb
+  license: MIT (Hub model card)
+  code_path: evaluate.py only
+  source_url: https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: facebook/wav2vec2-large-960h-lv60-self
+  role: English ASR evaluator
+  revision: 54074b1c16f4de6a5ad59affb4caa8f2ea03a119
+  license: Apache-2.0 (model card)
+  code_path: evaluate.py only
+  source_url: https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: facebook/mms-1b-all
+  role: Optional Maithili CTC reranker feature; disabled in the recorded run
+  revision: 3d33597edbdaaba14a8e858e2c8caa76e3cec0cd
+  license: CC-BY-NC-4.0 (verify usage is permitted for the competition)
+  code_path: rerank.py optional branch
+  status: DISABLED_IN_RECORDED_RUN
+  source_url: https://huggingface.co/facebook/mms-1b-all
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: SNAPSHOT_MISSING_OR_NOT_CACHED
+external_code:
+- name: IndicF5 upstream runtime
+  url: https://github.com/ai4bharat/IndicF5
+  commit: 13f7c4d627cc10111aea8fe9c0039462cacacdc7
+  license: MIT

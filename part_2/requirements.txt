@@ -1,0 +1,45 @@
+# Shared pinned Python dependencies for Rime Part 2 (Python 3.11).
+# Install one platform lock as well: requirements-macos.txt or
+# requirements-a4000-cu126.txt. Those files pin the compatible torch wheels.
+# resemble-enhance and deepspeed are installed separately with --no-deps (README).
+transformers==5.24.0
+accelerate==1.16.0
+peft==0.22.0
+safetensors==0.8.0
+huggingface_hub==2.4.0
+librosa==0.11.0
+soundfile==0.14.0
+scipy==1.17.1
+numpy==2.4.6
+pyloudnorm==0.2.0
+speechbrain==1.1.2
+snac==1.2.1
+silero-vad==6.3
+torchmetrics==1.9.0
+noisereduce==3.0.3
+indic-transliteration==2.3.82
+num2words==0.5.14
+pyyaml==6.0.4
+pytest==9.2.0
+matplotlib==3.11.2
+pandas==3.1.1
+onnxruntime==1.32.0
+vocos==0.1.0
+x-transformers==2.32.1
+torchdiffeq==0.2.5
+ema-pytorch==0.8.3
+sentencepiece==0.2.3
+psutil==7.2.2
+omegaconf==2.4.0
+celluloid==0.2.0
+ptflops==0.7.5
+resampy==0.4.3
+tabulate==0.10.0
+rich==15.0.0
+requests==2.34.2
+pydub==0.25.1
+# IndicF5 runtime (see README): install the full-commit git URL with --no-deps and cached_path==1.8.10.
+jieba==0.42.1
+pypinyin==0.55.0
+wandb==0.31.2
+datasets==5.2.0
