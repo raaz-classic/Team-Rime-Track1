@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+2724,Is sabzi mein nimbu ka halka sa put hai.,put,HI HI HI HI HI HI HI HI HI
+2725,Uski baaton mein gusse ka put saaf dikh raha tha.,put,HI HI HI HI HI HI HI HI HI HI
+2726,Chai mein adrak ka put ho toh maza aa jaata hai.,put,HI HI HI HI HI HI HI HI HI HI HI
+2727,Bhatije ki kahaani mein sach ka thoda put tha.,put,HI HI HI HI HI HI HI HI HI
+2728,Is gaane mein lok sangeet ka put hai.,put,HI HI HI HI HI HI HI HI
+2729,Uske jawab mein vyang ka put tha.,put,HI HI HI HI HI HI HI
+2730,Kavita mein dard ka gehra put hai.,put,HI HI HI HI HI HI HI
+2731,Biryani mein kesar ka put use khaas banata hai.,put,HI HI HI HI HI EN HI HI HI
+2732,Uski muskaan mein udaasi ka put tha.,put,HI HI HI HI HI HI HI
+2733,Is painting mein neele rang ka halka put diya gaya hai.,put,HI EN HI HI HI HI HI HI HI HI HI
+2734,Uske message mein naraazgi ka put tha.,put,HI EN HI HI HI HI HI
+2735,Office ki meeting mein boss ki baat mein dhamki ka put tha.,put,EN HI EN HI EN HI HI HI HI HI HI HI
+2736,"Is dal mein ghee ka put hai, isliye itni swaadisht hai.",put,HI HI HI HI HI HI HI HI HI HI HI
+2737,Naye app ke design mein desi rang ka put hai.,put,HI EN HI EN HI HI HI HI HI HI
+2738,Is recipe mein imli ka khatta put zaroori hai.,put,HI EN HI HI HI HI HI HI HI
+2739,Uski aawaz mein thakaan ka put saaf jhalak raha tha.,put,HI HI HI HI HI HI HI HI HI HI
+2740,Office ki report mein thoda hasya ka put bhi daala gaya.,put,EN HI EN HI HI HI HI HI HI HI HI
+2741,Uske jawab mein jhooth ka put lag raha tha.,put,HI HI HI HI HI HI HI HI HI
+2742,Is film ki kahaani mein rahasya ka put hai.,put,HI EN HI HI HI HI HI HI HI
+2743,Shopping centre ki sajawat mein paramparik kala ka put hai.,put,EN EN HI HI HI HI HI HI HI HI
+2744,Travel agent ki baaton mein laalach ka put tha.,put,EN EN HI HI HI HI HI HI HI
+2745,Is mithai mein ilaichi ka halka put hai.,put,HI HI HI HI HI HI HI HI
+2746,Uski baaton mein dukh ka put tha jab usne files delete hone ki baat batayi.,put,HI HI HI HI HI HI HI HI HI EN EN HI HI HI HI
+2747,Is gaane mein Punjabi sangeet ka put hai.,put,HI HI HI NAME HI HI HI HI
+2748,Bachchon ki baaton mein masoomiyat ka put hota hai.,put,HI HI HI HI HI HI HI HI HI
+2749,"Train cancel ho gayi, kya tum mujhe agli train par put kar sakte ho?",put,EN EN HI HI HI HI HI HI EN HI EN HI HI HI
+2750,Bhaiya ka number milte hi please put it in my contacts.,put,HI HI EN HI HI EN EN EN EN EN EN
+2751,Maine yeh jeans cart mein put kar di hain.,put,HI HI EN EN HI EN HI HI HI
+2752,"Laptop ki hard drive mein issue hai, please put me through to tech support.",put,EN HI EN EN HI EN HI EN EN EN EN EN EN EN
+2753,"Bank ka link mil gaya, ab amount put karke confirm karna hai.",put,EN HI EN HI HI HI EN EN HI EN HI HI
+2754,Payment ka amount box mein put karna bhool gaya.,put,EN HI EN EN HI EN HI HI HI
+2755,Office mein documents file mein put karna bhool gaya.,put,EN HI EN EN HI EN HI HI HI
+2756,Hotel booking ke liye maine application form mein naam put kiya.,put,EN EN HI HI HI EN EN HI HI EN HI
+2757,Sabzi ko fridge mein put kar do.,put,HI HI EN HI EN HI HI
+2758,Laptop ko repair queue mein put kar diya gaya hai.,put,EN HI EN EN HI EN HI HI HI HI
+2759,Family ke liye shopping list mein saari cheezein put kar lo.,put,EN HI HI EN EN HI HI HI EN HI HI
+2760,"Website pehli baar use kar rahe ho, toh apni details put karo.",put,EN HI HI EN HI HI HI HI HI EN EN HI
+2761,Humne ghar ki deewar par nayi painting put ki hai.,put,HI HI HI HI HI HI EN EN HI HI
+2762,Ticket book karne ke liye travel details put karni padti hain.,put,EN EN HI HI HI EN EN EN HI HI HI
+2763,"Phone ki battery full hai, ab use charger se hata kar table par put kar do.",put,EN HI EN EN HI HI EN EN HI HI HI EN HI EN HI HI
+2764,Office ke documents shared folder mein put kar diye hain.,put,EN HI EN EN EN HI EN HI HI HI
+2765,"Bhookh lagi hai, khana mere table par put kar do.",put,HI HI HI HI HI EN HI EN HI HI
+2766,Shopping ke items alag-alag shelves par put karke rakh do.,put,EN HI EN HI EN HI EN HI HI HI
+2767,Kal ki meeting ko hold par put kar diya gaya hai.,put,HI HI EN HI EN HI EN HI HI HI HI
+2768,Maine payment gateway mein poora amount put kar diya.,put,HI EN EN HI HI EN EN HI HI
+2769,"Ticket ko abhi cart mein put kar do, warna price badh jayega.",put,EN HI HI EN HI EN HI HI HI EN HI HI
+2770,Didi ne apni nayi dress ki photo phone par put ki.,put,HI HI HI HI EN HI EN EN HI EN HI
+2771,Food order karte waqt delivery location sahi put karna.,put,EN EN HI HI EN EN HI EN HI
+2772,Mujhe samajh nahi aaya ki ticket number kahan put karna hai.,put,HI HI HI HI HI EN EN HI EN HI HI
+2773,Maine apne credit card ki details ek secure website par put kar di thi.,put,HI HI EN EN HI EN HI EN EN HI EN HI HI HI
+2774,Tension se mere sir ki rag dukh rahi hai.,rag,EN HI HI EN HI HI HI HI HI
+2775,Uski rag rag mein imaandaari bhari hai.,rag,HI HI HI HI HI HI HI
+2776,Doctor ne haath ki rag mein injection lagaya.,rag,EN HI HI HI HI HI EN HI
+2777,Thand se pair ki rag akad gayi.,rag,HI HI EN HI HI HI HI
+2778,Main uski rag rag se waaqif hoon.,rag,HI HI HI HI HI HI HI
+2779,Zyada phone chalane se gardan ki rag dukhne lagi.,rag,HI EN HI HI HI HI HI HI HI
+2780,Lambi travel ke baad pair ki rag chadh gayi.,rag,HI EN HI HI EN HI HI HI HI
+2781,"Mere dost ki rag dab gayi hai, isliye dard ho raha hai.",rag,HI HI HI HI HI HI HI HI HI HI HI HI
+2782,Office mein der tak baithne se peeth ki rag kheench gayi.,rag,EN HI HI HI HI HI HI HI HI HI HI
+2783,Bhai ke haath ki rag phool gayi hai.,rag,HI HI HI HI HI HI HI HI
+2784,Gusse mein uske maathe ki rag ubhar aayi.,rag,HI HI HI HI HI HI HI HI
+2785,Blood test ke liye nurse ko rag dhoondhne mein dikkat hui.,rag,EN EN HI HI EN HI HI HI HI HI HI
+2786,Kaam ke stress se uski rag tan gayi.,rag,HI HI EN HI HI HI HI HI
+2787,Boss ki gardan ki rag gusse se phool gayi.,rag,EN HI HI HI HI HI HI HI HI
+2788,Bachpan ki yaadein meri rag rag mein basi hain.,rag,HI HI HI HI HI HI HI HI HI
+2789,Mere bhai ki rag rag mein cricket hai.,rag,HI HI HI HI HI HI EN HI
+2790,Laptop par der tak kaam karne se kalaai ki rag dukhti hai.,rag,EN HI HI HI HI HI HI HI HI HI HI HI
+2791,Bhaari bag uthane se kandhe ki rag kheench gayi.,rag,HI EN HI HI HI HI HI HI HI
+2792,Market mein chalte-chalte pair ki rag mein dard hone laga.,rag,EN HI HI EN HI HI HI HI HI HI
+2793,"Thoda aaram kar lo, rag par zor pad raha hai.",rag,HI HI HI HI HI HI HI HI HI HI
+2794,Bus mein lambi travel se pair ki rag mein thoda sa dard ho gaya.,rag,EN HI HI EN HI EN HI HI HI HI HI HI HI HI
+2795,Bus stand tak bhaagne se pair ki rag chadh gayi.,rag,EN EN HI HI HI EN HI HI HI HI
+2796,Naye joote se pair ki rag dab rahi hai.,rag,HI HI HI EN HI HI HI HI HI
+2797,Shopping karte hue achanak ek rag mein dard uthne laga.,rag,EN HI HI HI HI HI HI HI HI HI
+2798,Customer ki shikayat sunkar manager ki rag tan gayi.,rag,EN HI HI HI EN HI HI HI HI
+2799,Naye shirt ke saath dukaan waale ne ek purana rag bhi de diya.,rag,HI EN HI HI HI HI HI HI HI EN HI HI HI
+2800,Office ka computer saaf karne ke liye ek rag chahiye.,rag,EN HI EN HI HI HI HI HI EN HI
+2801,Shopping ke baad maine car saaf karne ke liye ek rag khareeda.,rag,EN HI HI HI EN HI HI HI HI HI EN HI
+2802,Mera dost ek purane rag se gaadi chamka raha hai.,rag,HI HI HI HI EN HI HI HI HI HI
+2803,Restaurant waale ne table ek gande rag se saaf kiya.,rag,EN HI HI EN HI HI EN HI HI HI
+2804,Office ki kitchen mein ek naya rag rakha hai.,rag,EN HI EN HI HI HI EN HI HI
+2805,"Bhaiya, kitchen ka rag kahan hai?",rag,HI EN HI EN HI HI
+2806,Travel kit mein ek saaf rag bhi rakh lo.,rag,EN EN HI HI HI EN HI HI HI
+2807,Mere paas ek purana rag hai jo napkin ki tarah kaam aayega.,rag,HI HI HI HI EN HI HI EN HI HI HI HI
+2808,Food container ko ek saaf rag se dhak do.,rag,EN EN HI HI HI EN HI HI HI
+2809,Maine mom se kaha ki ek rag bhej do.,rag,HI EN HI HI HI HI EN HI HI
+2810,Computer room mein ek gandha rag pada hua tha.,rag,EN EN HI HI HI EN HI HI HI
+2811,Maine purani shawl ko kaat kar rag bana liya.,rag,HI HI EN HI HI HI EN HI HI
+2812,Purani t-shirt ko rag banakar use karo.,rag,HI EN HI EN HI EN HI
+2813,Maine ek rag aur brush se scooter saaf kiya.,rag,HI HI EN HI EN HI EN HI HI
+2814,Maine office ke rag se desk thodi saaf ki.,rag,HI EN HI EN HI EN HI HI HI
+2815,Mom ne purane kapdon se rag doll banayi.,rag,EN HI HI HI HI EN EN HI
+2816,Laptop screen ko geele rag se mat poncho.,rag,EN EN HI HI EN HI HI HI
+2817,Payment karne se pehle maine card ko rag se poncha.,rag,EN HI HI HI HI EN HI EN HI HI
+2818,"Office mein jo rag hai, use dho do.",rag,EN HI HI EN HI EN HI HI
+2819,Mom ne travel ke baad bike ko rag se saaf kiya.,rag,EN HI EN HI HI EN HI EN HI HI HI
+2820,Kya yahan se kuch rag khareed sakta hoon?,rag,HI HI HI HI EN HI HI HI
+2821,Main laptop saaf karne ke liye microfibre rag use kar raha hoon.,rag,HI EN HI HI HI HI EN EN EN HI HI HI
+2822,"Bhaiya, kya tumne office ke liye kuch rag khareede?",rag,HI HI HI EN HI HI HI EN HI
+2823,Mummy ne purane kapdon se naya rag banaya.,rag,HI HI HI HI HI HI EN HI
+2824,"Raat bahut ho gayi hai, ab so jao.",so,HI HI HI HI HI HI HI HI
+2825,Office se aakar main seedha so gaya.,so,EN HI HI HI HI HI HI
+2826,"Flight delay ho gayi hai, toh thodi der so lete hain.",so,EN EN HI HI HI HI HI HI HI HI HI
+2827,Chicken tikka khakar sab so gaye.,so,EN HI HI HI HI HI
+2828,Bahu office se thak kar aayi aur so gayi.,so,HI EN HI HI HI HI HI HI HI
+2829,"Phone ki battery khatam ho gayi, toh main jaldi so gaya.",so,EN HI EN HI HI HI HI HI HI HI HI
+2830,Bachcha rote-rote so gaya.,so,HI HI HI HI
+2831,Itne dino baad baat hui ki main raat bhar so nahi paya.,so,HI HI HI HI HI HI HI HI HI HI HI HI
+2832,"Shopping ke baad main bahut thak gaya, ab so raha hoon.",so,EN HI HI HI HI HI HI HI HI HI HI
+2833,Laptop par kaam karte-karte main so gaya.,so,EN HI HI HI HI HI HI
+2834,Kal raat payment ki tension mein main so nahi paya.,so,HI HI EN HI EN HI HI HI HI HI
+2835,Office mein itna kaam hai ki main so nahi sakta.,so,EN HI HI HI HI HI HI HI HI HI
+2836,Bus mein travel karte hue main so gaya.,so,EN HI EN HI HI HI HI HI
+2837,Baatein khatam karo aur so jao.,so,HI HI HI HI HI HI
+2838,Flight mein main poore raaste so gaya.,so,EN HI HI HI HI HI HI
+2839,"Bhaiji ko so jaane do, woh thake hue hain.",so,HI HI HI HI HI HI HI HI HI
+2840,Phone band karo aur so jao.,so,EN HI HI HI HI HI
+2841,Hum log hamesha das baje tak so jaate hain.,so,HI HI HI HI HI HI HI HI HI
+2842,Laptop crash hone ke baad main gussa hokar so gaya.,so,EN EN HI HI HI HI HI HI HI HI
+2843,"Aaj office ka kaam karne ka mood nahi hai, bas so jaana hai.",so,HI EN HI HI HI HI EN HI HI HI HI HI HI
+2844,Flight ticket book kar lo aur phir aaram se so jao.,so,EN EN EN HI HI HI HI HI HI HI HI
+2845,Khana khakar thodi der so lo.,so,HI HI HI HI HI HI
+2846,"Bhaiyon, baat kal karenge, abhi so jao.",so,HI HI HI HI HI HI HI
+2847,Shopping mall se aakar bachche turant so gaye.,so,EN EN HI HI HI HI HI HI
+2848,Laptop repair hone tak main thodi der so leta hoon.,so,EN EN HI HI HI HI HI HI HI HI
+2849,"Is baar shopping online karoge? So, offline jaane ki zaroorat nahi.",so,HI HI EN EN HI EN EN HI HI HI HI
+2850,"Payment ho gaya hai, so aap confirm kar lijiye.",so,EN HI HI HI EN HI EN HI HI
+2851,"Computer mein problem hai, so tech support ko contact karo.",so,EN HI EN HI EN EN EN HI EN HI
+2852,"Office mein bahut tasks hain, so aaj late ho jaayega.",so,EN HI HI EN HI EN HI EN HI HI
+2853,"Yeh baat sabko pata hai, so chhupane ka koi faayda nahi.",so,HI HI HI HI HI EN HI HI HI HI HI
+2854,"Travel plan ready hai, so ab packing shuru karo.",so,EN EN EN HI EN HI EN HI HI
+2855,"Family meeting kal hai, so aaj sab tayari kar lo.",so,EN EN HI HI EN HI HI HI HI HI
+2856,"Office ka time ho gaya, so late nahi kar sakte.",so,EN HI EN HI HI EN EN HI HI HI
+2857,"Aaj maine payment kar diya, so ab tension nahi hai.",so,HI HI EN HI HI EN HI EN HI HI
+2858,"Train delay hai, so ab bus se jaana padega.",so,EN EN HI EN HI EN HI HI HI
+2859,"Sister ka birthday hai, so mummy ne gift dikhaya.",so,EN HI EN HI EN HI HI EN HI
+2860,Is restaurant ka khana so good tha.,so,HI EN HI HI EN EN HI
+2861,"Sale khatam hone wali hai, so shopping jaldi karo.",so,EN HI HI HI HI EN EN HI HI
+2862,"Main tech support se baat nahi kar paayi, so main bahut pareshaan hoon.",so,HI EN EN HI HI HI HI HI EN HI HI HI HI
+2863,"Main busy tha, so phone par missed call aa gaya.",so,HI EN HI EN EN HI EN EN HI HI
+2864,"Item out of stock tha, so order cancel ho gaya.",so,EN EN EN EN HI EN EN EN HI HI
+2865,Bachche ki party so late hai ki sab thak gaye.,so,HI HI EN EN EN HI HI HI HI HI
+2866,"Mera payment so delayed hai, kya karun?",so,HI EN EN EN HI HI HI
+2867,"Office mein kaam karna mujhe pasand hai, lekin so much tension hai.",so,EN HI HI HI HI HI HI HI EN EN EN HI
+2868,"Train aa gayi hai, so main chal raha hoon.",so,EN HI HI HI EN HI HI HI HI
+2869,"Main so many restaurants mein gaya, par kahin achha khana nahi mila.",so,HI EN EN EN HI HI HI HI HI HI HI HI
+2870,"Papa ki health thodi kharab hai, so main ghar ja raha hoon.",so,HI HI EN HI HI HI EN HI HI HI HI HI
+2871,"Credit card blocked hai, so shopping nahi ho payegi.",so,EN EN EN HI EN EN HI HI HI
+2872,"Laptop mein kaafi issues hain, so maine tech support ko call kiya.",so,EN HI HI EN HI EN HI EN EN HI EN HI
+2873,Is sabzi mein salt so zyada hai ki khaayi nahi ja rahi.,so,HI HI HI EN EN HI HI HI HI HI HI HI
+2874,"Jab payment ho jaaye, tab mujhe batana.",tab,HI EN HI HI HI HI HI
+2875,"Jab aap report bhejoge, tab main check karunga.",tab,HI HI EN HI HI HI EN HI
+2876,"Jab travel booking ho jaaye, tab confirm karna.",tab,HI EN EN HI HI HI EN HI
+2877,"Jab khana pak jaaye, tab mujhe bulana.",tab,HI HI HI HI HI HI HI
+2878,"Jab mera bhai aaya, tab maine use gift diya.",tab,HI HI HI HI HI HI EN EN HI
+2879,"Shopping khatam hui, tab woh gifts lekar chala gaya.",tab,EN HI HI HI HI EN HI HI HI
+2880,"Jab phone lage, tab call kar lena.",tab,HI EN HI HI EN HI HI
+2881,"Jab laptop na chale, tab tech support ko call karo.",tab,HI EN HI HI HI EN EN HI EN HI
+2882,"Jab woh mile, tab ek baat poochni hai.",tab,HI HI HI HI HI HI HI HI
+2883,Payment hone ke baad tab aapko confirm karna padega.,tab,EN HI HI HI HI HI EN HI HI
+2884,"Jab boss aayenge, tab meeting shuru hogi.",tab,HI EN HI HI EN HI HI
+2885,"Jab aap travel karte ho, tab khana saath rakhna.",tab,HI HI EN HI HI HI HI HI HI
+2886,Tab meri favourite shop mein discount chal raha tha.,tab,HI HI EN EN HI EN HI HI HI
+2887,"Jab maine khana bheja, tab woh ghar par nahi tha.",tab,HI HI HI HI HI HI HI HI HI HI
+2888,"Jab cash na ho, tab online payment karna padta hai.",tab,HI EN HI HI HI EN EN HI HI HI
+2889,Aapne tab ticket booking confirm karwayi thi.,tab,HI HI EN EN EN HI HI
+2890,"Jab balance khatam ho, tab mobile recharge karna padta hai.",tab,HI EN HI HI HI EN EN HI HI HI
+2891,"Maine payment kar diya, tab se confirmation ka wait kar raha hoon.",tab,HI EN HI HI HI HI EN HI EN HI HI HI
+2892,Lockdown ke time tab office mein sirf online meetings hoti thi.,tab,EN HI EN HI EN HI HI EN EN HI HI
+2893,"Train ki ticket book ho jaaye, tab tak koi plan nahi banayenge.",tab,EN HI EN EN HI HI HI HI HI EN HI HI
+2894,"Jab pooja ho rahi thi, tab kisi ka phone nahi baja.",tab,HI HI HI HI HI HI HI HI EN HI HI
+2895,"Jab sabko gift mile, tab mujhe kuch nahi mila.",tab,HI HI EN HI HI HI HI HI HI
+2896,Shopping karte samay tab laptop mein problem aayi.,tab,EN HI HI HI EN HI EN HI
+2897,"Jab baarish hoti hai, tab traffic sabse zyada hota hai.",tab,HI HI HI HI HI EN HI HI HI HI
+2898,"Jab tak internet nahi hoga, tab tak app update nahi hoga.",tab,HI HI EN HI HI HI HI EN EN HI HI
+2899,Mere tab mein saari payment details save hain.,tab,HI EN HI HI EN EN EN HI
+2900,Office files dekhne ke liye maine browser mein naya tab open kiya.,tab,EN EN HI HI HI HI EN HI HI EN EN HI
+2901,Kal travel website ka tab kholkar maine ticket confirm kiya.,tab,HI EN EN HI EN HI HI EN EN HI
+2902,"Restaurant mein dost ne kaha, put it on my tab.",tab,EN HI HI HI HI EN EN EN EN EN
+2903,Family waale mere tab mein photos dekh rahe the.,tab,EN HI HI EN HI EN HI HI HI
+2904,"Shopping site ka tab close kar do, bahut kharcha ho gaya.",tab,EN EN HI EN EN HI HI HI HI HI HI
+2905,Tech support ne kaha ki saare tab close karke computer restart karo.,tab,EN EN HI HI HI HI EN EN HI EN EN HI
+2906,Aaj maine apne tab par naye songs download kiye.,tab,HI HI HI EN HI HI EN EN HI
+2907,Bus ticket ke liye naya tab kholkar maine details bhari.,tab,EN EN HI HI HI EN HI HI EN HI
+2908,Doosre tab mein website load nahi ho rahi.,tab,HI EN HI EN EN HI HI HI
+2909,Maine woh tab close kar diya.,tab,HI HI EN EN HI HI
+2910,Is bar mein mera tab kitna hua?,tab,HI EN HI HI EN HI HI
+2911,Office ke liye ek naya tab khareedna hai.,tab,EN HI HI HI HI EN HI HI
+2912,"Bus ticket abhi book kar lo, website ka tab band ho gaya toh price badh sakta hai.",tab,EN EN HI EN HI HI EN HI EN HI HI HI HI EN HI HI HI
+2913,Bhai doosre tab mein recipe dekh raha hai.,tab,HI HI EN HI EN HI HI HI
+2914,Main computer par naya tab khol raha hoon.,tab,HI EN HI HI EN HI HI HI
+2915,Shopping se pehle offers waala tab dekh lo.,tab,EN HI HI EN HI EN HI HI
+2916,Kisi ne mera tab khol diya aur maine dekha bhi nahi.,tab,HI HI HI EN HI HI HI HI HI HI HI
+2917,Family ke liye recipe tab par dekhkar khana bana lete hain.,tab,EN HI HI EN EN HI HI HI HI HI HI
+2918,"Maine saare tabs close kar diye the, par payment waala ek tab khula reh gaya.",tab,HI HI EN EN HI HI HI HI EN HI HI EN HI HI HI
+2919,Excel file mein ek naya tab add karna hai.,tab,EN EN HI HI HI EN EN HI HI
+2920,Travel ke dauraan hotel bar ka tab dekhte-dekhte paise khatam ho gaye.,tab,EN HI HI EN EN HI EN HI HI HI HI HI
+2921,Favourite restaurant ka tab kholkar maine khana order kiya.,tab,EN EN HI EN HI HI HI EN HI
+2922,Bhai ki shaadi mein bar ka tab hum hi pay karenge.,tab,HI HI HI HI EN HI EN HI HI EN HI
+2923,Shopping ke waqt maine bank ka tab khola.,tab,EN HI HI HI EN HI EN HI
+2924,"Maine payment kiya, par bank ke server down they.",they,HI EN HI HI EN HI EN EN HI
+2925,Office mein hum sab paanch minute late they.,they,EN HI HI HI HI EN EN HI
+2926,"Kal train ki timing badli thi, isliye hum late they.",they,HI EN HI EN HI HI HI HI EN HI
+2927,Wahan ke pizza bahut tasty they.,they,HI HI EN HI EN HI
+2928,Bhaiyon aur behno ke saath hum bahut khush they.,they,HI HI HI HI HI HI HI HI HI
+2929,Shopping ke baad hum sabse pehle ghar pahunche they.,they,EN HI HI HI HI HI HI HI HI
+2930,"App mein jo errors they, woh khud solve ho gaye.",they,EN HI HI EN HI HI HI EN HI HI
+2931,"Usko invite bheja tha, aur woh aaye bhi they.",they,HI EN HI HI HI HI HI HI HI
+2932,Hum sab trip ke liye taiyaar they.,they,HI HI EN HI HI HI HI
+2933,Uske mobile mein kai problems they.,they,HI EN HI HI EN HI
+2934,Flight ke time hum airport par hi they.,they,EN HI EN HI EN HI HI HI
+2935,Charger ghar par tha aur hum bahar they.,they,EN HI HI HI HI HI HI HI
+2936,Festival ke din sab log office se chhutti par they.,they,EN HI HI HI HI EN HI HI HI HI
+2937,Khana banane ke liye saare ingredients ghar mein they.,they,HI HI HI HI HI EN HI HI HI
+2938,Order aane tak hum ghar par hi they.,they,EN HI HI HI HI HI HI HI
+2939,Mall ke bahar bahut log they.,they,EN HI HI HI HI HI
+2940,Tech support waale bole ki saare errors fix ho gaye they.,they,EN EN HI HI HI HI EN EN HI HI HI
+2941,Payment ke time hum wahin they.,they,EN HI EN HI HI HI
+2942,Meeting late hone se office waale bahut upset they.,they,EN EN HI HI EN HI HI EN HI
+2943,Bus ticket ke liye hum line mein khade they.,they,EN EN HI HI HI EN HI HI HI
+2944,Wahan ke dishes mere favourite they.,they,HI HI EN HI EN HI
+2945,Sab log kehte they ki yeh badi achhi film hai.,they,HI HI HI HI HI HI HI HI EN HI
+2946,Bhai se baat karte waqt hum bahut emotional they.,they,HI HI HI HI HI HI HI EN HI
+2947,"Shopping centre mein bahut log they, lekin kuch special nahi mila.",they,EN EN HI HI HI HI HI HI EN HI HI
+2948,"Tech support waale baar-baar call kar rahe they, par koi help nahi mili.",they,EN EN HI HI EN HI HI HI HI HI EN HI HI
+2949,"Maine UPI payment kiya, lekin they did not send confirmation.",they,HI EN EN HI HI EN EN EN EN EN
+2950,"Office mein new team members aaye hain, they seem very nice.",they,EN HI EN EN EN HI HI EN EN EN EN
+2951,Dost kahan ja rahe hain? I want to go where they are going.,they,HI HI HI HI HI EN EN EN EN EN EN EN EN
+2952,"Mehmaanon ko khana pasand nahi aaya, they said it was boring.",they,HI HI HI HI HI HI EN EN EN EN EN
+2953,"Bhaiyon ki shaadi ke liye cousins aa rahe hain, they will reach tomorrow.",they,HI HI HI HI HI EN HI HI HI EN EN EN EN
+2954,"Online shopping ki, par they did not have my size.",they,EN EN HI HI EN EN EN EN EN EN
+2955,Phone shop waalon ne kaha they can repair it today.,they,EN EN HI HI HI EN EN EN EN EN
+2956,Sabse important baat yeh hai ki they work hard.,they,HI EN HI HI HI HI EN EN EN
+2957,"Yeh gift perfect hai, they will love it.",they,HI EN EN HI EN EN EN EN
+2958,Naya software install karne mein they are facing problems.,they,HI EN EN HI HI EN EN EN EN
+2959,"Kal office mein bahut kaam hai, they need to complete the project by tonight.",they,HI EN HI HI HI HI EN EN EN EN EN EN EN EN
+2960,"Maine ticket book kiya tha, but they cancelled it due to weather.",they,HI EN EN HI HI EN EN EN EN EN EN EN
+2961,"Pizza order kiya, aur they said delivery thirty minute mein hogi.",they,EN EN HI HI EN EN EN EN EN HI HI
+2962,"Meri family shopping kar rahi hai, they want to buy something new.",they,HI EN EN HI HI HI EN EN EN EN EN EN
+2963,"Payment karte samay app ne error dikhaya, they are fixing it.",they,EN HI HI EN HI EN HI EN EN EN EN
+2964,Usi din they offered me a job in their office.,they,HI HI EN EN EN EN EN EN EN EN
+2965,"Tech support team se baat hui, they are working on it.",they,EN EN EN HI HI HI EN EN EN EN EN
+2966,"Aaj bazaar mein naya collection aaya, they have great designs.",they,HI HI HI HI EN HI EN EN EN EN
+2967,Maine unhe nahi bataya ki they sent the payment.,they,HI HI HI HI HI EN EN EN EN
+2968,"Jaise hi they call, hum bhi wahan jaayenge.",they,HI HI EN EN HI HI HI HI
+2969,"Account number galat tha, and they did not inform us.",they,EN EN HI HI EN EN EN EN EN HI
+2970,"Office mein seat change ho gayi, they told me to sit in the next room.",they,EN HI EN EN HI HI EN EN EN EN EN EN EN EN EN
+2971,"Flight booking ki thi, par they have not confirmed it.",they,EN EN HI HI HI EN EN EN EN EN
+2972,"Aaj ka lunch bahut tasty tha, they have hired a new chef.",they,HI HI EN HI EN HI EN EN EN EN EN EN
+2973,"Family meeting aane wali hai, they have fixed the dates.",they,EN EN HI HI HI EN EN EN EN EN

@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+2224,Purane zamaane mein teacher bet se bachchon ko maarte the.,bet,HI HI HI EN HI HI HI HI HI HI
+2225,Dadaji chalne ke liye bet ki chhadi use karte hain.,bet,HI HI HI HI HI HI HI EN HI HI
+2226,Is dukaan mein bet ka furniture bahut achha milta hai.,bet,HI HI HI HI HI EN HI HI HI HI
+2227,Yeh bet ki kursi bahut sundar hai.,bet,HI HI HI HI HI HI HI
+2228,Hamare doston ke restaurant mein bet ki kursiyan lagi hain.,bet,HI HI HI EN HI HI HI HI HI HI
+2229,Gaon mein log bet se tokriyan banate hain.,bet,HI HI HI HI HI HI HI HI
+2230,Shaadi mein humne bet ki ek sundar tokri gift ki.,bet,HI HI HI HI HI HI HI HI EN HI
+2231,Bet ki chhadi lekar chowkidar raat ko ghoomta hai.,bet,HI HI HI HI HI HI HI HI HI
+2232,Shopping ke liye hum bet ke saamaan ki market gaye the.,bet,EN HI HI HI HI HI HI HI EN HI HI
+2233,Masterji ki bet se sab bachche darte the.,bet,HI HI HI HI HI HI HI HI
+2234,Office ke lounge mein bet ka sofa rakha hai.,bet,EN HI EN HI HI HI EN HI HI
+2235,Kya is bet ke sofa par koi discount hai?,bet,HI HI HI HI EN HI HI EN HI
+2236,Assam mein bet ka kaam bahut mashhoor hai.,bet,NAME HI HI HI HI HI HI HI
+2237,Family ke liye maine bet ka jhoola khareeda.,bet,EN HI HI HI HI HI HI HI
+2238,Main online store se bet ki tokri mangwa rahi hoon.,bet,HI EN EN HI HI HI HI HI HI HI
+2239,Bet ki kursi par baithkar dadi chai peeti hain.,bet,HI HI HI HI HI HI HI HI HI
+2240,Travel ke dauraan maine bet ke haath se bane saamaan dekhe.,bet,EN HI HI HI HI HI HI HI HI HI HI
+2241,Mera chhota bhai bet ki chhadi se khel raha hai.,bet,HI HI HI HI HI HI HI HI HI HI
+2242,Kya tum log bet ka furniture kharidne chaloge?,bet,HI HI HI HI HI EN HI HI
+2243,Naye flat ke liye maine bet ka table liya.,bet,HI EN HI HI HI HI HI EN HI
+2244,Bet ki tokri ka payment maine bhej diya hai.,bet,HI HI HI HI EN HI HI HI HI
+2245,Office ke baad bet ka jhoola dekhne chalo.,bet,EN HI HI HI HI HI HI HI
+2246,Bet ke furniture ki delivery kal aayegi.,bet,HI HI EN HI EN HI HI
+2247,Is bet ki tokri mein kya rakha hai?,bet,HI HI HI HI HI HI HI HI
+2248,Mere dost ko bet ka koi achha saamaan nahi mila.,bet,HI HI HI HI HI HI HI HI HI HI
+2249,"Maine office mein bet lagayi ki main time par aaunga, par haar gaya.",bet,HI EN HI EN HI HI HI EN HI HI HI HI HI
+2250,"Yaar, maine bet lagayi hai ki yeh restaurant achha niklega.",bet,HI HI EN HI HI HI HI EN HI HI
+2251,Maine dost se bet lagayi ki payment aaj hi aa jayega.,bet,HI HI HI EN HI HI EN HI HI HI HI
+2252,"Humne travel par ek bet lagayi thi, par koi nahi jeeta.",bet,HI EN HI HI EN HI HI HI HI HI HI
+2253,Main bhai ke saath bet laga raha hoon ki pehle kaun khana khatam karega.,bet,HI HI HI HI EN HI HI HI HI HI HI HI HI HI
+2254,Maine bet jeet li aur dost ne mujhe naya gadget dilaya.,bet,HI EN HI HI HI HI HI HI HI EN HI
+2255,Office mein maine bet lagayi ki main job jaldi complete kar dunga.,bet,EN HI HI EN HI HI HI EN HI EN HI HI
+2256,Maine friends ke saath cricket match par bet lagayi.,bet,HI EN HI HI EN EN HI EN HI
+2257,Main bet laga sakta hoon ki tech support kal tak call nahi karega.,bet,HI EN HI HI HI HI EN EN HI HI EN HI HI
+2258,Maine bet lagayi thi ki India match jeetega.,bet,HI EN HI HI HI NAME EN HI
+2259,"Office team ke saath dinner ki bet lagi hai, kya aap bhi aayenge?",bet,EN EN HI HI EN HI EN HI HI HI HI HI HI
+2260,Is payment app ke baare mein main bet laga sakta hoon ki yeh hit hoga.,bet,HI EN EN HI HI HI HI EN HI HI HI HI HI EN HI
+2261,"Dost ke saath travel ki bet hai, tum bhi join kar sakte ho.",bet,HI HI HI EN HI EN HI HI HI EN HI HI HI
+2262,Restaurant mein khana khane se pehle sabne bet lagayi ki bill kaun dega.,bet,EN HI HI HI HI HI HI EN HI HI EN HI HI
+2263,Hamari family mein har competition par chhoti si bet lagti hai.,bet,HI EN HI HI EN HI HI HI EN HI HI
+2264,Maine bet lagayi ki dukaan ki sabse sasti cheez sabse zyada bikegi.,bet,HI EN HI HI HI HI HI HI HI HI HI HI
+2265,Kya aap bet lagaoge ki tech support kaam se pehle aa jayega?,bet,HI HI EN HI HI EN EN HI HI HI HI HI
+2266,"Is app mein jo bet lagayi hai, uska result kal aayega.",bet,HI EN HI HI EN HI HI HI EN HI HI
+2267,Main bet lagata hoon ki aapka order bilkul theek pahunchega.,bet,HI EN HI HI HI HI EN HI HI HI
+2268,Main bet laga sakta hoon ki tumhari gaadi jaldi bik jayegi.,bet,HI EN HI HI HI HI HI HI HI HI HI
+2269,Maine dost se bet lagayi ki woh bina credit card ke transaction nahi kar payega.,bet,HI HI HI EN HI HI HI HI EN EN HI EN HI HI HI
+2270,Office mein humne bet ke liye ek group bana liya hai.,bet,EN HI HI EN HI HI HI EN HI HI HI
+2271,Main restaurant ke food par kabhi bet nahi lagati.,bet,HI EN HI EN HI HI EN HI HI
+2272,Mera bhai ek bet mein apni saari savings haar gaya.,bet,HI HI HI EN HI HI HI EN HI HI
+2273,"Yeh shopping website best hai, main bet laga sakta hoon.",bet,HI EN EN EN HI HI EN HI HI HI
+2274,Maine char din mein saari payments kar di.,char,HI HI HI HI HI EN HI HI
+2275,Office mein char baje meeting hai.,char,EN HI HI HI EN HI
+2276,Mumbai se Delhi ki flight char ghante ki hai.,char,NAME HI NAME HI EN HI HI HI HI
+2277,Papa ji char baje aaye the.,char,HI HI HI HI HI HI
+2278,Main market se char jeans le aaya.,char,HI EN HI HI EN HI HI
+2279,Phone char mahine baad hi kharab ho gaya.,char,EN HI HI HI HI HI HI HI
+2280,Bus ke liye char ghante wait karna padega.,char,EN HI HI HI HI EN HI HI
+2281,Bhaiya ne char naye phone khareede.,char,HI HI HI HI EN HI
+2282,Maine char sau rupees mein ek DVD li.,char,HI HI HI EN HI HI EN HI
+2283,"Kal flight delay hui, hum char ghante wait karte rahe.",char,HI EN EN HI HI HI HI EN HI HI
+2284,Bazaar se char items khareedne hain.,char,HI HI HI EN HI HI
+2285,Dilli mein humein char purane dost mile.,char,NAME HI HI HI HI HI HI
+2286,Parivaar ke saath char ghante chai par baatein hui.,char,HI HI HI HI HI HI HI HI HI
+2287,Mere friend ka laptop sirf char ghante battery chalata hai.,char,HI EN HI EN HI HI HI EN HI HI
+2288,Ghar ke liye char kilo sabzi lani hai.,char,HI HI HI HI HI HI HI HI
+2289,Mere PIN mein char digit hain.,char,HI EN HI HI EN HI
+2290,Phone se char rupaye ka payment bhi ho jaata hai.,char,EN HI HI HI HI EN HI HI HI HI
+2291,Meri char bill payments 24 ghante se pending hain.,char,HI HI EN EN HI HI HI EN HI
+2292,Office mein hum char log ek team mein kaam karte hain.,char,EN HI HI HI HI HI EN HI HI HI HI
+2293,Bus mein char ghante travel karke main thak gaya.,char,EN HI HI HI EN HI HI HI HI
+2294,Kal mujhe char injection lage.,char,HI HI HI EN HI
+2295,Market mein char kurte khareede.,char,EN HI HI HI HI
+2296,Hamare ghar mein char gaadiyan hain.,char,HI HI HI HI HI HI
+2297,Office ki char laptop screens repair karwao.,char,EN HI HI EN EN EN HI
+2298,Main char ghar chhod kar rehta hoon.,char,HI HI HI HI HI HI HI
+2299,Grill par paneer ko halka sa char karna hai.,char,EN HI HI HI HI HI EN HI HI
+2300,Office ki kitchen mein toast char ho gaya.,char,EN HI EN HI EN EN HI HI
+2301,Barbecue par chicken thoda char ho gaya hai.,char,EN HI EN HI EN HI HI HI
+2302,Masala bhoonte waqt pyaaz ko char mat hone dena.,char,HI HI HI HI HI EN HI HI HI
+2303,"Roti ko seedhe flame par char karo, swaad achha aata hai.",char,HI HI HI EN HI EN HI HI HI HI HI
+2304,Shopping se aate hi dekha ki stove par sabzi char ho gayi.,char,EN HI HI HI HI HI EN HI HI EN HI HI
+2305,Bhaiya ne corn ko aag par char kiya.,char,HI HI EN HI HI HI EN HI
+2306,Bahut der tak pakane se dosa char ho gaya.,char,HI HI HI HI HI HI EN HI HI
+2307,Restaurant mein smoky flavour ke liye baingan ko char karte hain.,char,EN HI EN EN HI HI HI HI EN HI HI
+2308,Video mein chef ne shimla mirch ko char karke dikhaya.,char,EN HI EN HI NAME HI HI EN HI HI
+2309,Payment ke chakkar mein main bhool gaya aur cake char ho gaya.,char,EN HI HI HI HI HI HI HI EN EN HI HI
+2310,Office party mein barbecue ke paneer ko perfect char mila.,char,EN EN HI EN HI HI HI EN EN HI
+2311,Bus mein aag lagne se seats char ho gayi.,char,EN HI HI HI HI EN EN HI HI
+2312,"Bhaiya, khana char ho gaya, ab kya khayenge?",char,HI HI EN HI HI HI HI HI
+2313,Maa ne aaj bhutta char karke khilaya.,char,HI HI HI HI EN HI HI
+2314,Grill par bread ko halka char karo.,char,EN HI EN HI HI EN HI
+2315,Tandoor mein naan ka neeche ka hissa char ho gaya.,char,HI HI HI HI HI HI HI EN HI HI
+2316,"Bhai, kya tumne toast char kar diya?",char,HI HI HI EN EN HI HI
+2317,"Aaj ka lunch char ho gaya, phone par baat karte-karte.",char,HI HI EN EN HI HI EN HI HI HI
+2318,Lakdi aag mein poori tarah char ho gayi.,char,HI HI HI HI HI EN HI HI
+2319,Chef ne steak ko bahar se char kiya aur andar se juicy rakha.,char,EN HI EN HI HI HI EN HI HI HI HI EN HI
+2320,Mujhe tomatoes ko char karke chutney banane ka idea aaya.,char,HI EN HI EN HI EN HI HI EN HI
+2321,Bhabhi ne pizza ko oven mein char kar diya.,char,HI HI EN HI EN HI EN HI HI
+2322,Barbecue mein sab kuch halka char hone ke baad hi tasty lagta hai.,char,EN HI HI HI HI EN HI HI HI HI EN HI HI
+2323,Baingan ka bharta banane ke liye pehle baingan char karna zaroori hai.,char,HI HI HI HI HI HI HI HI EN HI HI HI
+2324,Saanp ne fan phaila diya toh sab darr gaye.,fan,HI HI HI HI HI HI HI HI HI
+2325,Kobra ka fan dekhkar main peeche hat gaya.,fan,HI HI HI HI HI HI HI HI
+2326,Sapere ke saanp ne been sunte hi fan utha liya.,fan,HI HI HI HI HI HI HI HI HI HI
+2327,Naag ka fan bahut bada tha.,fan,HI HI HI HI HI HI
+2328,Mandir mein Shesh Naag ke fan waali murti hai.,fan,HI HI NAME HI HI HI HI HI HI
+2329,Bhagwan Vishnu Shesh Naag ke fan ke neeche aaram karte hain.,fan,HI NAME NAME HI HI HI HI HI HI HI HI
+2330,Khet mein kaam karte waqt maine saanp ka fan dekha.,fan,HI HI HI HI HI HI HI HI HI HI
+2331,Saanp ne gusse mein apna fan khada kar liya.,fan,HI HI HI HI HI HI HI HI HI
+2332,Is painting mein naag ke paanch fan dikhaye gaye hain.,fan,HI EN HI HI HI HI HI HI HI HI
+2333,Documentary mein kobra ka fan close-up mein dikhaya.,fan,EN HI HI HI HI EN HI HI
+2334,Mere bhai ne zoo mein naag ka fan dekha.,fan,HI HI HI EN HI HI HI HI HI
+2335,Padosi ke bagiche mein saanp ka fan dekhkar bachche bhaag gaye.,fan,HI HI HI HI HI HI HI HI HI HI HI
+2336,Kahaani mein naag apna fan uthakar raja ki raksha karta hai.,fan,HI HI HI HI HI HI HI HI HI HI HI
+2337,Saanp ka fan dekhte hi door ho jaana chahiye.,fan,HI HI HI HI HI EN HI HI HI
+2338,Bus stop ke paas jhaadiyon mein saanp ka fan dikha.,fan,EN EN HI HI HI HI HI HI HI HI
+2339,"Hotel ke garden mein saanp ne fan uthaya, sab ghabra gaye.",fan,EN HI EN HI HI HI HI HI HI HI HI
+2340,Naag Panchami par log naag ke fan ki pooja karte hain.,fan,HI HI HI HI HI HI HI HI HI HI HI
+2341,Birthday party mein jaadugar ne naqli saanp ka fan dikhaya.,fan,EN EN HI HI HI HI HI HI HI HI
+2342,Kobra jab fan uthata hai toh woh hamla karne wala hota hai.,fan,HI HI HI HI HI HI HI HI HI HI HI HI
+2343,Murti mein Shivji ke gale mein naag ka fan bana hai.,fan,HI HI NAME HI HI HI HI HI HI HI HI
+2344,Aurat ne bataya ki usne kuein ke paas saanp ka fan dekha.,fan,HI HI HI HI HI HI HI HI HI HI HI HI
+2345,Sapera saanp ka fan dikhakar paise maang raha tha.,fan,HI HI HI HI HI HI HI HI HI
+2346,Naag ka fan dekhkar mera dil zor se dhadakne laga.,fan,HI HI HI HI HI HI HI HI HI HI
+2347,Gaon waalon ne kaha ki khet mein bade fan waala saanp hai.,fan,HI HI HI HI HI HI HI HI HI HI HI HI
+2348,Jungle safari mein humne ek kobra ka fan dekha.,fan,HI EN HI HI HI HI HI HI HI
+2349,Maine office mein naya fan lagwa diya hai.,fan,HI EN HI HI EN HI HI HI
+2350,Mera bhai Virat Kohli ka bahut bada fan hai.,fan,HI HI NAME NAME HI HI HI EN HI
+2351,"Train mein bahut garmi hai, fan chala do.",fan,EN HI HI HI HI EN HI HI
+2352,Dadi ke favourite bhojanalaya mein fan kaam nahi kar raha.,fan,HI HI EN HI HI EN HI HI HI HI
+2353,Main is singer ka bahut purana fan hoon.,fan,HI HI EN HI HI HI EN HI
+2354,Is mobile app ki fan following bahut badi hai.,fan,HI EN EN HI EN EN HI HI HI
+2355,Har travel agency ka apna fan base hota hai.,fan,HI EN EN HI HI EN EN HI HI
+2356,Maa bhi ab is serial ki fan ban gayi hain.,fan,HI HI HI HI EN HI EN HI HI HI
+2357,Maine tech support ko call karke laptop ke fan ki problem batayi.,fan,HI EN EN HI EN HI EN HI EN HI EN HI
+2358,"Bus mein fan kharab tha, bahut garmi lagi.",fan,EN HI EN HI HI HI HI HI
+2359,Office mein pehli baar aaya toh dekha ki fan chal hi nahi raha.,fan,EN HI HI HI HI HI HI HI EN HI HI HI HI
+2360,Mere laptop ka fan bahut shor karta hai.,fan,HI EN HI EN HI HI HI HI
+2361,Kitchen ka exhaust fan kaam nahi kar raha.,fan,EN HI EN EN HI HI HI HI
+2362,Main is restaurant ka fan ho gaya hoon.,fan,HI HI EN HI EN HI HI HI
+2363,Mujhe pata nahi tha ki tum cricket ke itne bade fan ho.,fan,HI HI HI HI HI HI EN HI HI HI EN HI
+2364,Mere paas ek purana fan hai jo abhi bhi chalta hai.,fan,HI HI HI HI EN HI HI HI HI HI HI
+2365,Didi ne room mein naya fan lagane mein meri help ki.,fan,HI HI EN HI HI EN HI HI HI EN HI
+2366,Main kisi bhi aur team ka fan nahi hoon.,fan,HI HI HI HI EN HI EN HI HI
+2367,Yeh fan chalane ke liye electricity kahan se aa rahi hai?,fan,HI EN HI HI HI EN HI HI HI HI HI
+2368,"Office mein naya fan install hua hai, ab bahut achha lagta hai.",fan,EN HI HI EN EN HI HI HI HI HI HI HI
+2369,Meri maa table fan ke saamne baithkar sabzi kaat rahi hain.,fan,HI HI EN EN HI HI HI HI HI HI HI
+2370,Khana banane se pehle maine kitchen ka fan on kar diya.,fan,HI HI HI HI HI EN HI EN EN HI HI
+2371,Naye ceiling fan ka payment kaun karega?,fan,HI EN EN HI EN HI HI
+2372,Maine market se apne room ke liye ek fan khareeda.,fan,HI EN HI HI EN HI HI HI EN HI
+2373,Mere chhote bhai ne apne favourite actor ko fan mail bheja.,fan,HI HI HI HI HI EN EN HI EN EN HI
+2374,"Ha, mera payment ho gaya, ab main shopping kar sakta hoon.",ha,HI HI EN HI HI HI HI EN HI HI HI
+2375,"Ha, office mein naya project aaya hai.",ha,HI EN HI HI EN HI HI
+2376,"Ha bhai, mujhe travel karna hai kyunki maa ka birthday hai.",ha,HI HI HI EN HI HI HI HI HI EN HI
+2377,"Ha, is restaurant ka khana kaafi delicious hai.",ha,HI HI EN HI HI HI EN HI
+2378,"Ha, wahan pahunchne mein kitna time lagega?",ha,HI HI HI HI HI EN HI
+2379,"Ha, tech support ne laptop theek kar diya, ab main kaam kar sakta hoon.",ha,HI EN EN HI EN HI HI HI HI HI HI HI HI HI
+2380,"Ha bhai, mere paas kaam hai, baad mein baat karte hain.",ha,HI HI HI HI HI HI HI HI HI HI HI
+2381,"Ha, aaj raat ka khana main banaunga.",ha,HI HI HI HI HI HI HI
+2382,"Ha, main dost ke saath movie dekhne jaunga.",ha,HI HI HI HI HI EN HI HI
+2383,"Ha, ab free time hai, chalo office se bahar chalte hain.",ha,HI HI EN EN HI HI EN HI HI HI HI
+2384,"Ha, credit card se payment nahi ho raha.",ha,HI EN EN HI EN HI HI HI
+2385,"Office supplies order karni hain? Ha, kar do.",ha,EN EN EN HI HI HI HI HI
+2386,"Bus se travel karna hai? Ha, karna hoga.",ha,EN HI EN HI HI HI HI HI
+2387,"Ha bhaiya, laptop ke liye tech support nahi mil raha, help karo.",ha,HI HI EN HI HI EN EN HI HI HI EN HI
+2388,"Ha, hamari family ek trip plan kar rahi hai.",ha,HI HI EN HI EN EN HI HI HI
+2389,"Shopping center aaj open hai? Ha, chalo.",ha,EN EN HI EN HI HI HI
+2390,"Ha, mere phone ka battery backup achha nahi hai.",ha,HI HI EN HI EN EN HI HI HI
+2391,"Office ke liye travel plan karna hai? Ha, booking karni hogi.",ha,EN HI HI EN EN HI HI HI EN HI HI
+2392,"Ha, aaj sab log pehli baar office se bahar jaayenge.",ha,HI HI HI HI HI HI EN HI HI HI
+2393,"Ha, hamare payment mein problem ho rahi hai.",ha,HI HI EN HI EN HI HI HI
+2394,"Ha, office mein Wi-Fi ka issue hai.",ha,HI EN HI EN HI EN HI
+2395,"Ha, maine sabse pehle ticket book kar liya.",ha,HI HI HI HI EN EN HI HI
+2396,"Ha, mama ke paas phone nahi hai.",ha,HI HI HI HI EN HI HI
+2397,"Ha, maine wahan se saree purchase ki.",ha,HI HI HI HI EN EN HI
+2398,"Ha, main shopping karna chahta tha, par baat nahi ho payi.",ha,HI HI EN HI HI HI HI HI HI HI HI
+2399,"Maine card ka bill check kiya, ha ha, itna kam aaya!",ha,HI EN HI EN EN HI EN EN HI HI HI
+2400,Ha! Office mein phir se wahi drama ho raha tha.,ha,EN EN HI HI HI HI EN HI HI HI
+2401,"Train phir late hai, ha, kya surprise hai!",ha,EN HI EN HI EN HI EN HI
+2402,"Ha ha, maine khud khana banaya aur jal gaya.",ha,EN EN HI HI HI HI HI HI HI
+2403,"Ha, bhai ki wedding mein dance karna padega, kya mazaak hai.",ha,EN HI HI EN HI EN HI HI HI HI HI
+2404,"Naye laptop ka price dekho, ha, afford hi nahi kar sakte.",ha,HI EN HI EN HI EN EN HI HI HI HI
+2405,"Ha ha, phone ki setting change karte hi sab ulta ho gaya.",ha,EN EN EN HI EN EN HI HI HI HI HI HI
+2406,"Itne sasti deals? Ha, mazaak mat karo.",ha,HI HI EN EN HI HI HI
+2407,"Office ka internet phir gaya, ha, typical.",ha,EN HI EN HI HI EN EN
+2408,"Ha ha, aaj ka weather itna achha hai ki bachche bahar se aa hi nahi rahe.",ha,EN EN HI HI EN HI HI HI HI HI HI HI HI HI HI HI
+2409,"Paytm par payment karke app update maanga, ha, kya timing hai.",ha,NAME HI EN HI EN EN HI EN HI EN HI
+2410,"Woh restaurant itna door hai? Ha, chalo dekhte hain.",ha,HI EN HI EN HI EN HI HI HI
+2411,"Ha ha, mera dost hamesha late aata hai.",ha,EN EN HI HI HI EN HI HI
+2412,"Ha ha, online shopping ki aadat lag gayi hai.",ha,EN EN EN EN HI HI HI HI HI
+2413,"Tech support ne kaha restart karo, ha, jaise maine pehle try nahi kiya.",ha,EN EN HI HI EN HI EN HI HI HI EN HI HI
+2414,"Ha ha, bhai ne number bheja hi nahi.",ha,EN EN HI HI EN HI HI HI
+2415,"Ha, har problem ka solution tumhare paas hai na?",ha,EN HI EN HI EN HI HI HI HI
+2416,"Itna bada bill? Ha, ab payment kaise karun.",ha,HI HI EN EN HI EN HI HI
+2417,"Ha ha, tum bhi office mein ho? Main bhi yahin hoon.",ha,EN EN HI HI EN HI HI HI HI HI HI
+2418,"Ha, tumhara travel plan sunke hansi aa gayi.",ha,EN HI EN EN HI HI HI HI
+2419,"Ha ha, bhookh lagi hai, roti aur sabzi khate hain.",ha,EN EN HI HI HI HI HI HI HI HI
+2420,"Ha ha, bhai ne party ka invitation khud ko hi bhej diya.",ha,EN EN HI HI EN HI EN HI HI HI HI HI
+2421,"Ek aur discount offer? Ha, ab paise bach gaye.",ha,HI HI EN EN EN HI HI HI HI
+2422,"Phone par virus warning? Ha, fake hai.",ha,EN HI EN EN EN EN HI
+2423,"Ha ha, family trip ka plan phir se change ho gaya.",ha,EN EN EN EN HI EN HI HI EN HI HI
+2424,"Hey Bhagwan, phone aur laptop dono ka payment kaise karunga?",hey,HI HI EN HI EN HI HI EN HI HI
+2425,"Hey Ram, laptop itna mehnga ho gaya!",hey,HI NAME EN HI HI HI HI
+2426,"Hey Prabhu, yeh app kab update hoga?",hey,HI HI HI EN HI EN HI
+2427,"Hey Bhagwan, papa ke birthday ke liye kya gift loon?",hey,HI HI HI HI EN HI HI HI EN HI
+2428,"Hey Ishwar, meri payment ka confirmation abhi tak nahi aaya.",hey,HI HI HI EN HI EN HI HI HI HI
+2429,"Hey Bhagwan, bhabhi ne itni saari shopping kar li!",hey,HI HI HI HI HI HI EN HI HI
+2430,"Hey Ram, bhai ke saath shopping karna bahut mushkil hai.",hey,HI NAME HI HI HI EN HI HI HI HI
+2431,"Hey Prabhu, khana order kiye do ghante ho gaye.",hey,HI HI HI EN HI HI HI HI HI
+2432,"Hey Bhagwan, office ke baad phir se kaam aa gaya.",hey,HI HI EN HI HI HI HI HI HI HI
+2433,"Hey Ram, dost ke saath shopping mein saare paise khatam ho gaye.",hey,HI NAME HI HI HI EN HI HI HI HI HI HI
+2434,"Hey Bhagwan, yeh payments ka kaam samajh nahi aa raha.",hey,HI HI HI EN HI HI HI HI HI HI
+2435,"Hey Ishwar, is travel plan ko safal banana.",hey,HI HI HI EN EN HI HI HI
+2436,"Hey Ram, laptop kholke dekha par kuch samajh nahi aaya.",hey,HI NAME EN HI HI HI HI HI HI HI
+2437,"Hey Prabhu, meri family ko khush rakhna.",hey,HI HI HI EN HI HI HI
+2438,"Hey Bhagwan, account ka status dekhkar dil baith gaya.",hey,HI HI EN HI EN HI HI HI HI
+2439,"Hey Ram, ghar mein sirf aloo aur bhindi bachi hai.",hey,HI NAME HI HI HI HI HI HI HI HI
+2440,"Hey Bhagwan, bhai shopping par phir chala gaya.",hey,HI HI HI EN HI HI HI HI
+2441,"Hey Ishwar, maa ki nayi recipe achhi ban jaaye.",hey,HI HI HI HI HI EN HI HI HI
+2442,"Hey Ram, aaj office mein itna kaam hai.",hey,HI NAME HI EN HI HI HI HI
+2443,"Hey Bhagwan, hotel ki booking bhi nahi hui.",hey,HI HI EN HI EN HI HI HI
+2444,"Hey Prabhu, charger bhi kho gaya.",hey,HI HI EN HI HI HI
+2445,"Hey Ram, Ramesh ne payment kiya hi nahi.",hey,HI NAME NAME HI EN HI HI HI
+2446,"Hey Bhagwan, Ramesh ki family theek ho.",hey,HI HI NAME HI EN HI HI
+2447,"Hey Ram, Sabiha ka mobile phir kharab ho gaya.",hey,HI NAME NAME HI EN HI HI HI HI
+2448,"Hey Ishwar, payment ID sahi ho.",hey,HI HI EN EN HI HI
+2449,"Hey, maine payment kar diya hai, confirm karo.",hey,EN HI EN HI HI HI EN HI
+2450,"Hey, is restaurant ka khana bahut achha hai, zaroor try karo.",hey,EN EN EN HI HI HI HI HI HI EN HI
+2451,"Hey, travel ki planning karte hue budget bhi socho.",hey,EN EN HI EN HI HI EN HI HI
+2452,"Hey, aapka mobile recharge ho gaya hai.",hey,EN HI EN EN HI HI HI
+2453,"Hey, main bus ticket book kar raha hoon, tumhare liye bhi karun?",hey,EN HI EN EN EN HI HI HI HI HI HI HI
+2454,"Hey, mummy ne khana bana diya hai, aa jao.",hey,EN HI HI HI HI HI HI HI HI
+2455,"Hey, aapne payments kaise bheje?",hey,EN HI EN HI HI
+2456,"Hey, apna travel plan confirm kar lo.",hey,EN HI EN EN EN HI HI
+2457,"Hey, shopping list mein kuch aur items add karne hain?",hey,EN EN EN HI HI HI EN EN HI HI
+2458,"Hey, kya is site par order karna safe hai?",hey,EN HI HI EN HI EN HI EN HI
+2459,"Hey, kal office aa rahe ho kya?",hey,EN HI EN HI HI HI HI
+2460,"Hey bhaiya, mere laptop ki screen par kaala daag aa gaya hai.",hey,EN HI HI EN HI EN HI HI HI HI HI HI
+2461,"Hey, yeh restaurant bahut badhiya hai, try karna.",hey,EN HI EN HI HI HI EN HI
+2462,"Hey, maine online order kar diya, ab kya karun?",hey,EN HI EN EN HI HI HI HI HI
+2463,"Hey, yeh naya app download karne ki zaroorat nahi hai.",hey,EN HI HI EN EN HI HI HI HI HI
+2464,"Hey, kal mere bhai ki shaadi hai, tumhe aana hai.",hey,EN HI HI HI HI HI HI HI HI HI
+2465,"Hey, office aate waqt traffic kaise handle karte ho?",hey,EN EN HI HI EN HI EN HI HI
+2466,"Hey, office se ghar jaane mein kitna time baaki hai?",hey,EN EN HI HI HI HI HI EN HI HI
+2467,"Hey, yeh hotel kaise milega? Kya online booking ho sakti hai?",hey,EN HI EN HI HI HI EN EN HI HI HI
+2468,"Hey, didi bhatije ke liye birthday present le rahi hain, tumne kya plan kiya?",hey,EN HI HI HI HI EN EN HI HI HI HI HI EN HI
+2469,"Hey, aaj office mein meeting hai, main jaldi aaunga.",hey,EN HI EN HI EN HI HI HI HI
+2470,"Hey, papa ke liye gift ke kuch ideas do.",hey,EN HI HI HI EN HI HI EN HI
+2471,"Hey, bank account mein kitna balance hai?",hey,EN EN EN HI HI EN HI
+2472,"Hey, maine bill pay kar diya, tumhe bhi karna hai kya?",hey,EN HI EN EN HI HI HI HI HI HI HI
+2473,"Hey, aao mere saath coffee peete hain.",hey,EN HI HI HI EN HI HI

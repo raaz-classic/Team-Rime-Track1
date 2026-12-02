@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+238,Office ke kaam ke liye mere laptop ka sabse bada gun uski fast speed hai.,gun,EN HI HI HI HI HI EN HI HI HI HI HI EN EN HI
+239,Credit card ka sabse bada gun yeh hai ki bus ticket turant book ho jaata hai.,gun,EN EN HI HI HI HI HI HI HI EN EN HI EN HI HI HI
+240,Is restaurant ke khane ka sabse bada gun uska swaad hai.,gun,HI EN HI HI HI HI HI HI HI HI HI
+241,Mere papa ka sabse achha gun unki imaandaari hai.,gun,HI HI HI HI HI HI HI HI HI
+242,Is bag ka design aur iske gun dono kamaal ke hain.,gun,HI EN HI EN HI HI HI HI HI HI HI
+243,"Kanjoosi ka bhi ek gun hai, lekin har cheez mein kanjoosi achhi nahi hoti.",gun,HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+244,Maine office mein naye payment software ke saare gun sabko dikhaye.,gun,HI EN HI HI EN EN HI HI HI HI HI
+245,Mere dost ka sabse bada gun yeh hai ki woh har kaam time par karta hai.,gun,HI HI HI HI HI HI HI HI HI HI HI HI EN HI HI HI
+246,Is laptop ka ek bada gun yeh hai ki main ise khud upgrade kar sakta hoon.,gun,HI EN HI HI HI HI HI HI HI HI HI HI EN HI HI HI
+247,Aaj maine ek naya mobile khareeda jismein bahut saare achhe gun hain.,gun,HI HI HI HI EN HI HI HI HI HI HI HI
+248,Bhai ki software company apne products ke gun badhane par kaam kar rahi hai.,gun,HI HI EN EN HI EN HI HI HI HI HI HI HI HI
+249,Main apni nayi car ke gun test karne ke liye office tak drive karke gaya.,gun,HI HI HI EN HI HI EN HI HI HI EN HI EN HI HI
+250,Diwali ki shopping mein humne har cheez ke gun dekhkar hi kharida.,gun,NAME HI EN HI HI HI HI HI HI HI HI HI
+251,Main ek naya restaurant kholunga jahan khane ka gun sabse zaroori hoga.,gun,HI HI HI EN HI HI HI HI HI HI HI HI
+252,Is app ke interface ka gun yeh hai ki yeh baaki apps se bilkul alag hai.,gun,HI EN HI EN HI HI HI HI HI HI HI EN HI HI HI HI
+253,"Travel agent ne bus ke saare gun bataye, aur ticket ka price bhi theek tha.",gun,EN EN HI EN HI HI HI HI HI EN HI EN HI HI HI
+254,Aaj office mein boss ne mere kaam ke gun aur kamiyon par baat ki.,gun,HI EN HI EN HI HI HI HI HI HI HI HI HI HI
+255,Yeh travel agent humari budget aur requirements ke hisaab se har package ke gun samjhata hai.,gun,HI EN EN HI EN HI EN HI HI HI HI EN HI HI HI HI
+256,Mere bhai ka restaurant apne khane ke gun ki wajah se bahut mashhoor hai.,gun,HI HI HI EN HI HI HI HI HI HI HI HI HI HI
+257,Meri maa ki cooking ke gun sab log gaate hain.,gun,HI HI HI EN HI HI HI HI HI HI
+258,Is laptop ke gun aur kamiyan jaanne ke liye service center se contact karein.,gun,HI EN HI HI HI HI HI HI HI EN EN HI EN HI
+259,"Is shopping mall mein jo bhi cheezein hain, unke gun bhi alag-alag hain.",gun,HI EN EN HI HI HI HI HI HI HI HI HI HI
+260,Mere mobile ke camera ka sabse bada gun hai ki photos bahut saaf aati hain.,gun,HI EN HI EN HI HI HI HI HI HI EN HI HI HI HI
+261,Mere ghar ke raaste ka ek gun yeh hai ki wahan traffic kam hota hai.,gun,HI HI HI HI HI HI HI HI HI HI HI EN HI HI HI
+262,Online transaction ka sabse bada gun yeh hai ki paise turant pahunch jaate hain.,gun,EN EN HI HI HI HI HI HI HI HI HI HI HI HI
+263,Online shopping karte waqt maine ek toy gun khareedi.,gun,EN EN HI HI HI HI EN EN HI
+264,Office mein security guard gun ke saath aate hain.,gun,EN HI EN EN EN HI HI HI HI
+265,Airport par gun le jaana bilkul mana hai.,gun,EN HI EN HI HI HI HI HI
+266,Travel karte waqt police ne suitcase mein gun dhoondhne ke liye check kiya.,gun,EN HI HI EN HI EN HI EN HI HI HI EN HI
+267,"Bhai ke birthday ke liye maine jo water gun khareedni thi, woh main bhool gayi.",gun,HI HI EN HI HI HI HI EN EN HI HI HI HI HI HI
+268,Office ki security ke liye guard ek gun lekar aaya tha.,gun,EN HI EN HI HI EN HI EN HI HI HI
+269,Travel karne waale log gun ko flight mein nahi le ja sakte.,gun,EN HI HI HI EN HI EN HI HI HI HI HI
+270,Mere dada ji ek purani gun rakhte the.,gun,HI HI HI HI HI EN HI HI
+271,Yeh glue gun kaise use karte hain? Please tech support ko bulao.,gun,HI EN EN HI EN HI HI EN EN EN HI HI
+272,Police wale ke paas gun hona zaroori hai.,gun,EN HI HI HI EN HI HI HI
+273,Maine bachchon ke liye ek chhoti si toy gun bhi kharidi.,gun,HI HI HI HI HI HI HI EN EN HI HI
+274,Meri wife ne office ke liye ek security gun purchase ki.,gun,HI EN HI EN HI HI HI EN EN EN HI
+275,Kisi ne bank mein gun dikhakar paise loot liye.,gun,HI HI EN HI EN HI HI HI HI
+276,Chor ne payment ke time cashier ko gun dikhayi.,gun,HI HI EN HI EN EN HI EN HI
+277,Meri behen ne humein Holi ke liye ek pichkari gun de di.,gun,HI HI HI HI NAME HI HI HI HI EN HI HI
+278,Train mein humare saath ek police wala gun lekar baitha tha.,gun,EN HI HI HI HI EN HI EN HI HI HI
+279,Woh sabko dhokha deta hai ki uske paas gun hai.,gun,HI HI HI HI HI HI HI HI EN HI
+280,Restaurant mein ek aadmi ke paas gun dekhkar sab darr gaye.,gun,EN HI HI HI HI HI EN HI HI HI HI
+281,Mechanic ne phone ki battery kholne ke liye heat gun use ki.,gun,EN HI EN HI EN HI HI HI EN EN EN HI
+282,Chor gun lekar dukaan lootne aaya tha.,gun,HI EN HI HI HI HI HI
+283,"Airport par security ne bag mein gun check ki, phir payment counter par bheja.",gun,EN HI EN HI EN HI EN EN HI HI EN EN HI HI
+284,Office mein kisi ke paas gun dekhkar main darr gaya aur chhutti le li.,gun,EN HI HI HI HI EN HI HI HI HI HI HI HI HI
+285,Train mein bina gun ke guard ko dekhkar log thode pareshaan the.,gun,EN HI HI EN HI EN HI HI HI HI HI HI
+286,Pizza khane ke baad mere paas Holi ke liye water gun ka ek idea aaya.,gun,EN HI HI HI HI HI NAME HI HI EN EN HI HI EN HI
+287,Mera bhai kabhi gun ke saath bahar nahi jaata.,gun,HI HI HI EN HI HI HI HI HI
+288,"Billing ka payment kaise karte hain, yeh mujhe abhi hi samajh aaya.",hi,EN HI EN HI HI HI HI HI HI HI HI HI
+289,Office mein yeh kaam wahan se hi hota hai.,hi,EN HI HI HI HI HI HI HI HI
+290,Mumbai jaana hai toh flight booking hi kar lo.,hi,NAME HI HI HI EN EN HI HI HI
+291,Mera bhai bilkul waisa hi bana jaisa hum chahte the.,hi,HI HI HI HI HI HI HI HI HI HI
+292,Shop jaane se pehle hi order confirm kar lena.,hi,EN HI HI HI HI EN EN HI HI
+293,Yeh kaam phone se hi ho sakta hai.,hi,HI HI EN HI HI HI HI HI
+294,Tech support ke liye isi number par hi call karein.,hi,EN EN HI HI HI EN HI HI EN HI
+295,Bachpan mein hum wahan jaate hi rehte the.,hi,HI HI HI HI HI HI HI HI
+296,Yeh parcel wahan se hi bhejo.,hi,HI EN HI HI HI HI
+297,Maine abhi hi 1000 rupees bheje hain; kya payment confirm hua?,hi,HI HI HI HI EN HI HI HI EN EN HI
+298,Office hours khatam hote hi bahar jaana zaroori hai.,hi,EN EN HI HI HI HI HI HI HI
+299,"Yahan se Mumbai jaana hai, isliye maine train ki ticket hi book karwa di.",hi,HI HI NAME HI HI HI HI EN HI EN HI EN HI HI
+300,"Thoda sa hi chicken le aao, aaj zyada log nahi aaye hain.",hi,HI HI HI EN HI HI HI HI HI HI HI HI
+301,Main bhai ke saath game khelne ke liye hi video call kar raha hoon.,hi,HI HI HI HI EN HI HI HI HI EN EN HI HI HI
+302,Ghar ke sab logon se milne ka plan maine hi banaya.,hi,HI HI HI HI HI HI HI EN HI HI HI
+303,Online shopping ke liye main wallet se hi payment kar raha hoon.,hi,EN EN HI HI HI EN HI HI EN HI HI HI
+304,"Chalo, main hi jaakar khareed laata hoon.",hi,HI HI HI HI HI HI HI
+305,App ke support ke liye isi number par hi call karein.,hi,EN HI EN HI HI HI EN HI HI EN HI
+306,"Bhai, tum saath hi chalo aur bachchon ko khelne bhejo.",hi,HI HI HI HI HI HI HI HI HI HI
+307,"Payment ka kaam aaj hi hoga, toh ek baar check kar lo.",hi,EN HI HI HI HI HI HI HI HI EN HI HI
+308,"Office waalon ne kaha ki pehle login hi karna hai, par hum samjhe nahi.",hi,EN HI HI HI HI HI EN HI HI HI HI HI HI HI
+309,Travel karte time hi mujhe samajh aaya ki GPS off hai.,hi,EN HI EN HI HI HI HI HI EN EN HI
+310,Food order kiya hi tha ki humne use cancel kar diya.,hi,EN EN HI HI HI HI HI EN EN HI HI
+311,"Maa ne kaha ki unka number yahan hi likha hai, toh usi par call karna.",hi,HI HI HI HI HI EN HI HI HI HI HI HI HI EN HI
+312,Shopping karne ke liye hum market hi gaye the.,hi,EN HI HI HI HI EN HI HI HI
+313,"Hi, humne bus ke tickets book karwa liye hain aur family ke saath ghar ja rahe hain.",hi,EN HI EN HI EN EN HI HI HI HI EN HI HI HI HI HI HI
+314,"Hi, maine aaj ek naya phone liya aur tech support se bhi baat ki.",hi,EN HI HI HI HI EN HI HI EN EN HI HI HI HI
+315,"Hi everyone, dosti ki party ke liye maine special dishes banayi hain.",hi,EN EN HI HI EN HI HI HI EN EN HI HI
+316,"Hi sir, office mein aaj kuch clients se important meeting hai.",hi,EN EN EN HI HI HI EN HI EN EN HI
+317,"Hi, mere paise aaj bhi office se nahi aaye.",hi,EN HI HI HI HI EN HI HI HI
+318,"Hi yaar, maine bus ticket book kiya par confirmation message nahi aaya.",hi,EN HI HI EN EN EN HI HI EN EN HI HI
+319,"Hi, main phone par baat kar raha hoon aur battery khatam ho rahi hai.",hi,EN HI EN HI HI HI HI HI HI EN HI HI HI HI
+320,"Hi, main shopping kar rahi thi tabhi discount ka message aaya.",hi,EN HI EN HI HI HI HI EN HI EN HI
+321,"Hi, aaj office mein boss ne mujhe daant diya.",hi,EN HI EN HI EN HI HI HI HI
+322,"Hi, main travel kar rahi hoon aur mera ticket confirm ho gaya.",hi,EN HI EN HI HI HI HI HI EN EN HI HI
+323,"Hi, bank se payment karte waqt mujhe ek alert message aaya.",hi,EN EN HI EN HI HI HI HI EN EN HI
+324,"Hi, main shopping mall mein ghoom raha tha tabhi tumhara call aaya.",hi,EN HI EN EN HI HI HI HI HI HI EN HI
+325,"Hi, tech support ke saath bahut struggle ke baad call connect ho gaya.",hi,EN EN EN HI HI HI EN HI HI EN EN HI HI
+326,"Hi, main office ja raha hoon; aap theek ho na?",hi,EN HI EN HI HI HI HI HI HI HI
+327,"Hi, aapka order confirm ho gaya hai aur message jald aayega.",hi,EN HI EN EN HI HI HI HI EN HI HI
+328,"Hi, meri behen ne ek naya app install kiya hai; main use check kar raha hoon.",hi,EN HI HI HI HI HI EN EN HI HI HI EN EN HI HI HI
+329,"Hi, mere dost ne ek naya restaurant khola hai; tum bhi aao.",hi,EN HI HI HI HI HI EN HI HI HI HI HI
+330,"Hi, aapne mere liye jo gift liya hai, uske liye thank you.",hi,EN HI HI HI HI EN HI HI HI HI EN EN
+331,"Hi, kya aapne meri payments ka schedule change kar diya?",hi,EN HI HI HI EN HI EN EN HI HI
+332,"Hi, kya aap kal office mein hoge ya weekend ki planning karenge?",hi,EN HI HI HI EN HI HI HI EN HI EN HI
+333,"Hi, main travel booking kar raha hoon; sabse economical option kaunsa hai?",hi,EN HI EN EN HI HI HI HI EN EN HI HI
+334,"Hi, yeh naya restaurant achha hai; sab log ise recommend karte hain.",hi,EN HI HI EN HI HI HI HI HI EN HI HI
+335,"Hi, aaj family ki planning karni hai, isliye thoda kharcha hoga.",hi,EN HI EN HI EN HI HI HI HI HI HI
+336,"Hi friends, aaj shopping ka din hai aur bahut items par discount hai.",hi,EN EN HI EN HI HI HI HI HI EN HI EN HI
+337,"Hi, mere computer mein kaam nahi ho raha; kya tech support check karega?",hi,EN HI EN HI HI HI HI HI HI EN EN EN HI
+338,Hum ne aapko payment details bhej di hain.,hum,HI HI HI EN EN HI HI HI
+339,Office ke kaam ke alawa hum ko aur bhi kaam karne hote hain.,hum,EN HI HI HI HI HI HI HI HI HI HI HI HI
+340,Hum ne train ticket book kar li hai.,hum,HI HI EN EN EN HI HI HI
+341,Hum khana khane se pehle shopping karenge.,hum,HI HI HI HI HI EN HI
+342,Bhaiya ne hum ko bahut help ki.,hum,HI HI HI HI HI EN HI
+343,Hum ne mummy se baat kar li hai.,hum,HI HI HI HI HI HI HI HI
+344,"Chalo, hum ek baar yahan chalte hain.",hum,HI HI HI HI HI HI HI
+345,Hum ko laptop ki problem solve karni hai.,hum,HI HI EN HI EN EN HI HI
+346,Hum ne yeh saare items bina discount ke khareede.,hum,HI HI HI HI EN HI EN HI HI
+347,Aaj hum ne thodi exercise ki hai.,hum,HI HI HI HI EN HI HI
+348,Hum office se jaldi payment bhej rahe the.,hum,HI EN HI HI EN HI HI HI
+349,"Hum pehle train se travel karte the, lekin ab flights prefer karte hain.",hum,HI HI EN HI EN HI HI HI HI EN EN HI HI
+350,Hum log bade family events mein pizza order karte hain.,hum,HI HI HI EN EN HI EN EN HI HI
+351,Hum laptop ko tech support se connect kar rahe the.,hum,HI EN HI EN EN HI EN HI HI HI
+352,Hum kal office mein kaam karenge.,hum,HI HI EN HI HI HI
+353,Hum is payment app ko roz use karte hain.,hum,HI HI EN EN HI HI EN HI HI
+354,Hum travel tickets book karwa rahe hain.,hum,HI EN EN EN HI HI HI
+355,Aaj hum din bhar restaurant mein food order karte rahe.,hum,HI HI HI HI EN HI EN EN HI HI
+356,Woh hum se poochte hain ki aapke bachchon ko kya chahiye.,hum,HI HI HI HI HI HI HI HI HI HI HI
+357,Hum yeh shopping kaise karein?,hum,HI HI EN HI HI
+358,Hum tech support ko phone karke madad maangenge.,hum,HI EN EN HI EN HI HI HI
+359,"Hum sab ka plan pakka hai, aapka kya plan hai?",hum,HI HI HI EN HI HI HI HI EN HI
+360,Hum aapki payment details update kar dete hain.,hum,HI HI EN EN EN HI HI HI
+361,Hum ne bhi kuch naye software install kiye hain.,hum,HI HI HI HI HI EN EN HI HI
+362,Tech support ke liye hum ab online form bhar rahe hain.,hum,EN EN HI HI HI HI EN EN HI HI HI
+363,Office mein kuch log kaam karte waqt gaana hum karte hain.,hum,EN HI HI HI HI HI HI HI EN HI HI
+364,Payment karne ke baad woh khushi se ek tune hum kar raha tha.,hum,EN HI HI HI HI HI HI HI EN EN HI HI HI
+365,Phone off hone ke baad bhi uska fridge zor se hum kar raha hai.,hum,EN EN HI HI HI HI HI EN HI HI EN HI HI HI
+366,Travel karte waqt kya tum bhi gaane hum karte ho?,hum,EN HI HI HI HI HI HI EN HI HI
+367,Restaurant mein khana khate waqt woh dheere se gaana hum karne laga.,hum,EN HI HI HI HI HI HI HI HI EN HI HI
+368,"Bhai ek purana gaana hum kar raha hai, main bhi saath gaunga.",hum,HI HI HI HI EN HI HI HI HI HI HI HI
+369,Sab log birthday song hum karne lage.,hum,HI HI EN EN EN HI HI
+370,"Pehle tune hum karo, phir lyrics yaad aa jayenge.",hum,HI EN EN HI HI EN HI HI HI
+371,Parivar ke saath baithkar sab log ek purani lori hum karte hain.,hum,HI HI HI HI HI HI HI HI HI EN HI HI
+372,"Shopping centre mein koi tune hum kar raha hai, kya tumhe pata hai kaunsa gaana hai?",hum,EN EN HI HI EN EN HI HI HI HI HI HI HI HI HI HI
+373,Office ke andar AC lagataar hum karta rehta hai.,hum,EN HI HI EN HI EN HI HI HI
+374,Food order karte waqt woh ek jingle hum kar raha tha.,hum,EN EN HI HI HI HI EN EN HI HI HI
+375,Aaj family ke saath dinner karte waqt papa purane gaane hum kar rahe the.,hum,HI EN HI HI EN HI HI HI HI HI EN HI HI HI
+376,"Mere kaanon mein baar-baar ek tune hum kar rahi hai, isliye shopping mein dhyan nahi lag raha.",hum,HI HI HI HI HI EN EN HI HI HI HI EN HI HI HI HI HI
+377,"Mera mobile ajeeb tarah se hum kar raha hai, isliye tech support chahiye.",hum,HI EN HI HI HI EN HI HI HI HI EN EN HI
+378,"Laptop ka fan zor se hum kar raha hai, isliye software upgrade kar lo.",hum,EN HI EN HI HI EN HI HI HI HI EN EN HI HI
+379,Phone ki battery garam hokar hum kar rahi hai aur phone chal nahi raha.,hum,EN HI EN HI HI EN HI HI HI HI EN HI HI HI
+380,"Office mein server zor se hum kar raha tha, isliye humein software fix karna pada.",hum,EN HI EN HI HI EN HI HI HI HI HI EN EN HI HI
+381,"Mere phone mein jab bhi calls aate hain, speaker hum karne lagta hai.",hum,HI EN HI HI HI EN HI HI EN EN HI HI HI
+382,Payment check karte waqt mera laptop ajeeb tarah se hum kar raha tha.,hum,EN EN HI HI HI EN HI HI HI EN HI HI HI
+383,Mera laptop hum karta hai jab main videos dekhta hoon.,hum,HI EN EN HI HI HI HI EN HI HI
+384,Fridge ka door kholte hi woh zor se hum karne lagta tha.,hum,EN HI EN HI HI HI HI HI EN HI HI HI
+385,"Jab main pehli baar car chala rahi thi, engine hum kar raha tha.",hum,HI HI HI HI EN HI HI HI EN EN HI HI HI
+386,Online shopping karte waqt main ek gaana hum kar raha tha.,hum,EN EN HI HI HI HI HI EN HI HI HI
+387,Music sunte waqt mere speakers hum kar rahe the.,hum,EN HI HI HI EN EN HI HI HI
+388,Mujhe in logon se baat nahi karni chahiye.,in,HI HI HI HI HI HI HI HI
+389,Kya main in logon ka payment bhi bhej doon?,in,HI HI HI HI HI EN HI HI HI
+390,Yeh sab in logon ke liye hua tha.,in,HI HI HI HI HI HI HI HI
+391,"Jab mera bhai in logon ke saath kaam kar raha tha, tab sab theek tha.",in,HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+392,"Ek baar in sab cheezon ko check kar lo, phir aage badho.",in,HI HI HI HI HI HI EN HI HI HI HI HI
+393,Mere phone ke in sab apps mein kuch issue hai.,in,HI EN HI HI HI EN HI HI EN HI
+394,Humne in sab restaurants se khana order kiya hai.,in,HI HI HI EN HI HI EN HI HI
+395,Aaj in sab se zyada kaam mere paas hai.,in,HI HI HI HI HI HI HI HI HI
+396,Mera order in sab ke baad aa raha hai.,in,HI EN HI HI HI HI HI HI HI
+397,Maine in do dinon mein credit card se saari payments kar di.,in,HI HI HI HI HI EN EN HI HI EN HI HI
+398,Mere friend ne ticket book kiya hai; humein in tees minute mein pahunchna hoga.,in,HI EN HI EN EN HI HI HI HI HI EN HI HI HI
+399,Meri family in logon ke saath shopping karne mall ja rahi hai.,in,HI EN HI HI HI HI EN HI EN HI HI HI
+400,Tech support waale ne bataya ki in logon ka phone pick karne ka time raat ko hai.,in,EN EN HI HI HI HI HI HI HI EN EN HI HI EN HI HI HI
+401,Mera brother in aane waale saalon mein ek naya restaurant kholega.,in,HI EN HI HI HI HI HI HI HI EN HI
+402,In paison se meri baaki payment ho jayegi.,in,HI HI HI HI HI EN HI HI
+403,"Main aur mere dost Delhi ja rahe the, lekin in logon ka travel plan pakka nahi tha.",in,HI HI HI HI NAME HI HI HI HI HI HI HI EN EN HI HI HI
+404,"In mein se jo bhi khana achha lage, woh khila do.",in,HI HI HI HI HI HI HI HI HI HI HI
+405,Mere bhai in dinon bahut kaam kar rahe hain.,in,HI HI HI HI HI HI HI HI HI
+406,Mere mobile mein kaunsa app hai jo in mein se kabhi bhi use ho sake?,in,HI EN HI HI EN HI HI HI HI HI HI HI EN HI HI
+407,Is company ke products mein se in mein se kuch bahut achhe hain.,in,HI EN HI EN HI HI HI HI HI HI HI HI HI
+408,Meri shopping list ki saari cheezein in dukaanon se aati hain.,in,HI EN EN HI HI HI HI HI HI HI HI
+409,In sab kaamon mein kaafi time nikal gaya.,in,HI HI HI HI HI EN HI HI
+410,Tech support team ne in sab se baat karke meri problem solve ki.,in,EN EN EN HI HI HI HI HI HI HI EN EN HI
+411,In payments aur baaki kaam mein mujhe kaafi waqt lag raha hai.,in,HI EN HI HI HI HI HI HI HI HI HI HI
+412,Office mein kuch log kehte hain ki in kaamon ko karte hue bahut stress hota hai.,in,EN HI HI HI HI HI HI HI HI HI HI HI HI EN HI HI
+413,"Aapka card kisi bhi bank mein accept hoga, aur payment in seconds process ho jayega.",in,HI EN HI HI EN HI EN HI HI EN EN EN EN HI HI
+414,"Booking jaldi karo, tabhi aapko best rates in summer milenge.",in,EN HI HI HI HI EN EN EN EN HI
+415,"Kisi bhi restaurant mein khana order karo, delivery in thirty minutes ho jayegi.",in,HI HI EN HI HI EN HI EN EN EN EN HI HI
+416,Aapka mobile device fast charging se in one hour full charge ho jayega.,in,HI EN EN EN EN HI EN EN EN EN EN HI HI
+417,Aapki shopping list ready hai; sab kuch in stock hai.,in,HI EN EN EN HI HI HI EN EN HI
+418,Kisi bhi tech issue ke liye aap support team se in person mil sakte hain.,in,HI HI EN EN HI HI HI EN EN HI EN EN HI HI HI
+419,Aapka travel ticket booking ke baad in minutes confirm ho jayega.,in,HI EN EN EN HI HI EN EN EN HI HI
+420,Payment ke liye card number in capital letters bharna hai.,in,EN HI HI EN EN EN EN EN HI HI
+421,Ticket confirm karne ke liye documents in PDF format upload karne hain.,in,EN EN HI HI HI EN EN EN EN EN HI HI
+422,"Mujhe pizza lekar aana hai, main in five minutes office pahunch jaunga.",in,HI EN HI HI HI HI EN EN EN EN HI HI
+423,"Mera bhai abhi in Delhi hai, kal ghar aayega.",in,HI HI HI EN NAME HI HI HI HI
+424,Computer restart karne ke liye power button dabao aur use in safe mode chalao.,in,EN EN HI HI HI EN EN HI HI EN EN EN EN HI
+425,Ek baar website par check kar lo ki product in stock hai ya nahi.,in,HI HI EN HI EN HI HI HI EN EN EN HI HI HI
+426,"Mera friend weekends par mall mein shopping karta hai, woh shopping mein bahut in hai.",in,HI EN EN HI EN HI EN HI HI HI EN HI HI EN HI
+427,"Payment karke aao, boss in office hain aur tumhara wait kar rahe hain.",in,EN HI HI EN EN EN HI HI HI EN HI HI HI
+428,Main Delhi se Mumbai ja raha hoon; flight ka confirmation in app check karna hai.,in,HI NAME HI NAME HI HI HI EN HI EN EN EN EN HI HI
+429,"Meeting ke baare mein baat karo, sab log in office hain.",in,EN HI HI HI HI HI HI HI EN EN HI
+430,"Pizza order kar diya hai, bill in few minutes aa jayega.",in,EN EN HI HI HI EN EN EN EN HI HI
+431,"Didi aur Bhaiya, jaldi aao, hum in ten minutes nikal rahe hain.",in,HI HI HI HI HI HI EN EN EN HI HI HI
+432,"Main phir se try kar raha hoon, problem in an hour solve ho jayegi.",in,HI HI HI EN HI HI HI EN EN EN EN EN HI HI
+433,Mujhe shopping mall mein bahut achha product in discount mila.,in,HI EN EN HI HI HI EN EN EN HI
+434,"Computer mein virus aa gaya hai, so please help me in this matter.",in,EN HI EN HI HI HI HI EN EN EN EN EN EN
+435,Mujhe ghar ki saari payments in time karni hain.,in,HI HI HI HI EN EN EN HI HI
+436,Main bus ticket book kar raha hoon aur in time aa jaunga.,in,HI EN EN EN HI HI HI HI EN EN HI HI
+437,Mujhe yeh naya phone in time mil jaana chahiye.,in,HI HI HI EN EN EN HI HI HI
+438,Meri bill payment ki last date is mahine ki paanch tareekh hai.,is,HI EN EN HI EN EN HI HI HI HI HI HI
+439,Is din khane mein bhature aur aloo ka bharta banaya hai.,is,HI HI HI HI HI HI HI HI HI HI HI
+440,Humara naya family member is hafte ghar aaya hai.,is,HI HI EN EN HI HI HI HI HI
+441,Meri shopping list mein is baar kuch aur cheezein add karni hain.,is,HI EN EN HI HI HI HI HI HI EN HI HI
+442,Is problem ko solve karne ke liye tech support se connect karna hai.,is,HI EN HI EN HI HI HI EN EN HI EN HI HI
+443,Travel agent ne is trip ka poora schedule bhej diya hai.,is,EN EN HI HI EN HI HI EN HI HI HI
+444,Is restaurant ka menu card update karna hai.,is,HI EN HI EN EN EN HI HI
+445,Is package ka status track karke delivery ka time check karna hai.,is,HI EN HI EN EN HI EN HI EN EN HI HI
+446,Is kaam ka payment bill aaj bheja gaya.,is,HI HI HI EN EN HI HI HI
+447,Is travel ke liye passport bhi zaroori hai.,is,HI EN HI HI EN HI HI HI
+448,"Pizza ke baad ice cream bhi order karo, is se khana aur achha lagega.",is,EN HI HI EN EN HI EN HI HI HI HI HI HI HI
+449,Is jagah shopping par itne discount milte hain jo kahin aur nahi milte.,is,HI HI EN HI HI EN HI HI HI HI HI HI HI
+450,Is baat ko samajhne ke liye tech support ko phir se call karna padta hai.,is,HI HI HI HI HI HI EN EN HI HI HI EN HI HI HI
+451,"Mera laptop kharab hai, is laptop ko ek baar ghar le jaakar dekh lo.",is,HI EN HI HI HI EN HI HI HI HI HI HI HI HI
+452,"Is baar sab kuch ban gaya hai, ab chalo.",is,HI HI HI HI HI HI HI HI HI
+453,Is waqt aaj ke liye koi aur plan nahi hai.,is,HI HI HI HI HI HI HI EN HI HI
+454,"Main kisi aur payment method ko use karna chahunga, is baat mein koi issue nahi hai.",is,HI HI HI EN EN HI EN HI HI HI HI HI HI EN HI HI
+455,Office mein is baat par aapki meeting hogi.,is,EN HI HI HI HI HI EN HI
+456,Is shehar mein ghoomne ke liye kya kuch hai?,is,HI HI HI HI HI HI HI HI HI
+457,Is ghar mein bhi kisi aur ki tarah meri apni family hai.,is,HI HI HI HI HI HI HI HI HI HI EN HI
+458,"Apni shopping is market mein karo, yahan sab cheezein achhi hain.",is,HI EN HI EN HI HI HI HI HI HI HI
+459,Tech support ka yeh number is problem ka solution dega.,is,EN EN HI HI EN HI EN HI EN HI
+460,Aapka order is waqt delivery mein hai.,is,HI EN HI HI EN HI HI
+461,Main is computer se kuch documents print kar raha hoon.,is,HI HI EN HI HI EN EN HI HI HI
+462,Aapko is task par kaam karna chahiye tha.,is,HI HI EN HI HI HI HI HI
+463,"Mera payment ho gaya, the process is quite fast.",is,HI EN HI HI EN EN EN EN EN
+464,"Train is late as usual, yaar.",is,EN EN EN EN EN HI
+465,"Bhai ka mobile is broken, naya lena padega.",is,HI HI EN EN EN HI HI HI
+466,Aapke laptop mein kaunsa error aa raha hai? What is the error code?,is,HI EN HI HI EN HI HI HI EN EN EN EN EN
+467,"Yeh gift is for you, happy birthday!",is,HI EN EN EN EN EN EN
+468,Payment app kahan se download karun? Mera wala app is not working.,is,EN EN HI HI EN HI HI HI EN EN EN EN
+469,Mera bhai is on leave next week.,is,HI HI EN EN EN EN EN
+470,"Mere laptop mein problem hai, kya support team is available?",is,HI EN HI EN HI HI EN EN EN EN
+471,Charging point kahan milega? My battery is very low.,is,EN EN HI HI EN EN EN EN EN
+472,Office mein kaam karte karte mere laptop ki battery is empty now.,is,EN HI HI HI HI HI EN HI EN EN EN EN
+473,"Meri bike rok di gayi hai, the fuel tank is empty.",is,HI EN HI HI HI HI EN EN EN EN EN
+474,"My laptop is very slow, kya aap tech support de sakte hain?",is,EN EN EN EN EN HI HI EN EN HI HI HI
+475,"Yeh laptop meri company ki property hai, it is not mine.",is,HI EN HI EN HI EN HI EN EN EN EN
+476,"Mera mobile bill pay nahi hua, the due date is today.",is,HI EN EN EN HI HI EN EN EN EN EN
+477,Office ka billing system is much better now.,is,EN HI EN EN EN EN EN EN
+478,"Travel booking confirm nahi hui, the payment is still pending.",is,EN EN EN HI HI EN EN EN EN EN
+479,"Meri bhabhi kehti hain, the wedding is next month.",is,HI HI HI HI EN EN EN EN EN
+480,"Naya app download kar lo, it is the best solution.",is,HI EN EN HI HI EN EN EN EN EN
+481,Shopping karne chaloge? The sale is on this week.,is,EN HI HI EN EN EN EN EN EN
+482,"Mere friend ka laptop repair ke liye diya hai, it is ready now.",is,HI EN HI EN EN HI HI HI HI EN EN EN EN
+483,"School ka annual event is next month, sab tayari karo.",is,EN HI EN EN EN EN EN HI HI HI
+484,Meri maa ka birthday is on Sunday.,is,HI HI HI EN EN EN EN
+485,"Jaldi aao, the office is empty right now.",is,HI HI EN EN EN EN EN EN
+486,"Holiday plan ho gaya, and my family is very happy.",is,EN EN HI HI EN EN EN EN EN EN
+487,"Payment clear ho gaya, but it is not showing in my account.",is,EN EN HI HI EN EN EN EN EN EN EN EN

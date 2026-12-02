@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+2474,Yeh payment pehle ho jayega.,ho,HI EN HI HI HI
+2475,Office mein aapki meeting ho rahi thi.,ho,EN HI HI EN HI HI HI
+2476,Agar meri flight delay ho jaaye toh tum kya karoge?,ho,HI HI EN EN HI HI HI HI HI HI
+2477,"Idhar aana tha, par main bhool gayi; tum kahan ho?",ho,HI HI HI HI HI HI HI HI HI HI
+2478,Agar aapka network kharab ho jaaye toh hum call karenge.,ho,HI HI EN HI HI HI HI HI EN HI
+2479,"Bhai, mere laptop ki battery charge ho gayi hai.",ho,HI HI EN HI EN EN HI HI HI
+2480,Umeed hai mummy ko yeh gift pasand ho.,ho,HI HI HI HI HI EN HI HI
+2481,Agar yeh jeans fit ho jaaye toh le lenge.,ho,HI HI EN EN HI HI HI HI HI
+2482,Movie ki ticket thodi expensive ho gayi hai.,ho,EN HI EN HI EN HI HI HI
+2483,Agar yeh app update ho jaaye toh better hoga.,ho,HI HI EN EN HI HI HI EN HI
+2484,Aapka payment kal ho jayega.,ho,HI EN HI HI HI
+2485,Office mein aapka kaam ho raha hai.,ho,EN HI HI HI HI HI HI
+2486,Train ko delay ho raha hai.,ho,EN HI EN HI HI HI
+2487,Aapke paas khana ho toh thoda de do.,ho,HI HI HI HI HI HI HI HI
+2488,"Aap toh mere bhai ho, phir office late kyun aaye?",ho,HI HI HI HI HI HI EN EN HI HI
+2489,Phone ka support update ho raha hai.,ho,EN HI EN EN HI HI HI
+2490,Aapke doston ki shopping ho gayi.,ho,HI HI HI EN HI HI
+2491,Yeh laptop repair ho sakta hai.,ho,HI EN EN HI HI HI
+2492,Aapke ghar mein kaam ho raha hai.,ho,HI HI HI HI HI HI HI
+2493,Aap kaise ho?,ho,HI HI HI
+2494,Aapki payment ho chuki hai.,ho,HI EN HI HI HI
+2495,Office mein baaki log kaise ho?,ho,EN HI HI HI HI HI
+2496,Train ki ticket booking ka plan ho gaya.,ho,EN HI EN EN HI EN HI HI
+2497,Aaj lunch mein kya banega? Mera favourite dish ho toh maza aa jaaye.,ho,HI EN HI HI HI HI EN EN HI HI HI HI HI
+2498,"Mummy aur Daddy, aap kahan ho?",ho,HI HI EN HI HI HI
+2499,"Santa ne kaha, ho ho ho, merry Christmas!",ho,EN HI HI EN EN EN EN EN
+2500,"Office party mein Santa bana colleague bola, ho ho ho!",ho,EN EN HI EN HI EN HI EN EN EN
+2501,Bachchon ne Santa ki tarah ho ho ho bolna seekha.,ho,HI HI EN HI HI EN EN EN HI HI
+2502,Christmas par papa ne ho ho ho bolkar sabko gifts diye.,ho,EN HI HI HI EN EN EN HI HI EN HI
+2503,Mall ke Santa ne bachchon ko dekhkar ho ho ho kaha.,ho,EN HI EN HI HI HI HI EN EN EN HI
+2504,"Jahaaz par sailor chillaya, land ho!",ho,HI HI EN HI EN EN
+2505,"Market mein Christmas sale ka ad tha, ho ho ho, fifty percent off!",ho,EN HI EN EN HI EN HI EN EN EN EN EN EN
+2506,Train mein ek aadmi Santa cap pehenkar ho ho ho bol raha tha.,ho,EN HI HI HI EN EN HI EN EN EN HI HI HI
+2507,Mere bhai ne school play mein Santa ka role kiya aur ho ho ho bola.,ho,HI HI HI EN EN HI EN HI EN HI HI EN EN EN HI
+2508,"Restaurant ke Christmas menu par likha tha, ho ho ho!",ho,EN HI EN EN HI HI HI EN EN EN
+2509,Website par Christmas banner tha jisme ho ho ho likha tha.,ho,EN HI EN EN HI HI EN EN EN HI HI
+2510,"Payment ke baad app ne Christmas message dikhaya, ho ho ho!",ho,EN HI HI EN HI EN EN HI EN EN EN
+2511,"Captain ne door se island dekha aur bola, land ho!",ho,EN HI EN HI EN HI HI HI EN EN
+2512,Restaurant mein waiter Santa bankar ho ho ho bol raha tha.,ho,EN HI EN EN HI EN EN EN HI HI HI
+2513,Bhaijaan ne Christmas par ho ho ho waali t-shirt pehni.,ho,HI HI EN HI EN EN EN HI EN HI
+2514,Bazaar mein Santa ne ho ho ho kehkar toffee baanti.,ho,HI HI EN HI EN EN EN HI EN HI
+2515,Mom ke phone ki ringtone ho ho ho waali Christmas tune hai.,ho,EN HI EN HI EN EN EN EN HI EN EN HI
+2516,Is jag mein sab kuch paison se nahi milta.,jag,HI HI HI HI HI HI HI HI HI
+2517,Is jag mein har koi stress mein jee raha hai.,jag,HI HI HI HI HI EN HI HI HI HI
+2518,Jag mein sabse badi daulat sehat hai.,jag,HI HI HI HI HI HI HI
+2519,Is jag mein maa jaisa koi nahi.,jag,HI HI HI HI HI HI HI
+2520,Bhagwan ne yeh sundar jag banaya hai.,jag,HI HI HI HI HI HI HI
+2521,Jag ki reet hai ki jo aata hai woh jaata hai.,jag,HI HI HI HI HI HI HI HI HI HI HI
+2522,Uski awaaz ka jaadu poore jag mein mashhoor hai.,jag,HI HI HI HI HI HI HI HI HI
+2523,Is jag mein koi bhi cheez hamesha nahi rehti.,jag,HI HI HI HI HI HI HI HI HI
+2524,Saare jag mein uska naam ho gaya.,jag,HI HI HI HI HI HI HI
+2525,Is jag mein ghoomne ke liye ek zindagi kam hai.,jag,HI HI HI HI HI HI HI HI HI HI
+2526,Is jag mein kisi par aankh band karke bharosa mat karo.,jag,HI HI HI HI HI HI HI HI HI HI HI
+2527,Jag mein dukh aur sukh dono aate hain.,jag,HI HI HI HI HI HI HI HI
+2528,Woh saare jag se alag soch rakhta hai.,jag,HI HI HI HI HI HI HI HI
+2529,Maa ke haath ka khana is jag mein sabse achha hai.,jag,HI HI HI HI HI HI HI HI HI HI HI
+2530,Is jag mein Bharat jaisa koi desh nahi.,jag,HI HI HI NAME HI HI HI HI
+2531,Jag mein sab apne-apne kaam mein vyast hain.,jag,HI HI HI HI HI HI HI HI
+2532,"Jag badal gaya hai, ab sab online hota hai.",jag,HI HI HI HI HI HI EN HI HI
+2533,Bachche ki muskaan is jag ki sabse pyaari cheez hai.,jag,HI HI HI HI HI HI HI HI HI HI
+2534,Is jag mein imaandaari ki keemat kam ho gayi hai.,jag,HI HI HI HI HI HI HI HI HI HI
+2535,Jag ka niyam hai ki badlaav hota rehta hai.,jag,HI HI HI HI HI HI HI HI HI
+2536,Sant kehte hain ki yeh jag ek sapna hai.,jag,HI HI HI HI HI HI HI HI HI
+2537,Jag ke saare log ek parivaar hain.,jag,HI HI HI HI HI HI HI
+2538,Is jag mein travel karna sabka sapna hota hai.,jag,HI HI HI EN HI HI HI HI HI
+2539,Kavi ne jag ki sundarta par kavita likhi.,jag,HI HI HI HI HI HI HI HI
+2540,Mere bhai ki family bhi is jag ki bheed mein kho gayi hai.,jag,HI HI HI EN HI HI HI HI HI HI HI HI HI
+2541,Table par paani ka jag rakh do.,jag,EN HI HI HI EN HI HI
+2542,"Office mein paani ka jag khaali hai, bhar do.",jag,EN HI HI HI EN HI HI HI HI
+2543,Travel ke liye maine ek chhota plastic jag pack kiya.,jag,EN HI HI HI HI HI EN EN EN HI
+2544,Yeh steel ka jag kitne ka hai?,jag,HI EN HI EN HI HI HI
+2545,"Bhai, fridge se lassi ka jag nikaal do.",jag,HI EN HI HI HI EN HI HI
+2546,Mere haath se kaanch ka jag gir kar toot gaya.,jag,HI HI HI HI HI EN HI HI HI HI
+2547,Shopping mein maine ek naya glass jag khareeda.,jag,EN HI HI HI HI EN EN HI
+2548,Office ke pantry mein do jag rakhe hain.,jag,EN HI EN HI HI EN HI HI
+2549,Is jag mein nimbu paani bana do.,jag,HI EN HI HI HI HI HI
+2550,Family dinner ke liye juice ka bada jag bana lo.,jag,EN EN HI HI EN HI HI EN HI HI
+2551,Payment karke maine online ek copper jag order kiya.,jag,EN HI HI EN HI EN EN EN HI
+2552,Meeting room mein paani ka jag aur glasses rakh do.,jag,EN EN HI HI HI EN HI EN HI HI
+2553,Travel ke baad bag kholkar dekha toh jag toot gaya tha.,jag,EN HI HI EN HI HI HI EN HI HI HI
+2554,Yeh jag dhokar rakh do.,jag,HI EN HI HI HI
+2555,Didi ne mujhe birthday par ek sundar jag gift kiya.,jag,HI HI HI EN HI HI HI EN EN HI
+2556,Restaurant mein waiter ne jag se paani diya.,jag,EN HI EN HI EN HI HI HI
+2557,Main jag mein thanda paani bhar raha hoon.,jag,HI EN HI HI HI HI HI HI
+2558,"Yahan ek jag hai, ismein doodh rakh do.",jag,HI HI EN HI HI HI HI HI
+2559,Mujhe ek chhota jag chahiye chai ke liye.,jag,HI HI HI EN HI HI HI HI
+2560,Mere computer table par paani ka jag mat rakhna.,jag,HI EN EN HI HI HI EN HI HI
+2561,Kal maine dost ko bataya ki naya jag leak ho raha hai.,jag,HI HI HI HI HI HI HI EN EN HI HI HI
+2562,Meeting room mein ek jag hai jo kisi ko nahi milta.,jag,EN EN HI HI EN HI HI HI HI HI HI
+2563,Shopping ke baad payment karte waqt maine ek jag bhi le liya.,jag,EN HI HI EN HI HI HI HI EN HI HI HI
+2564,Party se pehle saare jag saaf karwa do.,jag,EN HI HI HI EN HI HI HI
+2565,Trip se lautne par suitcase mein ek toota jag mila.,jag,EN HI HI HI EN HI HI HI EN HI
+2566,"Ma ne payment bhej diya hai, confirm kar lo.",ma,HI HI EN HI HI HI EN HI HI
+2567,Office ki ek baat ma ko bata raha hoon.,ma,EN HI HI HI HI HI HI HI HI
+2568,"Travel ka budget kitna hai, ma ko bata do.",ma,EN HI EN HI HI HI HI HI HI
+2569,Main ma ko call karna bhool gaya.,ma,HI HI HI EN HI HI HI
+2570,"Sabse achha restaurant kaunsa hai, ma ko bata do.",ma,HI HI EN HI HI HI HI HI HI
+2571,Shopping ke time ma bhi mil sakti hain.,ma,EN HI EN HI HI HI HI HI
+2572,Ma ke saath milkar party plan kar raha hoon.,ma,HI HI HI HI EN EN HI HI HI
+2573,Ma ko computer ke baare mein samjha raha hoon.,ma,HI HI EN HI HI HI HI HI HI
+2574,Ma ko pehle batao ki shopping mein kya kharidna hai.,ma,HI HI HI HI HI EN HI HI HI HI
+2575,Ma ne app update ka link bheja tha.,ma,HI HI EN EN HI EN HI HI
+2576,Ma ne mere account mein payment kar diya.,ma,HI HI HI EN HI EN HI HI
+2577,"Naya project shuru kar raha hoon, ma ko bhi batana padega.",ma,HI EN HI HI HI HI HI HI HI HI HI
+2578,Bus ticket ke liye ma se permission lekar ja rahe hain.,ma,EN EN HI HI HI HI EN HI HI HI HI
+2579,Pizza aur burger order karne se pehle ma ko batana padega.,ma,EN HI EN EN HI HI HI HI HI HI HI
+2580,"Bhai se baat karo, ma ne bhi use bataya hai.",ma,HI HI HI HI HI HI HI EN HI HI
+2581,"Market mein hoon, ma ke liye ek chhota gift le aaunga.",ma,EN HI HI HI HI HI HI HI EN HI HI
+2582,"Laptop hang ho gaya, ma ko call karna padega.",ma,EN EN HI HI HI HI EN HI HI
+2583,"Ma bhi yahan aa rahi hain, mujhse milengi.",ma,HI HI HI HI HI HI HI HI
+2584,"Doston ke saath travel karna hai, ma ko bhi batana padega.",ma,HI HI HI EN HI HI HI HI HI HI HI
+2585,"Yeh naya gaana bahut achha hai, ma ko bhi sunaunga.",ma,HI HI HI HI HI HI HI HI HI HI
+2586,Maine apni ma ko mobile gift kiya.,ma,HI HI HI HI EN EN HI
+2587,"Ma ne roti banayi hai, chalo khana kha lete hain.",ma,HI HI HI HI HI HI HI HI HI HI
+2588,"Ma, yahan se airport kaise jaate hain?",ma,HI HI HI EN HI HI HI
+2589,"Aapka order mil gaya, ma ko bhej do.",ma,HI EN HI HI HI HI HI HI
+2590,"Ma ne naya laptop liya hai, main uska setup kar dunga.",ma,HI HI HI EN HI HI HI HI EN HI HI
+2591,Maine office join karne se pehle MA complete kiya.,ma,HI EN EN HI HI HI EN EN HI
+2592,Meri behen MA English kar rahi hai.,ma,HI HI EN EN HI HI HI
+2593,MA ke admission ke liye booking confirm karni hai.,ma,EN HI EN HI HI EN EN HI HI
+2594,MA ki fees online pay karni hai.,ma,EN HI EN EN EN HI HI
+2595,Bhaiya ne Delhi University se MA kiya hai.,ma,HI HI NAME EN HI EN HI HI
+2596,MA ke baad main teaching mein jaana chahta hoon.,ma,EN HI HI HI EN HI HI HI HI
+2597,Mere dost ne MA History mein top kiya.,ma,HI HI HI EN EN HI EN HI
+2598,MA ki classes online bhi hoti hain.,ma,EN HI EN EN HI HI HI
+2599,Office mein mere boss ke paas MA ki degree hai.,ma,EN HI HI EN HI HI EN HI EN HI
+2600,Main MA ke entrance exam ki taiyari kar rahi hoon.,ma,HI EN HI EN EN HI HI HI HI HI
+2601,MA ka result kal aayega.,ma,EN HI EN HI HI
+2602,Papa chahte hain ki main MA karoon.,ma,HI HI HI HI HI EN HI
+2603,MA ke liye kaunsa college best hai?,ma,EN HI HI HI EN EN HI
+2604,MA ki degree ke saath job milna aasaan hai.,ma,EN HI EN HI HI EN HI HI HI
+2605,Bhai MA ka form bharna bhool gaya.,ma,HI EN HI EN HI HI HI
+2606,MA ka syllabus kahan milega?,ma,EN HI EN HI HI
+2607,MA ki pehli semester ki exams agle mahine hain.,ma,EN HI HI EN HI EN HI HI HI
+2608,Didi ke MA convocation ke liye special gift lena hai.,ma,HI HI EN EN HI HI EN EN HI HI
+2609,Maine MA ki fees ka payment kar diya hai.,ma,HI EN HI EN HI EN HI HI HI
+2610,Office mein kisi ne poocha ki maine MA kahan se kiya.,ma,EN HI HI HI HI HI HI EN HI HI HI
+2611,MA mein admission ke liye ticket book karke Delhi jaana hai.,ma,EN HI EN HI HI EN EN HI NAME HI HI
+2612,MA ke dauraan main hostel mein rehti thi.,ma,EN HI HI HI EN HI HI HI
+2613,MA Economics ke baad usne bank job li.,ma,EN EN HI HI HI EN EN HI
+2614,MA karne ke liye scholarship mil gayi.,ma,EN HI HI HI EN HI HI
+2615,Aaj mera MA ka last exam hai.,ma,HI HI EN HI EN EN HI
+2616,Paise ke mad mein boss sabko bhool gaya hai.,mad,HI HI HI HI EN HI HI HI HI
+2617,Satta ke mad mein neta janta ko bhool jaate hain.,mad,HI HI HI HI HI HI HI HI HI HI
+2618,Office mein kuch log apne pad ke mad mein rehte hain.,mad,EN HI HI HI HI HI HI HI HI HI HI
+2619,Jawaani ke mad mein usne galat faisle liye.,mad,HI HI HI HI HI HI HI HI
+2620,Shohrat ke mad mein woh ghamandi ho gaya.,mad,HI HI HI HI HI HI HI HI
+2621,Meri behen ko apni sundarta ka mad hai.,mad,HI HI HI HI HI HI HI HI
+2622,Daulat ka mad insaan ko andha kar deta hai.,mad,HI HI HI HI HI HI HI HI HI
+2623,Jeet ke mad mein woh mehnat karna bhool gaya.,mad,HI HI HI HI HI HI HI HI HI
+2624,Kisi bhi cheez ka mad achha nahi hota.,mad,HI HI HI HI HI HI HI HI
+2625,Sharaab ke mad mein usne sab kuch bol diya.,mad,HI HI HI HI HI HI HI HI HI
+2626,Uska mad tab utra jab use nuksaan hua.,mad,HI HI HI HI HI EN HI HI
+2627,Maine apne mad ko kaabu mein rakha.,mad,HI HI HI HI HI HI HI
+2628,"Captain ne doorbeen se dekha aur chillaya, land ho!",ho,EN HI HI HI HI HI HI EN EN
+2629,Office ke Christmas event mein sab ho ho ho bol rahe the.,ho,EN HI EN EN HI HI EN EN EN HI HI HI
+2630,Bhai ne Santa ki dress pehni aur ho ho ho kaha.,ho,HI HI EN HI EN HI HI EN EN EN HI
+2631,Shopping mall mein Santa ka ho ho ho sunkar bachche khush hue.,ho,EN EN HI EN HI EN EN EN HI HI HI HI
+2632,Christmas card par bada sa ho ho ho likha tha.,ho,EN EN HI HI HI EN EN EN HI HI
+2633,Maa ke birthday cake par galti se ho ho ho likh diya.,ho,HI HI EN EN HI HI HI EN EN EN HI HI
+2634,"Cruise trip par captain ne mazaak mein kaha, land ho!",ho,EN EN HI EN HI HI HI HI EN EN
+2635,"Bank ke Christmas ad mein Santa bola, ho ho ho, save more!",ho,EN HI EN EN HI EN HI EN EN EN EN EN
+2636,Naye payment app ki success ke mad mein company ne customers ko ignore kiya.,mad,HI EN EN HI EN HI HI HI EN HI EN HI EN HI
+2637,Office ka sabse senior employee apne experience ke mad mein rehta hai.,mad,EN HI HI EN EN HI EN HI HI HI HI HI
+2638,Travel agent ko apni badi company ka mad hai.,mad,EN EN HI HI HI EN HI HI HI
+2639,Is restaurant ke owner ko apni fame ka mad chadh gaya hai.,mad,HI EN HI EN HI HI EN HI HI HI HI HI
+2640,Meri family mein bhai ko apni padhai ka mad hai.,mad,HI EN HI HI HI HI HI HI HI HI
+2641,Ameeri ke mad mein woh kisi se seedhe muh baat nahi karta.,mad,HI HI HI HI HI HI HI HI HI HI HI HI
+2642,Tech support manager ko apne pad ka mad hai.,mad,EN EN EN HI HI HI HI HI HI
+2643,Naye phone ke mad mein woh sabko neecha dikhata hai.,mad,HI EN HI HI HI HI HI HI HI HI
+2644,Ghar ka bada beta hone ke mad mein woh kisi ki nahi sunta.,mad,HI HI HI HI HI HI HI HI HI HI HI HI HI
+2645,Laptop ki nayi technology ke mad mein company ne quality bhula di.,mad,EN HI HI EN HI HI HI EN HI EN HI HI
+2646,Jawaani ke mad mein usne saare paise uda diye.,mad,HI HI HI HI HI HI HI HI HI
+2647,Office mein boss ka mad sabko pareshaan karta hai.,mad,EN HI EN HI HI HI HI HI HI
+2648,Jeet ke mad mein team ne agla match halke mein liya.,mad,HI HI HI HI EN HI HI EN HI HI HI
+2649,Boss payment late hone par mad ho gaye.,mad,EN EN EN HI HI EN HI HI
+2650,Office mein jo hua usse main bahut mad hoon.,mad,EN HI HI HI HI HI HI EN HI
+2651,Train cancel hone se sab passengers mad the.,mad,EN EN HI HI HI EN EN HI
+2652,Pizza late aane se bachche mad ho gaye.,mad,EN EN HI HI HI EN HI HI
+2653,Bank ki galti se bhai mad ho gaya.,mad,EN HI HI HI HI EN HI HI
+2654,Online shopping mein galat product aane se main mad ho gayi.,mad,EN EN HI HI EN HI HI HI EN HI HI
+2655,"Tech support issue resolve nahi kar paaya, isliye customer mad ho gaya.",mad,EN EN EN EN HI HI HI HI EN EN HI HI
+2656,Mummy mere marks dekhkar mad ho gayi.,mad,HI HI EN HI EN HI HI
+2657,"Yaar, mere number delete hone se main mad hoon.",mad,HI HI EN EN HI HI HI EN HI
+2658,Itni der wait karke koi bhi mad ho jaaye.,mad,HI HI EN HI HI HI EN HI HI
+2659,Yeh payment app mujhe mad kar raha hai.,mad,HI EN EN HI EN HI HI HI
+2660,Office mein boss itne mad kyun ho gaye?,mad,EN HI EN HI EN HI HI HI
+2661,"Phone switch off nahi ho raha, main mad ho jaunga.",mad,EN EN EN HI HI HI HI EN HI HI
+2662,"Travel agent ne ticket nahi dikhaye, main bahut mad hoon.",mad,EN EN HI EN HI HI HI HI EN HI
+2663,"Mera bhai thoda mad hai, kuch bhi kar deta hai.",mad,HI HI HI EN HI HI HI HI HI HI
+2664,Shopping center ki sale mein log mad ho gaye the.,mad,EN EN HI EN HI HI EN HI HI HI
+2665,Laptop ki problem se main mad ho gaya.,mad,EN HI EN HI HI EN HI HI
+2666,Meri maa mere late aane se mad hai.,mad,HI HI HI EN HI HI EN HI
+2667,Is restaurant ka food itna tasty hai ki log iske liye mad hain.,mad,HI EN HI EN HI EN HI HI HI HI HI EN HI
+2668,"Mera dost mujhse mad hai, baat hi nahi kar raha.",mad,HI HI HI EN HI HI HI HI HI HI
+2669,Flight delay hone se passengers mad ho gaye.,mad,EN EN HI HI EN EN HI HI
+2670,Sale mein log itne mad the ki sab kuch bik gaya.,mad,EN HI HI HI EN HI HI HI HI HI HI
+2671,Tech support waala mad ki tarah baat kar raha tha.,mad,EN EN HI EN HI HI HI HI HI HI
+2672,Bhai ko lagta hai ki duniya mad ho gayi hai.,mad,HI HI HI HI HI HI EN HI HI HI
+2673,Video dekhkar woh mad ho gaya aur phone phenk diya.,mad,EN HI HI EN HI HI HI EN HI HI
+2674,Payment late karne par office mein boss se main pit gaya.,pit,EN EN HI HI EN HI EN HI HI HI HI
+2675,Bachpan mein shaitaani karne par hum maa se pit jaate the.,pit,HI HI HI HI HI HI HI HI HI HI HI
+2676,Shopping se der se aaye toh papa se pit gaye.,pit,EN HI HI HI HI HI HI HI HI HI
+2677,"Mera bhai school mein kaise pit gaya, please batao.",pit,HI HI EN HI HI HI HI EN HI
+2678,Match mein hamari team buri tarah pit gayi.,pit,EN HI HI EN HI HI HI HI
+2679,"Gaadi ki galti thi, phir bhi driver pit gaya.",pit,HI HI HI HI HI HI EN HI HI
+2680,Chori karte pakda gaya toh chor pit gaya.,pit,HI HI HI HI HI HI HI HI
+2681,Kal kaam na karne par main boss se pit gaya.,pit,HI HI HI HI HI HI EN HI HI HI
+2682,Election mein woh party buri tarah pit gayi.,pit,EN HI HI EN HI HI HI HI
+2683,"Party mein bahu ka khana achha nahi bana, toh woh taano se pit gayi.",pit,EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+2684,Is baar travel booking ke business mein company pit gayi.,pit,HI HI EN EN HI EN HI EN HI HI
+2685,"Cricket match mein India nahi pitegi, mujhe yakeen hai, par England pit gayi.",pit,EN EN HI NAME HI HI HI HI HI HI NAME HI HI
+2686,Game mein main bhai se baar-baar pit raha tha.,pit,EN HI HI HI HI HI HI HI HI
+2687,Office ki team kal ke competition mein pit gayi.,pit,EN HI EN HI HI EN HI HI HI
+2688,Bank ka payment nahi kiya toh ghar par pit jaunga.,pit,EN HI EN HI HI HI HI HI HI HI
+2689,Chess mein aaj main buri tarah pit gaya.,pit,EN HI HI HI HI HI HI HI
+2690,Office mein der se aane par main boss ki daant se pit gaya.,pit,EN HI HI HI HI HI HI EN HI HI HI HI HI
+2691,Mobile ki galat review dekh kar company pit gayi.,pit,EN HI HI EN HI HI EN HI HI
+2692,Bachche ne ghar par shaitaani ki aur pit gaya.,pit,HI HI HI HI HI HI HI HI HI
+2693,Shopping mein mol-bhaav mein hum dukaandaar se pit gaye.,pit,EN HI HI HI HI HI HI HI HI
+2694,Aaj ke match mein humari team phir pit gayi.,pit,HI HI EN HI HI EN HI HI HI
+2695,Kal boss ne itna daanta ki main pit kar reh gaya.,pit,HI EN HI HI HI HI HI HI HI HI HI
+2696,Train mein jhagda hua aur chor pit gaya.,pit,EN HI HI HI HI HI HI HI
+2697,"Bhaiya ne kaha ki is baar unki team nahi pitegi, par woh pit gayi.",pit,HI HI HI HI HI HI HI EN HI HI HI HI HI HI
+2698,Box office par nayi movie buri tarah pit gayi.,pit,EN EN HI HI EN HI HI HI HI
+2699,Bank ke bahar sadak par ek bada pit ban gaya hai.,pit,EN HI HI HI HI HI HI EN HI HI HI
+2700,Formula one race mein car pit stop ke liye ruki.,pit,EN EN EN HI EN EN EN HI HI HI
+2701,Travel ke dauraan humne ek purana coal pit dekha.,pit,EN HI HI HI HI HI EN EN HI
+2702,Restaurant mein barbecue pit par chicken ban raha hai.,pit,EN HI EN EN HI EN HI HI HI
+2703,Mera bhai ek gehre pit mein gir gaya tha.,pit,HI HI HI HI EN HI HI HI HI
+2704,Laptop ka charger kabhi construction pit mein gir gaya.,pit,EN HI EN HI EN EN HI HI HI
+2705,Shopping complex ke liye bada pit khoda ja raha hai.,pit,EN EN HI HI HI EN HI HI HI HI
+2706,Bagiche mein compost pit banana hai.,pit,HI HI EN EN HI HI
+2707,Archaeology team ne pit se purane sikke nikaale.,pit,EN EN HI EN HI HI HI HI
+2708,Garden mein fire pit ke paas baithkar chai peete hain.,pit,EN HI EN EN HI HI HI HI HI HI
+2709,Race mein driver pit lane mein ruka.,pit,EN HI EN EN EN HI HI
+2710,"Office ke parking mein ek pit hai, dhyan se chalna.",pit,EN HI EN HI HI EN HI HI HI HI
+2711,Construction site par ek gehra pit hai.,pit,EN EN HI HI HI EN HI
+2712,Mango ka pit nikal kar phenk do.,pit,EN HI EN HI HI HI HI
+2713,Peach ke andar ka pit bahut sakht hota hai.,pit,EN HI HI HI EN HI HI HI HI
+2714,Kachra pit mein daal do.,pit,HI EN HI HI HI
+2715,Concert mein hum mosh pit mein the.,pit,EN HI HI EN EN HI HI
+2716,Travel ke dauraan humne ek snake pit dekha.,pit,EN HI HI HI HI EN EN HI
+2717,Office ke peeche ek purana pit hai jo dhak diya gaya hai.,pit,EN HI HI HI HI EN HI HI HI HI HI HI
+2718,Bhai ne gaadi ko service pit mein khada kiya.,pit,HI HI HI HI EN EN HI HI HI
+2719,Mechanic pit ke neeche ghus kar car theek kar raha hai.,pit,EN EN HI HI HI HI EN HI HI HI HI
+2720,Ground mein long jump ka sand pit hai.,pit,EN HI EN EN HI EN EN HI
+2721,Papa ne barbecue pit mein pizza aur tikka banaya.,pit,HI HI EN EN HI EN HI HI HI
+2722,Bhai ko phir se pit mein ghusna pad raha hai.,pit,HI HI HI HI EN HI HI HI HI HI
+2723,Mall ke paas sadak par ek bada pit hai.,pit,EN HI HI HI HI HI HI EN HI

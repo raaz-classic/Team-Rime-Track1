@@ -1,0 +1,236 @@
+sentence_id,sentence,target,corrected_labels
+1,Main abhi recurring bill payment band kar dunga.,band,HI HI EN EN EN HI HI HI
+2,Mera office aaj kaam ke liye band hai.,band,HI EN HI HI HI HI HI HI
+3,"Jaise hi train service band hogi, main update bhej dunga.",band,HI HI EN EN HI HI HI EN HI HI
+4,Pizza aur burger ke orders lena band kar diya hai.,band,EN HI EN HI EN HI HI HI HI HI
+5,Hum log bhi kabhi-kabhi mobile band kar dete hain.,band,HI HI HI HI EN HI HI HI HI
+6,"Bhai, agar yeh road band na hoti, toh hum aur ghoom sakte the.",band,HI HI HI HI HI HI HI HI HI HI HI HI HI
+7,App band karne ke baad bhi hum bahut time waste karte hain.,band,EN HI HI HI HI HI HI HI EN EN HI HI
+8,Tumhara laptop band ho gaya hai; ise kaise fix karoge?,band,HI EN HI HI HI HI HI HI EN HI
+9,"Bhaiya, agar yeh road band kar di, toh hum ab kahan ghoomenge?",band,HI HI HI HI HI HI HI HI HI HI HI HI
+10,Kal office mein kisi ne mobile aur laptop band kar diye.,band,HI EN HI HI HI EN HI EN HI HI HI
+11,"Mera card band hai, isliye payments nahi ho rahi hain.",band,HI EN HI HI HI EN HI HI HI HI
+12,"Aaj office band hai, isliye hum kal kaam karenge.",band,HI EN HI HI HI HI HI HI HI
+13,Weather kharab hone ki wajah se flights band hain.,band,EN HI HI HI HI HI EN HI HI
+14,Humne roti aur sabzi banana band kar diya.,band,HI HI HI HI HI HI HI HI
+15,Meri behen ne hair band pehna aur bahar aa gayi.,band,HI HI HI EN HI HI HI HI HI HI
+16,Yahan se hum sabse pehle shopping band kar dete hain.,band,HI HI HI HI HI EN HI HI HI HI
+17,Main phone band karke so raha hoon.,band,HI EN HI HI HI HI HI
+18,Aaj mere bank account se paise nikalna band ho gaya hai.,band,HI HI HI EN HI HI HI HI HI HI HI
+19,Kya tum hum sabko yahan band karke khud wahan jaoge?,band,HI HI HI HI HI HI HI HI HI HI
+21,Mujhe pata tha ki payments ke liye app band ho gaya hai.,band,HI HI HI HI EN HI HI EN HI HI HI HI
+22,"Mumbai se Delhi jaana hai, toh flight booking kar lete hain; train services abhi band hain.",band,NAME HI NAME HI HI HI EN EN HI HI HI EN EN HI HI HI
+23,"Mama ke paas new phone hai, lekin uska charger band pad gaya hai.",band,HI HI HI EN EN HI HI HI EN HI HI HI HI
+24,"Chalo, sab milkar shopping karte hain, but pehle check karo ki market band toh nahi hai.",band,HI HI HI EN HI HI EN HI EN HI HI EN HI HI HI HI
+25,"Bahut zyada traffic hai, isliye kuch roads band kar di gayi hain.",band,HI HI EN HI HI HI EN HI HI HI HI HI
+26,Mera payment band kar diya gaya hai; ab main ise dobara activate karwaunga.,band,HI EN HI HI HI HI HI HI HI HI HI EN HI
+27,Office ke kuch colleagues ne milkar ek music band banaya hai.,band,EN HI HI EN HI HI HI EN EN HI HI
+28,Yeh fitness band travel ke dauran bhi bahut useful hai.,band,HI EN EN EN HI HI HI HI EN HI
+30,"Bhaiya, mere smartwatch ka band kharab ho gaya hai.",band,HI HI EN HI EN HI HI HI HI
+31,Aapke bachche ke liye yeh cartoon wali wrist band kahan milegi?,band,HI HI HI HI HI EN HI EN EN HI HI
+32,Shop mein aapko kaunsa fitness band mila? Kya woh achha kaam karta hai?,band,EN HI HI HI EN EN HI HI HI HI HI HI HI
+33,Humne tum logon ke saath milkar ek music band banaya hai.,band,HI HI HI HI HI HI HI EN EN HI HI
+34,"Mere laptop ka power button kaam karna band kar chuka hai, isliye woh start nahi ho raha.",band,HI EN HI EN EN HI HI HI HI HI HI HI HI EN HI HI HI
+35,"Chalo, aaj office mein ek naya music band banate hain.",band,HI HI EN HI HI HI EN EN HI HI
+36,"Mera favourite band bahut achha music banata hai, aur unke gaane bhi acche hain.",band,HI EN EN HI HI EN HI HI HI HI HI HI HI HI
+37,Mere mobile bill ka autopay band hone wala hai; please payment kar dena.,band,HI EN EN HI EN HI HI HI HI EN EN HI HI
+38,Main ab office mein apne smartwatch ka band baandh kar baitha hoon.,band,HI HI EN HI HI EN HI EN HI HI HI HI
+39,"Kal mere friend ne travel ticket book kiya, lekin booking website achanak band ho gayi.",band,HI HI EN HI EN EN EN HI HI EN EN HI HI HI HI
+40,Mera bhai bahut khush hai; woh apne favourite band ka concert ticket lekar gaya hai.,band,HI HI HI HI HI HI HI EN EN HI EN EN HI HI HI
+41,Mere laptop ki power supply band ho gayi hai; please ise replace karwa dena.,band,HI EN HI EN EN HI HI HI HI EN HI EN HI HI
+42,"Mere brother ke paas ek fitness band hai, jo usne online kharida hai.",band,HI EN HI HI HI EN EN HI HI HI EN HI HI
+43,Mere office mein kaam band karne ke liye pehle se kuch rules hain.,band,HI EN HI HI HI HI HI HI HI HI HI EN HI
+44,Mere laptop ki charging cable ne kaam karna band kar diya hai; please ise replace karwa dena.,band,HI EN HI EN EN HI HI HI HI HI HI HI EN HI EN HI HI
+45,Main aur mere dost khana khane se pehle phone band kar dete hain.,band,HI HI HI HI HI HI HI HI EN HI HI HI HI
+46,"Mujhe ek naya music band mila hai, aur woh bahut achha bajata hai.",band,HI HI HI EN EN HI HI HI HI HI HI HI HI
+47,Office mein payment system band hone ki wajah se payment baad mein karni padegi.,band,EN HI EN HI HI HI HI HI HI EN HI HI HI HI
+48,Bus mein travel karte hue mere fitness band par kuch bhi display nahi ho raha.,band,EN HI EN HI HI HI EN EN HI HI HI EN HI HI HI
+49,Aaj ki party mein band ki performance bhi dekh li.,band,HI HI EN HI EN HI EN HI HI HI
+50,Main apna friendship band kisi se bhi nahi nikalwana chahta hoon.,band,HI HI EN EN HI HI HI HI HI HI HI
+51,Travel karte waqt bus mein bahut time waste ho gaya.,bus,EN HI HI EN HI HI EN EN HI HI
+52,Bus ticket ki payment kaise karni hai? Main abhi seekh raha hoon.,bus,EN EN HI EN HI HI HI HI HI HI HI HI
+53,"Bus ek pizza order karo, toh sabse zyada discount milega.",bus,HI HI EN EN HI HI HI HI EN HI
+54,Tumhari maa bus se mere ghar aa gayi hain.,bus,HI HI EN HI HI HI HI HI HI
+55,Bus shopping ke liye zaroorat ke hisaab se hi paise kharch karo.,bus,HI EN HI HI HI HI HI HI HI HI HI HI
+56,Tech support ke liye bus ek call kar dijiye.,bus,EN EN HI HI HI HI EN HI HI
+57,Bus ek baar mujhe khana khila do; main bahut bhooka hoon.,bus,HI HI HI HI HI HI HI HI HI HI HI
+58,"Bus ek baar app install kar do, phir kaam shuru kar sakte hain.",bus,HI HI HI EN EN HI HI HI HI HI HI HI HI
+59,Ab bus apni baat kehna band karo aur meri suno.,bus,HI HI HI HI HI HI HI HI HI HI
+60,Meri maa kehti hain ki bus thoda-thoda kha lo.,bus,HI HI HI HI HI HI HI HI HI
+61,Bus ek baar tech support ko call karke dekho.,bus,HI HI HI EN EN HI EN HI HI
+62,Bus ek baar shop par check karo; tab pata chalega kitna kharch hua.,bus,HI HI HI EN HI EN HI HI HI HI HI HI HI
+63,Main office jaane wali bus mein late ho gaya hoon.,bus,HI EN HI HI EN HI EN HI HI HI
+64,Hamare ghar par khana bus ke pahunchne ke baad aayega.,bus,HI HI HI HI EN HI HI HI HI HI
+65,Bus ticket ki payment confirm karwao.,bus,EN EN HI EN EN HI
+66,Meri maa bus se aayengi; unse milne ke liye main station jaaunga.,bus,HI HI EN HI HI HI HI HI HI HI HI HI
+67,Bus mein seat booking ke liye app download kar lo.,bus,EN HI EN EN HI HI EN EN HI HI
+68,Main shopping karne ke liye bus se ja rahi hoon.,bus,HI EN HI HI HI EN HI HI HI HI
+69,Main apne office ke liye book kiya hua bus ticket cancel karna chahta hoon.,bus,HI HI EN HI HI EN HI HI EN EN EN HI HI HI
+70,Travel booking app par bus ticket mil sakta hai.,bus,EN EN EN HI EN EN HI HI HI
+71,Tech support ke liye main bus se bhi aa sakta hoon.,bus,EN EN HI HI HI EN HI HI HI HI HI
+72,Bus ke tickets online book karwa lo ya offline le lo.,bus,EN HI EN EN EN HI HI HI EN HI HI
+73,Aapke bus ticket ki payment abhi tak confirm nahi hui hai.,bus,HI EN EN HI EN HI HI EN HI HI HI
+74,Hum log kal office jaane ke liye bus se gaye the.,bus,HI HI HI EN HI HI HI EN HI HI HI
+75,Maine bus mein safar kiya tha; ab phone recharge karna padega.,bus,HI EN HI HI HI HI HI EN EN HI HI
+76,"Aaj mujhe bus se market jaana tha, par baaton-baaton mein bus chhoot gayi.",bus,HI HI EN HI EN HI HI HI HI HI EN HI HI
+77,Bus ka engine kaise kaam karta hai?,bus,EN HI EN HI HI HI HI
+78,"Bus mein har kisi ko seat mil jaaye, aisa zaroori nahi hota.",bus,EN HI HI HI HI EN HI HI HI HI HI HI
+79,Aap bus ticket kaise book karna chahte hain?,bus,HI EN EN HI EN HI HI HI
+80,Mujhe yahan se wahan tak ke liye bus booking karni hai.,bus,HI HI HI HI HI HI HI EN EN HI HI
+81,Bus mein Wi-Fi bhi milta hai ya nahi?,bus,EN HI HI HI HI HI HI HI
+82,"Maine bus mein uska phone number bhi le liya, theek hai.",bus,HI EN HI HI EN EN HI HI HI HI HI
+83,Maine apne office ke liye bus ticket book kar liya hai.,bus,HI HI EN HI HI EN EN EN HI HI HI
+84,Hum apni family ke saath bus se travel karte hain.,bus,HI HI EN HI HI EN HI EN HI HI
+85,Aaj bus se market jaana padega.,bus,HI EN HI EN HI HI
+86,Kya tumne bus ticket ki payment kar di hai?,bus,HI HI EN EN HI EN HI HI HI
+87,Main apne dost ke saath bus ke baare mein baat kar raha hoon.,bus,HI HI HI HI HI EN HI HI HI HI HI HI HI
+88,Payment app se paise transfer karte-karte mera dam nikal gaya.,dam,EN EN HI HI EN HI HI HI HI HI
+89,"Aaj office mein bahut work tha, isliye mera dam nikal gaya.",dam,HI EN HI HI EN HI HI HI HI HI HI
+90,Travel karte waqt mera dam phool gaya.,dam,EN HI HI HI HI HI HI
+91,"Workout ke baad mera dam phool gaya, lekin main abhi bhi fit mehsoos kar raha hoon.",dam,EN HI HI HI HI HI HI HI HI HI HI EN HI HI HI HI
+92,Family ke saath trek karte waqt humne poora dam lagaya aur bahut enjoy kiya.,dam,EN HI HI HI HI HI HI HI HI HI HI HI EN HI
+93,"Online shopping mein paise kharch hote hain, lekin delivery ka wait karne mein mera dam nikal jaata hai.",dam,EN EN HI HI HI HI HI HI EN HI EN HI HI HI HI HI HI HI
+94,Laptop ka support issue solve karne mein bahut dam lag raha hai.,dam,EN HI EN EN EN HI HI HI HI HI HI HI
+95,Aaj ki date par itna kaam hai ki mera dam nikal raha hai; aapko bhi aisa lag raha hai?,dam,HI HI EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+96,Phone recharge karte-karte mera dam nikal gaya; ab thoda aaram karunga.,dam,EN EN HI HI HI HI HI HI HI HI HI
+97,Online class mein focus karne ke liye bhi bahut dam lagana padta hai.,dam,EN EN HI EN HI HI HI HI HI HI HI HI HI
+98,"Bhaiya, payment app mein itni problems hain ki unhe solve karte-karte mera dam nikal gaya.",dam,HI EN EN HI HI EN HI HI HI EN HI HI HI HI HI
+99,Office mein aaj itna kaam tha ki mera dam nikal gaya.,dam,EN HI HI HI HI HI HI HI HI HI HI
+100,Travel website par ticket book karte-karte mera dam nikal gaya.,dam,EN EN HI EN EN HI HI HI HI HI
+101,Yeh khana bilkul tasty nahi hai; ise kha kar bhi mera dam nahi bhara.,dam,HI HI HI EN HI HI HI HI HI HI HI HI HI HI
+102,Aapke bachche kaise hain? Mere bachchon ke saath khelte-khelte mera dam nikal gaya.,dam,HI HI HI HI HI HI HI HI HI HI HI HI HI
+103,Shopping ka bill bahut zyada hai; ise dekhkar mera dam nikal gaya.,dam,EN HI EN HI HI HI HI HI HI HI HI HI
+104,Yeh tech support app samajh nahi aa raha; ise use karte-karte mera dam nikal gaya.,dam,HI EN EN EN HI HI HI HI HI EN HI HI HI HI HI
+105,Yeh app download karne mein zyada dam nahi laga.,dam,HI EN EN HI HI HI HI HI HI
+106,"Bhaiya, payment ka bill kahan hai? Itna kharcha dekhkar mera dam nikal gaya.",dam,HI EN HI EN HI HI HI HI HI HI HI HI HI
+107,Office mein kaam karte-karte mera dam phool gaya hai.,dam,EN HI HI HI HI HI HI HI HI
+108,"Mere paas abhi payment karne ka dam nahi hai, isliye maine pay nahi kiya.",dam,HI HI HI EN HI HI HI HI HI HI HI EN HI HI
+109,Office mein itna kaam tha ki mera dam nikal gaya.,dam,EN HI HI HI HI HI HI HI HI HI
+110,"Travel tickets book karke rakh li hain, lekin aaj mera dam bahut phool raha hai.",dam,EN EN EN HI HI HI HI HI HI HI HI HI HI HI HI
+111,Aloo gobi aur palak paneer khane ke baad bhi mera dam nahi phoola.,dam,HI HI HI HI HI HI HI HI HI HI HI HI HI
+112,Mera bahut dam nikal raha hai; kitna kaam baaki hai?,dam,HI HI HI HI HI HI HI HI HI HI
+113,"Bhai, 5000 rupees jeetne ke liye bahut dam lagana padega.",dam,HI HI EN HI HI HI HI HI HI HI
+114,Office mein server down ho gaye the; data loss dekhkar sabka dam nikal gaya.,dam,EN HI EN EN HI HI HI HI EN HI HI HI HI HI
+115,Train ticket book karte waqt website itni slow thi ki mera dam nikal gaya aur payment bhi nahi hui.,dam,EN EN EN HI HI EN HI HI HI HI HI HI HI HI HI EN HI HI HI
+116,Aaj hum dam wale area mein ja rahe hain; wahan ka view bahut achha hai.,dam,HI HI EN HI EN HI HI HI HI HI HI EN HI HI HI
+117,Mera friend bhi dam ke paas wale market mein shopping kar raha hai.,dam,HI EN HI EN HI HI HI EN HI EN HI HI HI
+118,Mummy ne dam ke paas picnic par mujhe food khilaya.,dam,HI HI EN HI HI EN HI HI EN HI
+119,Mere laptop ki performance itni slow hai ki use chalane mein bahut dam lagta hai.,dam,HI EN HI EN HI HI HI HI EN HI HI HI HI HI HI
+120,Mujhe apni family ke liye dam ke paas se ek souvenir gift purchase karna hai.,dam,HI HI EN HI HI EN HI HI HI HI EN HI EN HI HI
+121,Main dam ke paas baithkar apne mobile par us app ko use kar raha hoon.,dam,HI EN HI HI HI HI EN HI HI EN HI EN HI HI HI
+122,"Mere chhote bhai ne ek dam ka video bheja hai; dekho, usne kitna achha video banaya hai.",dam,HI HI HI HI HI EN HI EN HI HI HI HI HI HI EN HI HI
+123,Aaj pehli baar office ke paas wale dam ko dekha; usse bahut kam paani bahar aa raha tha.,dam,HI HI HI EN HI HI HI EN HI HI HI HI HI HI HI HI HI HI
+124,"Maine wahan payment nahi ki, kyunki dam ke paas network nahi tha aur bank transfer nahi ho pa raha tha.",dam,HI HI EN HI HI HI EN HI HI EN HI HI HI HI EN HI HI HI HI HI
+125,"Sabse pehle humein dam se bahar nikalna hoga, phir ghar jaana hoga.",dam,HI HI HI EN HI HI HI HI HI HI HI HI
+126,"Aaj dam par bani biryani khayi, lekin uska taste achha nahi tha.",dam,HI HI HI HI HI HI HI HI EN HI HI HI
+127,Ek baat yaad rakho: apne dam ko bachakar rakho aur zaroorat padne par hi poora zor lagao.,dam,HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+128,Maine apni behen ke liye ek smartphone purchase kiya aur use dam ke paas photo lene ke liye le gaya.,dam,HI HI HI HI HI HI EN EN HI HI EN EN HI HI EN HI HI HI HI HI
+129,"Main phone ka password bhool gaya hoon, isliye dam ke paas baithkar use yaad karne ki koshish kar raha hoon.",dam,HI EN HI EN HI HI HI HI EN HI HI HI EN HI HI HI HI HI HI HI
+130,"Dam ke kinare baithkar mujhe office ka kaam samajh aaya, lekin kaam karte waqt log baar-baar disturb kar rahe the.",dam,EN HI HI HI HI EN HI HI HI HI HI HI HI HI HI HI EN HI HI HI
+131,Main apne bhai ke saath shopping karne aaya tha; dam ke paas paani dekhkar hum khush ho gaye.,dam,HI HI HI HI HI EN HI HI HI EN HI HI HI HI HI HI HI HI
+132,Yeh payment system itna slow hai ki payment complete karne mein bahut dam lag jaata hai.,dam,HI EN HI HI HI HI HI EN EN HI HI HI HI HI HI HI
+133,"Dam ke paas ek office banaya gaya hai, aur main wahan kaam karne laga hoon.",dam,EN HI HI HI EN HI HI HI HI HI HI HI HI HI HI
+134,"Travel plan ke beech mein hum dam par ruk gaye, isliye woh train mein nahi baith paya.",dam,EN EN HI HI HI HI EN HI HI HI HI HI EN HI HI HI HI
+135,Food order karne ke baad dam bhar aaram karne ka mauka mila.,dam,EN EN HI HI HI HI HI HI HI HI HI HI
+136,"Hamare gaon ke paas ek dam banaya gaya hai, jismein bahut paani jama hota hai.",dam,HI HI HI HI HI EN HI HI HI HI HI HI HI HI HI
+137,Shopping ke dauran mujhe ek dam bhi aaram nahi mila; main thodi der mein phir aaunga.,dam,EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+138,"Aaj ka din bahut busy raha; payment bhi karni thi, lekin time nahi mila.",din,HI HI HI HI EN HI EN HI HI HI HI EN HI HI
+139,Office mein din bhar meeting chalti rahi; kaam bhi bahut tha.,din,EN HI HI HI EN HI HI HI HI HI HI
+140,Bus ticket book karne ke liye din bhar wait karna padega.,din,EN EN EN HI HI HI HI HI EN HI HI
+141,Is din mujhe bahut achha food mila.,din,HI HI HI HI HI EN HI
+142,Maa aur Papa ke saath din kaise bitega?,din,HI HI HI HI HI HI HI HI
+143,Shopping wale din maine office se leave le li thi.,din,EN HI HI HI EN HI EN HI HI HI
+144,Phone ki problem din bhar solve karne ki try ki.,din,EN HI EN HI HI EN HI HI EN HI
+145,Hum din mein sabse zyada online classes lete hain.,din,HI HI HI HI HI EN EN HI HI
+146,Ek din mein maine bahut saari cheezein khareed li.,din,HI HI HI HI HI HI HI HI HI
+147,Travel karne wale din hi hamari baat nahi ho paayi.,din,EN HI HI HI HI HI HI HI HI HI
+148,Kal bhai ne payment bheji hai; main aaj din mein hi transfer kar dunga.,din,HI HI HI EN HI HI HI HI HI HI HI EN HI HI
+149,Office mein kaam karne ke baad mujhe kuch din ke liye aur work bheja gaya hai.,din,EN HI HI HI HI HI HI HI HI HI HI HI EN HI HI HI
+150,"Bus mein travel karne se mujhe bahut thakaan hoti hai, lekin din mein hi ticket book karna hai.",din,EN HI EN HI HI HI HI HI HI HI HI HI HI HI EN EN HI HI
+151,Aaj shaam ko food shopping karne chalte hain; kal din mein sab kaam ho jayega.,din,HI HI HI EN EN HI HI HI HI HI HI HI HI HI HI
+152,Meri amma aur bhaiyya ke saath main har din seva karta hoon.,din,HI HI HI HI HI HI HI HI HI HI HI HI
+153,Meri bhabhi ne poore din ki shopping list bana di.,din,HI HI HI HI HI HI EN EN HI HI
+154,"Yesterday kisi ne mera laptop gira diya tha, lekin maine mushkil se use usi din repair karwa liya.",din,EN HI HI HI EN HI HI HI HI HI HI HI EN HI HI EN HI HI
+155,Main aur mere dost din bhar office ka kaam karte hain.,din,HI HI HI HI HI HI EN HI HI HI HI
+156,Aaj ke din main seva kaise kar sakta hoon?,din,HI HI HI HI HI HI HI HI HI
+157,Yeh app din mein hi update ho jayegi.,din,HI EN HI HI HI EN HI HI
+158,"Maine aaj payment bhej di hai, taaki aane wale kisi din payment late na ho.",din,HI HI EN HI HI HI HI HI HI HI HI EN EN HI HI
+159,"Office mein aaj bahut kaam karna pada, aur kal ka din bhi aisa hi rahega.",din,EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+160,Yahan se train lekar travel kar raha hoon; agle din Mumbai jaane wala hoon.,din,HI HI EN HI EN HI HI HI HI HI NAME HI HI HI
+161,Aaj ka food bilkul amazing tha; kal ke din ke liye kuch aur order kar raha hoon.,din,HI HI EN HI EN HI HI HI HI HI HI HI HI EN HI HI HI
+162,"Mere bhai ka birthday kuch din baad hai, par mere paas paise nahi hain.",din,HI HI HI EN HI HI HI HI HI HI HI HI HI HI
+163,Kal ki party mein bahut bheed hogi; din bhar naachna padega.,din,HI HI EN HI HI HI HI HI HI HI HI
+164,Office mein din bhar baaki employees ke calls aate rahe.,din,EN HI HI HI HI EN HI HI HI HI
+165,"Bus ticket book karna easy hai, par online payment ke baad confirmation aane mein ek din lagta hai.",din,EN EN EN HI EN HI HI EN EN HI HI EN HI HI HI HI HI HI
+166,Aaj ki shopping mein poora din nikal gaya; ghar lautkar sab shaant ho gaya.,din,HI HI EN HI HI HI HI HI HI HI HI HI HI HI
+167,"Computer par kaam karte waqt problem aaye, toh din mein tech support ko call kar lo.",din,EN HI HI HI HI EN HI HI HI HI EN EN HI EN HI HI
+168,Meri beti ki wedding mein abhi kuch din baaki hain; aur kaunsi cheezein prepare karni hain?,din,HI HI HI HI HI HI HI HI HI HI HI HI HI EN HI HI
+169,Bus stand par din bhar itni bheed hoti hai ki logon ki baat bhi samajh nahi aati.,din,EN EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+170,"Mere papa ko lagta hai ki online shopping ke liye ek din alag rakhna chahiye, par maine aisa kabhi nahi kiya.",din,HI HI HI HI HI HI EN EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+171,Aaj bhaiyya ke saath phone par poora din baat hogi; hamari conversation khatam hi nahi hoti.,din,HI HI HI HI EN HI HI HI HI HI HI EN HI HI HI HI
+172,Office mein din bhar kaam karte-karte phone ring hota rehta hai.,din,EN HI HI HI HI HI EN EN HI HI HI
+173,Aaj payment issue ki wajah se office mein bahut noise tha; din bhar calls aate rahe.,din,HI EN EN HI HI HI EN HI HI EN HI HI HI HI HI HI
+174,"Travel karte waqt ek din mera mobile charger kaam nahi kar raha tha, isliye phone charge nahi kar paaya.",din,EN HI HI HI HI HI EN EN HI HI HI HI HI HI EN EN HI HI HI
+175,"Family ke saath din bhar ghar mein noise ho raha tha, isliye maine kaha ki AC on kar do.",din,EN HI HI HI HI HI HI EN HI HI HI HI HI HI HI EN EN HI HI
+176,Shopping ke baad din bhar ghar ke kaam karne mein waqt lag gaya.,din,EN HI HI HI HI HI HI HI HI HI HI HI HI
+177,"Mera bhai din bhar mujhse baat karta raha, phir chala gaya.",din,HI HI HI HI HI HI HI HI HI HI HI
+178,Ek din bhi aisa nahi gaya jab phone ring na hua ho; baat karne ka waqt hi nahi mila.,din,HI HI HI HI HI HI HI EN EN HI HI HI HI HI HI HI HI HI HI
+179,Din bhar office ka kaam karne ke baad ghar aakar main aur mere dost ne baat ki.,din,HI HI EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+180,Main aur mere dost ne din bhar baat ki; uske baad shopping karke ghar aa gaye.,din,HI HI HI HI HI HI HI HI HI HI HI EN HI HI HI HI
+181,"Aaj payment bhejne ka din hai, lekin maine abhi tak payment nahi bheji hai.",din,HI EN HI HI HI HI HI HI HI HI EN HI HI HI
+182,"Office mein kuch log din bhar baat karte rahe, isliye abhi bhi bahut kaam baaki hai.",din,EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+183,Main bus mein travel kar raha tha; bahar din dhal raha tha.,din,HI EN HI EN HI HI HI HI HI HI HI HI
+184,Kitchen mein kuch log roz kaam karte rahe; yeh silsila kuch din se chal raha hai.,din,EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+185,Mere family ke log bhi mere saath bahut din tak rahe the.,din,HI EN HI HI HI HI HI HI HI HI HI HI
+186,"Sabse pehle batao, aaj ka din kaisa hai aur meri baahon ki haalat kaisi hai?",din,HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+187,"Main shopping karke aaya, lekin market mein abhi din kaafi baaki tha.",din,HI EN HI HI HI EN HI HI HI HI HI HI
+188,"Aaj mera gala dard kar raha hai, isliye main phone par baat nahi kar paunga; payment online kar deta hoon.",gala,HI HI HI HI HI HI HI HI HI EN HI HI HI HI HI EN EN HI HI HI
+189,Office mein aapka gala kharab lag raha hai; aap doctor se check karwa lijiye.,gala,EN HI HI HI HI HI HI HI HI HI HI EN HI HI
+190,"Travel karte waqt agar gala dard kare, toh paani peena zaroori hai.",gala,EN HI HI HI HI HI HI HI HI HI HI HI
+191,"Main aapke liye khana bana raha hoon, lekin mera gala dard kar raha hai.",gala,HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+192,"Aaj mera gala dard kar raha hai, aur dard sirf ek side par hai.",gala,HI HI HI HI HI HI HI HI HI HI HI EN HI HI
+193,Laptop use karte waqt galti se mera gala table se takra gaya tha.,gala,EN EN HI HI HI HI HI HI EN HI HI HI HI
+194,Mere papa bazaar mein hain; dhool se apna gala bachakar rakhna.,gala,HI HI HI HI HI HI HI HI HI HI HI
+195,"Mera gala kharab hai, isliye main khana bhi nahi kha pa raha hoon.",gala,HI HI HI HI HI HI HI HI HI HI HI HI HI
+196,Office mein hamesha busy rehta hoon; mera gala bhi rest maangta hai.,gala,EN HI HI EN HI HI HI HI HI EN HI HI
+197,Gala event ke liye card se payment karne se pehle details check kar lena.,gala,EN EN HI HI EN HI EN HI HI HI EN EN HI HI
+198,Meri maa ka gala dard kar raha hai; kya aapke paas koi home remedies hain?,gala,HI HI HI HI HI HI HI HI HI HI HI HI EN EN HI
+199,Travel karte waqt baarish aur thandi hawa se bachne ke liye apna gala cover kar lena.,gala,EN HI HI HI HI HI HI HI HI HI HI HI HI EN HI HI
+200,"Mera gala theek hai, ab main payment confirmation ke liye call kar sakta hoon.",gala,HI HI HI HI HI HI EN EN HI HI EN HI HI HI
+201,"Kal office mein mera gala dard kar raha tha, phir bhi bahut kaam karna pada.",gala,HI EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+202,Train mein khana khate waqt mera gala achanak dard karne laga.,gala,EN HI HI HI HI HI HI HI HI HI HI
+203,"Mera gala kharab tha, isliye Maa ke ghar ke paas hospital mein operation karwana pada.",gala,HI HI HI HI HI HI HI HI HI HI EN HI EN HI HI
+204,Phone par zyada der baat karne ke baad mera gala sookhne lagta hai.,gala,EN HI HI HI HI HI HI HI HI HI HI HI HI
+205,Mall mein shopping karte waqt mera gala dard karne laga.,gala,EN HI EN HI HI HI HI HI HI HI
+206,Meri dadi ka gala bhi meri tarah jaldi kharab ho jata hai.,gala,HI HI HI HI HI HI HI HI HI HI HI HI
+207,Pehli baar bus se travel karte waqt mera gala dard karne laga.,gala,HI HI EN HI EN HI HI HI HI HI HI HI
+208,"Mujhe payment ke liye call karni thi, lekin mera gala dard kar raha tha, isliye dikkat hui.",gala,HI EN HI HI EN HI HI HI HI HI HI HI HI HI HI HI HI
+209,Office mein kaam karte-karte mera gala kharab ho gaya.,gala,EN HI HI HI HI HI HI HI HI
+210,"Mere ghar wale kehte hain ki mera gala thoda bhaari rehta hai, isliye awaaz heavy lagti hai.",gala,HI HI HI HI HI HI HI HI HI HI HI HI HI HI EN HI HI
+211,Travel karte waqt mera gala kharab ho jata hai; aap apne gale ka dhyan kaise rakhte hain?,gala,EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+212,Mummy ne kaha tha ki apna gala cover karke rakhna.,gala,HI HI HI HI HI HI HI EN HI HI
+213,Gala kharab hone par hum office se chhutti lete hain aur phir doctor ke paas jaate hain.,gala,HI HI HI HI HI EN HI HI HI HI HI HI HI HI HI HI HI
+214,Mere papa ne gala event ke liye mera credit card bill pay kar diya hai.,gala,HI HI HI EN EN HI HI HI EN EN EN EN HI HI HI
+215,Hamare bhaiya ki shaadi ke gala event mein bahut maza aaya.,gala,HI HI HI HI HI EN EN HI HI HI HI
+216,Main is gala event ke liye special dress shopping kar raha hoon.,gala,HI HI EN EN HI HI EN EN EN HI HI HI
+217,Hum gala event mein jaane ke liye flight booking kar rahe hain.,gala,HI EN EN HI HI HI HI EN EN HI HI HI
+218,Maine gala event ke liye bahut saara khana order kiya hai.,gala,HI EN EN HI HI HI HI HI EN HI HI
+219,Mere office mein ek gala event plan karna pad raha hai.,gala,HI EN HI HI EN EN EN HI HI HI HI
+220,Us gala event mein meri family bhi aayegi.,gala,HI EN EN HI HI EN HI HI
+221,Gala event ki tayari ke liye maine laptop repair karwane ko tech support ko call kiya.,gala,EN EN HI HI HI HI HI EN EN HI HI EN EN HI EN HI
+222,Mujhe gala event ke liye bade dinner ki planning bhi karni hai.,gala,HI EN EN HI HI HI EN HI EN HI HI HI
+223,"Office gala ke liye aapko jo bhi cheez chahiye, mujhe batao.",gala,EN EN HI HI HI HI HI HI HI HI HI
+224,Maine gala event ke din ke liye bus ticket online book kar liya; bahut fun hoga.,gala,HI EN EN HI HI HI HI EN EN EN EN HI HI HI EN HI
+225,"Aaj restaurant mein khana bahut achha tha, lekin gala event ka environment thoda odd laga.",gala,HI EN HI HI HI HI HI HI EN EN HI EN HI EN HI
+226,"Meri beti ne baithkar gala event ki planning kar di, aur main uski madad karta raha.",gala,HI HI HI HI EN EN HI EN HI HI HI HI HI HI HI HI
+227,Aaj shopping ke liye gaya tha; gala event ka scene bahut achha tha.,gala,HI EN HI HI HI HI EN EN HI EN HI HI HI
+228,Maine ek support ticket submit kiya tha; gala event mein us issue par baat karna theek rahega.,gala,HI HI EN EN EN HI HI EN EN HI HI EN HI HI HI HI HI
+229,Meri chhoti behen ke saath gala event mein aapka kya plan hai?,gala,HI HI HI HI HI EN EN HI HI HI EN HI
+230,Bus tickets online book karne mein problem aayi; gala event ke liye booking kaise karni hai?,gala,EN EN EN EN HI HI EN HI EN EN HI HI EN HI HI HI
+231,Aaj ke gala event ke liye apne saare documents check karke le aao.,gala,HI HI EN EN HI HI HI HI EN EN HI HI HI
+232,"Meri maa ne office mein ek gala event organize kiya, aur mujhe bhi invite kiya gaya.",gala,HI HI HI EN HI HI EN EN EN HI HI HI HI EN HI HI
+233,Mere friend ne mujhe gala event ke liye payment details batayi hain.,gala,HI EN HI HI EN EN HI HI EN EN HI HI
+234,Main aur mere bhai ne shopping center mein ek gala event plan karne ka socha hai.,gala,HI HI HI HI HI EN EN HI HI EN EN EN HI HI HI HI
+235,Gala event ke time payment app mein issue ho gaya tha.,gala,EN EN HI EN EN EN HI EN HI HI HI
+236,Mujhe gala event se pehle tech support ko call karna padega.,gala,HI EN EN HI HI EN EN HI EN HI HI
+237,Aaj ke gala event ke liye main home par hi rahoonga; office nahi jaunga.,gala,HI HI EN EN HI HI HI EN HI HI HI EN HI HI

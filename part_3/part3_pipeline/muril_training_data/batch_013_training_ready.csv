@@ -1,0 +1,51 @@
+sentence_id,sentence,target,corrected_labels
+2974,Gaon ke purane vat ke aas-paas mobile ka signal nahi aata.,vat,HI HI HI HI HI HI EN HI EN HI HI
+2975,Bachche vat ke neeche baithkar pizza kha rahe the.,vat,HI HI HI HI HI EN HI HI HI
+2976,Mandir ke paas waale vat ki chhaya mein bahut thandak hai.,vat,HI HI HI HI HI HI HI HI HI HI HI
+2977,Vat ke ped ki jadein zameen tak latakti hain.,vat,HI HI HI HI HI HI HI HI HI
+2978,Vat Savitri ke din auratein vat ki pooja karti hain.,vat,HI NAME HI HI HI HI HI HI HI HI
+2979,Maine vat ke neeche family ki ek bahut achhi photo kheenchi.,vat,HI HI HI HI EN HI HI HI HI EN HI
+2980,Office ke bahar vat ki chhaya mein lunch karne ka plan hai.,vat,EN HI HI HI HI HI HI EN HI HI EN HI
+2981,Travel app ne gaon ke sabse purane vat tak ka raasta dikhaya.,vat,EN EN HI HI HI HI HI HI HI HI HI HI
+2982,"Sabse pehle vat ke paas chalo, phir shopping karenge.",vat,HI HI HI HI HI HI HI EN HI
+2983,Gaon ki panchayat vat ke neeche lagti hai.,vat,HI HI HI HI HI HI HI HI
+2984,Meri family ne vat ke neeche picnic plan kiya hai.,vat,HI EN HI HI HI HI EN EN HI HI
+2985,Dadi kehti hain ki vat ka ped saikdon saal jeeta hai.,vat,HI HI HI HI HI HI HI HI HI HI HI
+2986,Vat ke peeche se kisi ne mujhe awaaz di.,vat,HI HI HI HI HI HI HI HI HI
+2987,"Bhaiya, is vat ka ped kitna vishaal hai!",vat,HI HI HI HI HI HI HI HI
+2988,Kahaani mein raja vat ke neeche aaraam kar raha tha.,vat,HI HI HI HI HI HI HI HI HI HI
+2989,Maine vat ke paas ek chhota sa dhaba khola hai.,vat,HI HI HI HI HI HI HI HI HI HI
+2990,Vat ki daadhi jaisi jadein bachchon ko bahut pasand hain.,vat,HI HI HI HI HI HI HI HI HI HI
+2991,Vat ke neeche baithe chai waale bhaiya ke paas charging point hai.,vat,HI HI HI HI HI HI HI HI HI EN EN HI
+2992,Travel karte waqt humne nadi kinaare ek vishaal vat dekha.,vat,EN HI HI HI HI HI HI HI HI HI
+2993,Purane vat ke paas ek naya store khul gaya hai.,vat,HI HI HI HI HI HI EN HI HI HI
+2994,Pita ka pyaar vat ki chhaya jaisa hota hai.,vat,HI HI HI HI HI HI HI HI HI
+2995,Vat ke patton se maa ne pooja ki thaali sajaayi.,vat,HI HI HI HI HI HI HI HI HI HI
+2996,Meri trip ka sabse sundar spot ek purana vat tha.,vat,HI EN HI HI HI EN HI HI HI HI
+2997,Aaj humne vat ke neeche baithkar khana khaya.,vat,HI HI HI HI HI HI HI HI
+2998,"Chalo, vat ke neeche baithkar ek chai pee lete hain.",vat,HI HI HI HI HI HI HI HI HI HI
+2999,Factory mein rang ke liye ek bada vat rakha hai.,vat,EN HI HI HI HI HI HI EN HI HI
+3000,Office canteen mein daal banane ke liye ek steel vat lagwaya gaya.,vat,EN EN HI HI HI HI HI HI EN EN HI HI
+3001,Dairy mein doodh ko ek bade vat mein store karte hain.,vat,EN HI HI HI HI HI EN HI EN HI HI
+3002,"Papa ne kitchen mein ek bada vat lagwaya, ab hum samose banayenge.",vat,HI HI EN HI HI HI EN HI HI HI HI HI
+3003,Factory visit mein maine chocolate ka vat dekha.,vat,EN EN HI HI EN HI EN HI
+3004,Maa ne achaar rakhne ke liye ek chhota vat liya.,vat,HI HI HI HI HI HI HI HI EN HI
+3005,Brewery mein beer ek bade vat mein ferment hoti hai.,vat,EN HI EN HI HI EN HI EN HI HI
+3006,Halwai ne mithai ki chaashni ek bade vat mein banayi.,vat,HI HI HI HI HI HI HI EN HI HI
+3007,Plant mein paani ek filter vat se hokar aata hai.,vat,EN HI HI HI EN EN HI HI HI HI
+3008,Vat mein pehle se hi paani bhara tha.,vat,EN HI HI HI HI HI HI HI
+3009,Dye factory mein kapde rang ke vat mein daale jaate hain.,vat,EN EN HI HI HI HI EN HI HI HI HI
+3010,Office ki canteen ka vat kharab ho gaya hai.,vat,EN HI EN HI EN HI HI HI HI
+3011,Travel ke dauraan humne ek winery ka wine vat dekha.,vat,EN HI HI HI HI EN HI EN EN HI
+3012,Aaj canteen ke vat mein khana nahi bana.,vat,HI EN HI EN HI HI HI HI
+3013,Shaadi ke khane ke liye do bade vat mangwaye gaye.,vat,HI HI HI HI HI HI HI EN HI HI
+3014,Shopping ke liye mujhe ek plastic vat chahiye.,vat,EN HI HI HI HI EN EN HI
+3015,Factory mein har vat ki temperature computer se check hoti hai.,vat,EN HI HI EN HI EN EN HI EN HI HI
+3016,Bill mein VAT ka payment alag se dikh raha hai.,vat,EN HI EN HI EN HI HI HI HI HI
+3017,Ghar ki chhat par paani ka ek vat rakhna hai.,vat,HI HI HI HI HI HI HI EN HI HI
+3018,Bank statement mein VAT deduction dikh raha hai.,vat,EN EN HI EN EN HI HI HI
+3019,Office ke bill par VAT kitna laga hai?,vat,EN HI EN HI EN HI HI HI
+3020,Online payment mein VAT add hone se amount badh gaya.,vat,EN EN HI EN EN HI HI EN HI HI
+3021,Laptop ke bill par VAT alag se laga hai.,vat,EN HI EN HI EN HI HI HI HI
+3022,Travel voucher par VAT refund kab aayega?,vat,EN EN HI EN EN HI HI
+3023,Gaon mein anaaj ek bade vat mein store karte hain.,vat,HI HI HI HI HI EN HI EN HI HI

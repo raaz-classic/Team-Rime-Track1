@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+1224,"Sabse pehle payment counter se hat jao, phir shopping shuru karo.",hat,HI HI EN EN HI HI HI HI EN HI HI
+1225,Office mein kaam karte waqt tension se dhyan hat jaata hai.,hat,EN HI HI HI HI EN HI HI HI HI HI
+1226,"Bus stand par bheed hai, thoda peeche hat kar khade raho.",hat,EN EN HI HI HI HI HI HI HI HI HI
+1227,Kisi ke saamne se bina bole mat hat jaana.,hat,HI HI HI HI HI HI HI HI HI
+1228,"Gaadi aa rahi hai, phone chhodo aur raaste se hat jao.",hat,HI HI HI HI EN HI HI HI HI HI HI
+1229,"Bhojanalaya ke darwaze se hat jao, log andar aa rahe hain.",hat,HI HI HI HI HI HI HI HI HI HI HI
+1230,Koi aaye toh darwaze se hat jaana.,hat,HI HI HI HI HI HI HI
+1231,"Ticket confirm ho gaya, ab train ke darwaze se hat jao.",hat,EN EN HI HI HI EN HI HI HI HI HI
+1232,"Computer ke saamne se hat jao, mujhe file download karni hai.",hat,EN HI HI HI HI HI HI EN EN HI HI
+1233,"Office ke gate se hat kar khade ho, gaadi andar aayegi.",hat,EN HI EN HI HI HI HI HI HI HI HI
+1234,"Payment ki baat se mera dhyan hat gaya, isliye main aaj late ho gaya.",hat,EN HI HI HI HI HI HI HI HI HI HI EN HI HI
+1235,"Thoda hat jao, mujhe bhi corner mein baithna hai.",hat,HI HI HI HI HI EN HI HI HI
+1236,"Train ki line se thoda hat jao, toh doosron ko bhi ticket mil sakta hai.",hat,EN HI EN HI HI HI HI HI HI HI HI EN HI HI HI
+1237,"Main khana bana raha hoon, kitchen se hat jao.",hat,HI HI HI HI HI EN HI HI HI
+1238,"Bhai mujhse milna chahta tha, par main kuch minute ke liye wahan se hat gaya.",hat,HI HI HI HI HI HI HI HI EN HI HI HI HI HI HI
+1239,Shopping ki bheed se hat kar thodi der aaram karo.,hat,EN HI HI HI HI HI HI HI HI HI
+1240,"Laptop ke paas se hat jao, main uska update kar raha hoon.",hat,EN HI HI HI HI HI HI HI EN HI HI HI
+1241,"Bachche ke raaste se toy hat gaya, ab woh aaram se chal sakta hai.",hat,HI HI HI HI EN HI HI HI HI HI HI HI HI HI
+1242,"Khane ke table se hat jao, abhi khane ka time nahi hua.",hat,HI HI EN HI HI HI HI HI HI EN HI HI
+1243,Payment counter se hat kar ek baar phir confirm karo.,hat,EN EN HI HI HI HI HI HI EN HI
+1244,"Office mein bura lag raha hai, thodi der desk se hat kar fresh air lo.",hat,EN HI HI HI HI HI HI HI EN HI HI HI EN EN HI
+1245,"Booking confirm ho gayi, ab counter se hat jao aur doosron ko pay karne do.",hat,EN EN HI HI HI EN HI HI HI HI HI HI EN HI HI
+1246,Lunch banane se pehle table se saara saamaan hat gaya.,hat,EN HI HI HI EN HI HI HI HI HI
+1247,Family ke saath baithkar socha ki faltu kaamon se hat kar apna kaam karo.,hat,EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+1248,Shop ke counter se hat kar product ki details dekh lo.,hat,EN HI EN HI HI HI EN HI EN HI HI
+1249,Main office aata hoon toh apna hat pehen kar aata hoon.,hat,HI EN HI HI HI HI EN HI HI HI HI
+1250,"Dhoop bahut tez hai, bahar jaane se pehle hat pehen lo.",hat,HI HI HI HI HI HI HI HI EN HI HI
+1251,Hum logon ne travel ke liye naye hat khareede hain.,hat,HI HI HI EN HI HI HI EN HI HI
+1252,Mere dost ne online shopping karke ek naya hat liya hai.,hat,HI HI HI EN EN HI HI HI EN HI HI
+1253,Bhai ne birthday party ke liye ek funny hat banaya hai.,hat,HI HI EN EN HI HI HI EN EN HI HI
+1254,"Yeh hat bahut bura lag raha hai, maine doosra order kar diya.",hat,HI EN HI HI HI HI HI HI HI EN HI HI
+1255,Office ki shelf par tumhara hat dikh raha hai.,hat,EN HI EN HI HI EN HI HI HI
+1256,Maine courier se apna hat wapas bheja kyunki size galat tha.,hat,HI EN HI HI EN HI HI HI EN HI HI
+1257,"Aaj construction site par meeting hai, isliye safety hat pehenna padega.",hat,HI EN EN HI EN HI HI EN EN HI HI
+1258,Maine apna favourite hat liya hai jo meri family ko bhi pasand hai.,hat,HI HI EN EN HI HI HI HI EN HI HI HI HI
+1259,Maine online shopping se ek naya hat kharida.,hat,HI EN EN HI HI HI EN HI
+1260,Office mein sabko pata hai ki boss ko hat pehenne ka bahut shauq hai.,hat,EN HI HI HI HI HI EN HI EN HI HI HI HI HI
+1261,Cowboy hat pehen kar mera bhai bahut funny lag raha tha.,hat,EN EN HI HI HI HI HI EN HI HI HI
+1262,Main bhai se pooch raha hoon ki uske bag mein mera hat hai kya.,hat,HI HI HI HI HI HI HI HI EN HI HI EN HI HI
+1263,Meri mummy ke paas ek naya straw hat hai.,hat,HI HI HI HI HI HI EN EN HI
+1264,Office meeting mein maine apna hat table par rakh diya.,hat,EN EN HI HI HI EN EN HI HI HI
+1265,Restaurant mein waiter ne chef ka hat pehna hua tha.,hat,EN HI EN HI EN HI EN HI HI HI
+1266,Hawa itni tez thi ki mera hat udd gaya.,hat,HI HI HI HI HI HI EN HI HI
+1267,Payment counter waala ek laal hat pehne hue tha.,hat,EN EN HI HI HI EN HI HI HI
+1268,Office pahunchte hi hum apna hat utaar dete hain.,hat,EN HI HI HI HI EN HI HI HI
+1269,Train mein ek aadmi ne apna hat seat par chhod diya.,hat,EN HI HI HI HI HI EN EN HI HI HI
+1270,Aaj mere bhai ka hat kho gaya.,hat,HI HI HI HI EN HI HI
+1271,Shopping karte samay hat aur scarf dono milenge.,hat,EN HI HI EN HI EN HI HI
+1272,Christmas party mein sabko Santa hat diya gaya.,hat,EN EN HI HI EN EN HI HI
+1273,Garmi mein kisaanon ke liye hat bahut zaroori hai.,hat,HI HI HI HI HI EN HI HI HI
+1274,Thand mein mere lab phat gaye hain.,lab,HI HI HI HI HI HI HI
+1275,Uske lab par ek pyaari si muskaan thi.,lab,HI HI HI HI HI HI HI HI
+1276,Gussa itna tha ki uske lab kaanp rahe the.,lab,HI HI HI HI HI HI HI HI HI
+1277,Sardi mein lab ke liye lip balm lagana zaroori hai.,lab,HI HI HI HI HI EN EN HI HI HI
+1278,"Usne kuch nahi kaha, bas lab hila diye.",lab,HI HI HI HI HI HI HI HI
+1279,"Mere lab sookh gaye hain, paani do.",lab,HI HI HI HI HI HI HI
+1280,Garam chai peene se mera lab jal gaya.,lab,HI HI HI HI HI HI HI HI
+1281,Shaayar ne uske lab ki tareef mein ek sher likha.,lab,HI HI HI HI HI HI HI HI HI HI
+1282,Payment ki khabar sunte hi uske lab par smile aa gayi.,lab,EN HI HI HI HI HI HI HI EN HI HI
+1283,Mere bhai ke lab par chot lagi hai.,lab,HI HI HI HI HI HI HI HI
+1284,Mirchi waala khana khaakar mere lab jalne lage.,lab,HI HI HI HI HI HI HI HI
+1285,Uske lab gulaab ki tarah laal hain.,lab,HI HI HI HI HI HI HI
+1286,Thandi hawa ki wajah se sabke lab phat rahe hain.,lab,HI HI HI HI HI HI HI HI HI HI
+1287,Doctor ne lab ki sujan ke liye cream di.,lab,EN HI HI HI HI HI HI EN HI
+1288,Bachche ke lab par chocolate lagi hui hai.,lab,HI HI HI HI EN HI HI HI
+1289,Maa ke lab par hamesha duaayein rehti hain.,lab,HI HI HI HI HI HI HI HI
+1290,Woh lab dabaakar hans rahi thi.,lab,HI HI HI HI HI HI
+1291,Uske lab se ek bhi shabd nahi nikla.,lab,HI HI HI HI HI HI HI HI
+1292,Dadi ne mere lab par shahad laga diya.,lab,HI HI HI HI HI HI HI HI
+1293,Uske lab kaanp rahe the jab usne sach bataya.,lab,HI HI HI HI HI HI HI HI HI
+1294,Bus mein thand se mere lab neele pad gaye.,lab,EN HI HI HI HI HI HI HI HI
+1295,Mere lab par aate-aate baat ruk gayi.,lab,HI HI HI HI HI HI HI
+1296,Problem solve hote hi uske lab muskura uthe.,lab,EN EN HI HI HI HI HI HI
+1297,Usne lab band rakhe aur kuch nahi bola.,lab,HI HI HI HI HI HI HI HI
+1298,Travel ke dauraan dhoop se mere lab sookh gaye.,lab,EN HI HI HI HI HI HI HI HI
+1299,Humare office ke lab mein naya instrument install hua hai.,lab,HI EN HI EN HI HI EN EN HI HI
+1300,Payment lab ke reception par karo.,lab,EN EN HI EN HI HI
+1301,Maine lab jaane ke liye bus book ki.,lab,HI EN HI HI HI EN EN HI
+1302,Aaj lab mein kitne log the?,lab,HI EN HI HI HI HI
+1303,Hum log ek research lab mein kaam karte hain.,lab,HI HI HI EN EN HI HI HI HI
+1304,"Sabse pehle lab mein sample check karo, phir shopping chalo.",lab,HI HI EN HI EN EN HI HI EN HI
+1305,Main apna laptop computer lab mein le gaya.,lab,HI HI EN EN EN HI HI HI
+1306,Yeh food package lab mein test kiya gaya hai.,lab,HI EN EN EN HI EN HI HI HI
+1307,College ka computer lab aaj band hai.,lab,EN HI EN EN HI HI HI
+1308,Kal school ke science lab mein practical hai.,lab,HI EN HI EN EN HI EN HI
+1309,"Maine lab mein test karwaya, ab results ka wait kar raha hoon.",lab,HI EN HI EN HI HI EN HI EN HI HI HI
+1310,Office waalon ne payment portal ko testing lab se connect kar diya.,lab,EN HI HI EN EN HI EN EN HI EN HI HI
+1311,Lab ki report online aa gayi hai.,lab,EN HI EN EN HI HI HI
+1312,Mummy ne kaha ki khana lab jaisa saaf kitchen mein banna chahiye.,lab,HI HI HI HI HI EN HI HI EN HI HI HI
+1313,Phone ke naye updates pehle tech lab mein test hote hain.,lab,EN HI HI EN HI EN EN HI EN HI HI
+1314,Sabse pehle lab mein blood test karwana padega.,lab,HI HI EN HI EN EN HI HI
+1315,Didi ne lab test par online discount liya.,lab,HI HI EN EN HI EN EN HI
+1316,Papa ke office mein ek bada lab hai.,lab,HI HI EN HI HI HI EN HI
+1317,Mobile ki battery lab mein test karwayi.,lab,EN HI EN EN HI EN HI
+1318,Lab mein test hua aur result theek aaya.,lab,EN HI EN HI HI EN HI HI
+1319,Mujhe aaj office ke lab mein bahut kaam karna hai.,lab,HI HI EN HI EN HI HI HI HI HI
+1320,Apni payment lab ke counter par confirm karwa do.,lab,HI EN EN HI EN HI EN HI HI
+1321,Family doctor ne kaha ki mere test lab mein karwa lo.,lab,EN EN HI HI HI HI EN EN HI HI HI
+1322,Is lab mein naye equipment ki shopping ho rahi hai.,lab,HI EN HI HI EN HI EN HI HI HI
+1323,Meri bhatiji lab mein research karti hai.,lab,HI HI EN HI EN HI HI
+1324,Meri payment mein itna time kyun lag raha hai?,lag,HI EN HI HI EN HI HI HI HI
+1325,"Bhaiya, aap aaj thake hue lag rahe ho.",lag,HI HI HI HI HI HI HI HI
+1326,"Ek baat kehni hai, aaj kuch achha nahi lag raha.",lag,HI HI HI HI HI HI HI HI HI HI
+1327,Meri family ke saath rehkar bahut achha lag raha hai.,lag,HI EN HI HI HI HI HI HI HI HI
+1328,"Payment fail ho gaya, mujhe dar lag raha hai ki ab kya karun.",lag,EN EN HI HI HI HI HI HI HI HI HI HI HI
+1329,Office pahunchne mein roz ek ghanta lag jaata hai.,lag,EN HI HI HI HI HI HI HI HI
+1330,"Bhookh lag rahi hai, kya kuch khaane ko hai?",lag,HI HI HI HI HI HI HI HI HI
+1331,Bhai se milne gaya toh wahan bahut achha lag gaya.,lag,HI HI HI HI HI HI HI HI HI HI
+1332,"Phone mein charger lag gaya, kya ab bhi problem hai?",lag,EN HI EN HI HI HI HI HI EN HI
+1333,Aaj shopping mein poora din lag gaya.,lag,HI EN HI HI HI HI HI
+1334,Aaj office mein kaam bahut zyada lag raha hai.,lag,HI EN HI HI HI HI HI HI HI
+1335,"Family ke liye naye kapde khareede, sab bahut sundar lag rahe hain.",lag,EN HI HI HI HI HI HI HI HI HI HI HI
+1336,"Yahan ka mausam badal gaya hai, sab kuch naya lag raha hai.",lag,HI HI HI HI HI HI HI HI HI HI HI HI
+1337,"Meri payment ho gayi thi, par update hone mein time lag raha hai.",lag,HI EN HI HI HI HI EN HI HI EN HI HI HI
+1338,Bus ticket book karne mein bas do minute lag gaye.,lag,EN EN EN HI HI HI HI EN HI HI
+1339,"Mere phone mein virus lag gaya hai, help karo.",lag,HI EN HI EN HI HI HI EN HI
+1340,"Shopping list ban gayi, ab sab kuch poora lag raha hai.",lag,EN EN HI HI HI HI HI HI HI HI HI
+1341,Maine nayi recipe try ki aur sabko bahut achhi lag rahi hai.,lag,HI HI EN EN HI HI HI HI HI HI HI HI
+1342,"Travel ticket confirm hone mein time lag gaya, ab chalo.",lag,EN EN EN HI HI EN HI HI HI HI
+1343,"Yeh problem mushkil lag rahi hai, ek baar aur try karo.",lag,HI EN HI HI HI HI HI HI HI EN HI
+1344,Train ki booking mein bahut der lag gayi.,lag,EN HI EN HI HI HI HI HI
+1345,Yeh naya shirt mujh par bahut achha lag raha hai.,lag,HI HI EN HI HI HI HI HI HI HI
+1346,Office meeting ke baad bachche khelne lag gaye.,lag,EN EN HI HI HI HI HI HI
+1347,Mera bachcha mujhse lag kar ro raha hai.,lag,HI HI HI HI HI HI HI HI
+1348,Office ki meetings bahut lambi lag rahi hain.,lag,EN HI EN HI HI HI HI HI
+1349,"Video call mein bahut lag hai, aawaz kat rahi hai.",lag,EN EN HI HI EN HI HI HI HI HI
+1350,Online payment karte hue app mein lag aa raha hai.,lag,EN EN HI HI EN HI EN HI HI HI
+1351,Game mein itna lag hai ki main khel hi nahi pa raha.,lag,EN HI HI EN HI HI HI HI HI HI HI HI
+1352,"Airport ke Wi-Fi mein bahut lag hai, check-in page load nahi ho raha.",lag,EN HI EN HI HI EN HI EN EN EN HI HI HI
+1353,Jet lag ki wajah se main poora din soya raha.,lag,EN EN HI HI HI HI HI HI HI HI
+1354,Shopping app mein lag ki wajah se order do baar place ho gaya.,lag,EN EN HI EN HI HI HI EN HI HI EN HI HI
+1355,"Bhai ke phone mein bahut lag hai, use naya phone chahiye.",lag,HI HI EN HI HI EN HI EN HI EN HI
+1356,College ke computer mein itna lag hai ki kaam nahi ho pata.,lag,EN HI EN HI HI EN HI HI HI HI HI HI
+1357,"Laptop update karke dekho, nahi toh system mein lag aata rahega.",lag,EN EN HI HI HI HI EN HI EN HI HI
+1358,"Payment page par thoda lag hai, wait karo.",lag,EN EN HI HI EN HI EN HI
+1359,Office ke video meeting mein lag ki wajah se kuch samajh nahi aaya.,lag,EN HI EN EN HI EN HI HI HI HI HI HI HI
+1360,Train mein network lag ki wajah se ticket download nahi hua.,lag,EN HI EN EN HI HI HI EN EN HI HI
+1361,"Bhaiya, aapke stream mein bahut lag hai.",lag,HI HI EN HI HI EN HI
+1362,Shopping website par itna lag hai ki page khul hi nahi raha.,lag,EN EN HI HI EN HI HI EN HI HI HI HI
+1363,App update karne ke baad bhi lag khatam nahi hua.,lag,EN EN HI HI HI HI EN HI HI HI
+1364,Papa ke saath travel ke baad mujhe jet lag ho gaya.,lag,HI HI HI EN HI HI HI EN EN HI HI
+1365,Bhai ke phone mein gaming ke time lag hota hai.,lag,HI HI EN HI EN HI EN EN HI HI
+1366,Baarish ki wajah se internet mein bahut lag hai.,lag,HI HI HI HI EN HI HI EN HI
+1367,Lambi flight ke baad jet lag se main thak gaya hoon.,lag,HI EN HI HI EN EN HI HI HI HI HI
+1368,Recipe video mein lag ki wajah se main step miss kar gaya.,lag,EN EN HI EN HI HI HI HI EN EN HI HI
+1369,Family video call mein lag ki wajah se sab ek saath bol rahe the.,lag,EN EN EN HI EN HI HI HI HI HI HI HI HI HI
+1370,Shopping app ke payment process mein lag aa raha hai.,lag,EN EN HI EN EN HI EN HI HI HI
+1371,"Wi-Fi signal mein lag hai, humein naya router setup karna padega.",lag,EN EN HI EN HI HI HI EN EN HI HI
+1372,Server lag ki wajah se meri payment ab tak pending hai.,lag,EN EN HI HI HI HI EN HI HI EN HI
+1373,"Online meeting mein lag na ho, isliye achha internet use karo.",lag,EN EN HI EN HI HI HI HI EN EN HI
+1374,"Credit card ki payment abhi kar lo, warna late fee lag jayegi.",lo,EN EN HI EN HI HI HI HI EN EN HI HI
+1375,"Office mein chai bana lo, baaki log bhi aane waale hain.",lo,EN HI HI HI HI HI HI HI HI HI HI
+1376,"Sabse pehle train ka ticket book kar lo, nahi toh seat nahi milegi.",lo,HI HI EN HI EN EN HI HI HI HI EN HI HI
+1377,Aaj ki party ke liye chicken tikka order kar lo.,lo,HI HI EN HI HI EN HI EN HI HI
+1378,Bhaiya ke birthday ke liye yeh gift lo aur unhe de do.,lo,HI HI EN HI HI HI EN HI HI HI HI HI
+1379,"Shopping center ke bahar parking mil gayi hai, gaadi yahan laga lo.",lo,EN EN HI HI EN HI HI HI HI HI HI HI
+1380,"Internet slow hai, router restart kar lo.",lo,EN EN HI EN EN HI HI
+1381,"Ek baar phir call kar lo, pata chal jayega woh kahan hai.",lo,HI HI HI EN HI HI HI HI HI HI HI HI
+1382,"Yeh nayi dress lo, aur mere liye bhi ek order kar do.",lo,HI HI EN HI HI HI HI HI HI EN HI HI
+1383,"Laptop ka software update kar lo, phir login karo.",lo,EN HI EN EN HI HI HI EN HI
+1384,"Lo, aapka payment confirm ho gaya.",lo,HI HI EN EN HI HI
+1385,"Office ka form bharna hai, yeh pen lo.",lo,EN HI EN HI HI HI EN HI
+1386,"Lo, plane mein tumhari seat book kar di.",lo,HI EN HI HI EN EN HI HI
+1387,"Lo, mera bhai bhi dost ke saath travel par nikal gaya.",lo,HI HI HI HI HI HI HI EN HI HI HI
+1388,Yeh paise lo aur jitni chaho shopping karo.,lo,HI HI HI HI HI HI EN HI
+1389,"Lo, laptop ke software mein phir problem aa gayi.",lo,HI EN HI EN HI HI EN HI HI
+1390,"Doodh ke saath biscuit lo, bhookh mit jayegi.",lo,HI HI HI EN HI HI HI HI
+1391,"Lo, mera phone number note kar lo.",lo,HI HI EN EN EN HI HI
+1392,Office ke liye extra copy saath le lo.,lo,EN HI HI EN EN HI HI HI
+1393,"Poore mahine ka bill aa gaya hai, lo ab payment kar do.",lo,HI HI HI EN HI HI HI HI HI EN HI HI
+1394,"Office ka kaam baaki hai, toh aaj hi kar lo.",lo,EN HI HI HI HI HI HI HI HI HI
+1395,"Lo, airplane ki tickets book ho gayi.",lo,HI EN HI EN EN HI HI
+1396,"Mera dost mil gaya, lo uska number.",lo,HI HI HI HI HI HI EN
+1397,"Hum raasta bhatak gaye the, lo ab sahi jagah pahunch gaye.",lo,HI HI HI HI HI HI HI HI HI HI HI
+1398,"Mera favourite dish butter chicken hai, lo iski recipe.",lo,HI EN EN EN EN HI HI HI EN
+1399,"Maine payment pending mein dekha, and lo and behold, paise wapas aa gaye.",lo,HI EN EN HI HI EN EN EN EN HI HI HI HI
+1400,"Office mein setup karne gaye, and lo and behold, sab kuch pehle se ready tha.",lo,EN HI EN HI HI EN EN EN EN HI HI HI HI EN HI
+1401,"Mumbai mein ticket dhoondh rahe the, and lo and behold, ek seat mil gayi.",lo,NAME HI EN HI HI HI EN EN EN EN HI EN HI HI
+1402,"Hum khana order karne wale the, and lo and behold, dost pizza le aaya.",lo,HI HI EN HI HI HI EN EN EN EN HI EN HI HI
+1403,"Maa ke liye gift dhoondh raha tha, and lo and behold, unka favourite perfume sale par tha.",lo,HI HI HI EN HI HI HI EN EN EN EN HI EN EN EN HI HI
+1404,"Online shopping kar raha tha, and lo and behold, wahi product free mein mil gaya.",lo,EN EN HI HI HI EN EN EN EN HI EN EN HI HI HI
+1405,"Tech support ko call karne wala tha, and lo and behold, issue apne aap fix ho gaya.",lo,EN EN HI EN HI HI HI EN EN EN EN EN HI HI EN HI HI
+1406,"College ka result dekha, and lo and behold, main topper tha.",lo,EN HI EN HI EN EN EN EN HI EN HI
+1407,"Market mein sahi rate dhoondh rahe the, and lo and behold, ek dukaan par fifty percent off tha.",lo,EN HI HI EN HI HI HI EN EN EN EN HI HI HI EN EN EN HI
+1408,"Battery khatam hone wali thi, and lo and behold, ek charging point dikh gaya.",lo,EN HI HI HI HI EN EN EN EN HI EN EN HI HI
+1409,"Maine payment bheja, and lo and behold, turant confirmation aa gaya.",lo,HI EN HI EN EN EN EN HI EN HI HI
+1410,"Office mein naya project aaya, and lo and behold, mujhe team lead bana diya.",lo,EN HI HI EN HI EN EN EN EN HI EN EN HI HI
+1411,"Train ticket waitlist mein tha, and lo and behold, confirm ho gaya.",lo,EN EN EN HI HI EN EN EN EN EN HI HI
+1412,"Naya restaurant try kiya, and lo and behold, wahan ka khana amazing tha.",lo,HI EN EN HI EN EN EN EN HI HI HI EN HI
+1413,"Shaadi mein gaye, and lo and behold, wahan purane dost mil gaye.",lo,HI HI HI EN EN EN EN HI HI HI HI HI
+1414,"Shopping se pehle offers dekhe, and lo and behold, bade discounts the.",lo,EN HI HI EN HI EN EN EN EN HI EN HI
+1415,"Computer start nahi ho raha tha, and lo and behold, plug hi nikla hua tha.",lo,EN EN HI HI HI HI EN EN EN EN EN HI HI HI HI
+1416,"Bus ka platform dhoondh rahe the, and lo and behold, bus wahin khadi thi.",lo,EN HI EN HI HI HI EN EN EN EN EN HI HI HI
+1417,"Phone ki battery khatam ho rahi thi, and lo and behold, bag mein charger mil gaya.",lo,EN HI EN HI HI HI HI EN EN EN EN EN HI EN HI HI
+1418,"Nayi dress pehni, and lo and behold, sab tareef karne lage.",lo,HI EN HI EN EN EN EN HI HI HI HI
+1419,"Payment ki tension thi, and lo and behold, clear ho gaya.",lo,EN HI EN HI EN EN EN EN EN HI HI
+1420,"Office mein bahut kaam tha, and lo and behold, boss ne chhutti de di.",lo,EN HI HI HI HI EN EN EN EN EN HI HI HI HI
+1421,"Train late thi, and lo and behold, time par pahunch gaye.",lo,EN EN HI EN EN EN EN EN HI HI HI
+1422,"Bahut saari dishes banayi, and lo and behold, sab khatam ho gayi.",lo,HI HI EN HI EN EN EN EN HI HI HI HI
+1423,"Didi ne surprise party plan ki, and lo and behold, sab log aa gaye.",lo,HI HI EN EN EN HI EN EN EN EN HI HI HI HI
+1424,Paytm par payment karte-karte mama ne ek aur account khol liya.,mama,NAME HI EN HI HI HI HI HI EN HI HI
+1425,"Office mein baat chal rahi thi, tabhi mama ne meeting schedule karwa di.",mama,EN HI HI HI HI HI HI HI HI EN EN HI HI
+1426,Travel ke liye passports ready karne ka plan mama ne banaya tha.,mama,EN HI HI EN EN HI HI EN HI HI HI HI
+1427,"Kya aapko pata hai, mama ne apni saari recipes humein de di hain.",mama,HI HI HI HI HI HI HI HI EN HI HI HI HI
+1428,Meri behen mama ki shop par jaane ka plan bana rahi hai.,mama,HI HI HI HI EN HI HI HI EN HI HI HI
+1429,"Mujhe smartphone ka support chahiye tha, mama ne technical support ke baare mein bataya.",mama,HI EN HI EN HI HI HI HI EN EN HI HI HI HI
+1430,Mere mama ne ek nayi car khareedi hai.,mama,HI HI HI HI HI EN HI HI
+1431,"Mera laptop kahan hai, maine mama se poocha hai.",mama,HI EN HI HI HI HI HI HI HI
+1432,"Mere mama ne ek naya account banaya hai, isliye purane se payment nahi hoga.",mama,HI HI HI HI HI EN HI HI HI HI HI EN HI HI
+1433,Mere mama ne ek nayi website launch ki hai.,mama,HI HI HI HI HI EN EN HI HI
+1434,Humne mama se request ki thi ki payment tees din ke andar kar denge.,mama,HI HI HI EN HI HI HI EN HI HI HI HI HI HI
+1435,"Mumbai se Delhi ki flight book kar di hai, yeh mama ka suggestion tha.",mama,NAME HI NAME HI EN EN HI HI HI HI HI HI EN HI
+1436,Kal mama ke saath pizza order karne ka plan hai.,mama,HI HI HI HI EN EN HI HI EN HI
+1437,"Bhaiya ne phone upgrade kiya hai, mama bhi dekh rahe hain.",mama,HI HI EN EN HI HI HI HI HI HI HI
+1438,Office mein meeting chal rahi thi tabhi mama ka call aaya.,mama,EN HI EN HI HI HI HI HI HI EN HI
+1439,Bahut samay baad mama ke saath shopping mall gaya.,mama,HI HI HI HI HI HI EN EN HI
+1440,Tech support form mein maine mama ka number daal diya hai.,mama,EN EN EN HI HI HI HI EN HI HI HI
+1441,Sabse pehle mama ko call karke yeh question poochunga.,mama,HI HI HI HI EN HI HI EN HI
+1442,"Mera mobile charge nahi ho raha, mama ke phone mein bhi yahi problem hai.",mama,HI EN EN HI HI HI HI HI EN HI HI HI EN HI
+1443,Kya mama ke paas bhi card payment ka option hai?,mama,HI HI HI HI HI EN EN HI EN HI
+1444,Office ke baad mujhe mama ke saath shopping karni hai.,mama,EN HI HI HI HI HI HI EN HI HI
+1445,Mama ne meri baat suni hi nahi.,mama,HI HI HI HI HI HI HI
+1446,Trip se lautkar main mama se milunga.,mama,EN HI HI HI HI HI HI
+1447,Mere mama ne bhi yeh app install kiya hai.,mama,HI HI HI HI HI EN EN HI HI
+1448,Mama ne bhi idli aur dosa banaya tha.,mama,HI HI HI HI HI HI HI HI
+1449,Mama ne kaha tha ki payment pehle kar lo; she is my mother.,mama,EN HI HI HI HI EN HI HI HI EN EN EN EN
+1450,"Office mein bura lag raha hai, I miss my mama.",mama,EN HI HI HI HI HI EN EN EN EN
+1451,"Train ki ticket book karna bhool gaye, mama ko bata do, she will help.",mama,EN HI EN EN HI HI HI EN HI HI HI EN EN EN
+1452,"Idli aur dosa bana liya hai, mama, come and eat.",mama,HI HI HI HI HI HI EN EN EN EN
+1453,"Bhaiya ne laptop repair kar diya, mama ko call karke bata do.",mama,HI HI EN EN HI HI EN HI EN HI HI HI
+1454,"Mama, bazaar se aate time mere liye chocolate laana.",mama,EN HI HI HI EN HI HI EN HI
+1455,"Mama ne poocha, phone par kaunsa app install karun?",mama,EN HI HI EN HI HI EN EN HI
+1456,"Hamari flight cancel ho gayi, mama ko message kar do.",mama,HI EN EN HI HI EN HI EN HI HI
+1457,"Mama, mall mein bachchon ko apne saath le jao.",mama,EN EN HI HI HI HI HI HI HI
+1458,My friend ne apni mama ka number diya hai.,mama,EN EN HI HI EN HI EN HI HI
+1459,"Aaj school mein sabki mama aayi thi, parents meeting thi.",mama,HI EN HI HI EN HI HI EN EN HI
+1460,"Mama, mobile ka internet bill bahut zyada aaya hai.",mama,EN EN HI EN EN HI HI HI HI
+1461,Kya yeh payment method safe hai? Meri mama ka experience bura raha hai.,mama,HI HI EN EN EN HI HI EN HI EN HI HI HI
+1462,"Mama, mujhe ek naya laptop chahiye.",mama,EN HI HI HI EN HI
+1463,"Mujhe aapke saath travel karna hai, mama se permission le lo.",mama,HI HI HI EN HI HI EN HI EN HI HI
+1464,"Mama, yeh app check karke batao achha hai ya nahi.",mama,EN HI EN EN HI HI HI HI HI HI
+1465,"Maine restaurant book kiya hai, mama bhi aayengi.",mama,HI EN EN HI HI EN HI HI
+1466,"Mere friend ke laptop mein problem hai, kya mama uski help kar sakti hain?",mama,HI EN HI EN HI EN HI HI EN HI EN HI HI HI
+1467,Maine naya phone purchase kiya aur mama ko bataya.,mama,HI HI EN EN HI HI EN HI HI
+1468,"Yeh ticket bahut mehenga hai, mama se discuss karte hain.",mama,HI EN HI HI HI EN HI EN HI HI
+1469,"Bhaiya, kya aapne payment complete karke mama ko bataya?",mama,HI HI HI EN EN HI EN HI HI
+1470,Mama kehti hain ki office mein sabr karna zaroori hai.,mama,EN HI HI HI EN HI HI HI HI HI
+1471,"Hum log travel plan bana rahe hain, mama bhi humare saath chalengi.",mama,HI HI EN EN HI HI HI EN HI HI HI HI
+1472,Mama kehti hain ki main butter chicken bahut achha banata hoon.,mama,EN HI HI HI HI EN EN HI HI HI HI
+1473,"Main kuch din ke liye family ke saath ghar par hoon, mama bhi yahin hain.",mama,HI HI HI HI HI EN HI HI HI HI HI EN HI HI HI

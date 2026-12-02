@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+974,Payment waali website ban gayi kya?,ban,EN HI EN HI HI HI
+975,Office mein Wi-Fi ka bill bahut zyada ban raha hai.,ban,EN HI EN HI EN HI HI HI HI HI
+976,Train ticket ki booking yahan ek badi problem ban gayi hai.,ban,EN EN HI EN HI HI HI EN HI HI HI
+977,Hamara khana yahin ban jayega.,ban,HI HI HI HI HI
+978,Naya laptop meri family ki zaroorat ban gaya tha.,ban,HI EN HI EN HI HI HI HI HI
+979,Online shopping ab sabki aadat ban gayi hai.,ban,EN EN HI HI HI HI HI HI
+980,Computer ka yeh issue ek badi problem ban gaya hai.,ban,EN HI HI EN HI HI EN HI HI HI
+981,Maine naya laptop kharida aur uska software bhi set ho kar ban gaya.,ban,HI HI EN HI HI HI EN HI EN HI HI HI HI
+982,Travel ka plan ban gaya hai.,ban,EN HI EN HI HI HI
+983,Ghar mein gas khatam hone se pehle khana ban gaya.,ban,HI HI EN HI HI HI HI HI HI HI
+984,Office mein kaam karte-karte boss ke saath meeting ka plan ban raha hai.,ban,EN HI HI HI EN HI HI EN HI EN HI HI HI
+985,"Maine aaj khana banane ka socha tha, aur abhi khana ban raha hai.",ban,HI HI HI HI HI HI HI HI HI HI HI HI HI
+986,"Payment ki receipt ban gayi hai, check kar lo.",ban,EN HI EN HI HI HI EN HI HI
+987,Office mein conference call ka schedule ban raha hai.,ban,EN HI EN EN HI EN HI HI HI
+988,"Flight do ghante late hai, toh naya plan ban sakta hai; booking change kar lo.",ban,EN HI HI EN HI HI HI EN HI HI HI EN EN HI HI
+989,Thode aur paise jod lo toh shoes ka budget ban jayega.,ban,HI HI HI HI HI HI EN HI EN HI HI
+990,Yeh app ab mobile device support ka sabse achha tool ban jayega.,ban,HI EN HI EN EN EN HI HI HI EN HI HI
+991,"Yeh naya app install karo, billing apne aap ban jayegi.",ban,HI HI EN EN HI EN HI HI HI HI
+992,Sabse pehle aapke payment ki details ban jayengi.,ban,HI HI HI EN HI EN HI HI
+993,"Mere payment ka record nahi ban paya, isliye kaam late ho gaya.",ban,HI EN HI EN HI HI HI HI HI EN HI HI
+994,Flight confirm hote hi poora travel plan ban gaya.,ban,EN EN HI HI HI EN EN HI HI
+995,Aaj shaam ko dhokla ban gaya.,ban,HI HI HI HI HI HI
+996,Meri behen ko gift mila toh woh sabse khush insaan ban gayi.,ban,HI HI HI EN HI HI HI HI HI HI HI HI
+997,"Office mein naya system ban gaya hai, ab payment online karenge.",ban,EN HI HI EN HI HI HI HI EN EN HI
+998,"Bhai ne ek restaurant suggest kiya, wahan best biryani ban kar aati hai.",ban,HI HI HI EN EN HI HI EN HI HI HI HI HI
+999,Office mein smoking par ban laga diya gaya hai.,ban,EN HI EN HI EN HI HI HI HI
+1000,Train mein bahar ka khana le jaane par ban laga diya gaya hai.,ban,EN HI HI HI HI HI HI HI EN HI HI HI HI
+1001,Mere bhai ke naye phone par kuch apps ka ban lag gaya hai.,ban,HI HI HI HI EN HI HI EN HI EN HI HI HI
+1002,Sarkar ne plastic bags par ban laga diya hai.,ban,HI HI EN EN HI EN HI HI HI
+1003,Market mein plastic par ban ke baad bhi log use kar rahe hain.,ban,EN HI EN HI EN HI HI HI HI EN HI HI HI
+1004,Family group mein kisi ko bhi ban nahi kiya gaya hai.,ban,EN EN HI HI HI HI EN HI HI HI HI
+1005,"Tickets ki black marketing par ban laga hai, par mujhe ticket mil gaya.",ban,EN HI EN EN HI EN HI HI HI HI EN HI HI
+1006,Humare office mein kisi bhi cheez par ban nahi hai.,ban,HI EN HI HI HI HI HI EN HI HI
+1007,Is payment app par government ne ban laga diya hai.,ban,HI EN EN HI EN HI EN HI HI HI
+1008,"Yeh app download karna tha, but iske upar ban hai.",ban,HI EN EN HI HI EN HI HI EN HI
+1009,Kai deshon ne travel ban hata diya hai.,ban,HI HI HI EN EN HI HI HI
+1010,Mere favourite restaurant par health department ne ban laga diya.,ban,HI EN EN HI EN EN HI EN HI HI
+1011,Is baare mein abhi tak kisi ne ban ka order nahi diya.,ban,HI HI HI HI HI HI HI EN HI EN HI HI
+1012,Yahan online shopping par koi ban nahi hai.,ban,HI EN EN HI HI EN HI HI
+1013,Kya tumhare ghar mein bhi junk food par ban hai?,ban,HI HI HI HI HI EN EN HI EN HI
+1014,Wahan jaane par ban lag gaya hai.,ban,HI HI HI EN HI HI HI
+1015,Fraud ki wajah se aapke credit card par ban laga diya gaya hai.,ban,EN HI HI HI HI EN EN HI EN HI HI HI HI
+1016,"Office ke rules ke hisaab se is cheez par ban hai, toh kya karein?",ban,EN HI EN HI HI HI HI HI HI EN HI HI HI HI
+1017,"Delhi se Mumbai jaana hai, kya bus tickets par koi ban hai?",ban,NAME HI NAME HI HI HI EN EN HI HI EN HI
+1018,Social media par us account ko ban kar diya gaya hai.,ban,EN EN HI HI EN HI EN HI HI HI HI
+1019,Behen ne poocha ki agar game mein account ban ho gaya toh kya hoga.,ban,HI HI HI HI HI EN HI EN EN HI HI HI HI HI
+1020,Aapka mobile number pehle se ban hai.,ban,HI EN EN HI HI EN HI
+1021,Is bus route par heavy vehicles ka ban hai.,ban,HI EN EN HI EN EN HI EN HI
+1022,Mera payment account ban ho gaya hai.,ban,HI EN EN EN HI HI HI
+1023,Shopping mall mein pets par ban laga diya gaya.,ban,EN EN HI EN HI EN HI HI HI
+1024,Is bar main payment kiye bina office nahi jaunga.,bar,HI HI HI EN HI HI EN HI HI
+1025,Bhai ki shaadi mein mujhe ek bar bhi invite nahi aaya.,bar,HI HI HI HI HI HI HI HI EN HI HI
+1026,"Office mein kaafi chai pee li, kya is bar bhi peena chahte ho?",bar,EN HI HI HI HI HI HI HI HI HI HI HI HI
+1027,Bhai ke saath shopping karte hue maine ek bar bhi kharab product nahi liya.,bar,HI HI HI EN HI HI HI HI HI HI HI EN HI HI
+1028,"Ek bar payment bheja tha, phir bhi abhi tak pending hai.",bar,HI HI EN HI HI HI HI HI HI EN HI
+1029,Travel agent ko bhi is bar ke plan ka kuch pata nahi hai.,bar,EN EN HI HI HI HI HI EN HI HI HI HI HI
+1030,Pichli bar office ki meeting mein bahut time laga tha.,bar,HI HI EN HI EN HI HI EN HI HI
+1031,"Kal flight delay hui thi, is bar time par pahunchne ki koshish karni chahiye.",bar,HI EN EN HI HI HI HI EN HI HI HI HI HI HI
+1032,Is restaurant ke menu mein is bar koi nayi dish nahi aayi.,bar,HI EN HI EN HI HI HI HI HI EN HI HI
+1033,"Maine trip plan kar rakhi hai, par agar is bar bhi flight late hui toh cancel kar dunga.",bar,HI EN EN HI HI HI HI HI HI HI HI EN EN HI HI EN HI HI
+1034,"Maine online payment kiya tha, lekin is bar payment fail ho raha hai.",bar,HI EN EN HI HI HI HI HI EN EN HI HI HI
+1035,"Office mein kaam kar raha tha, tabhi ek bar phir server crash ho gaya.",bar,EN HI HI HI HI HI HI HI HI HI EN EN HI HI
+1036,"Yeh ticket confirm hai, ek bar confirm hone ke baad cancel nahi kar sakte.",bar,HI EN EN HI HI HI EN HI HI HI EN HI HI HI
+1037,Woh ghar par ek bar se zyada nahi aaya.,bar,HI HI HI HI HI HI HI HI HI
+1038,"Mera order kharab hai, ek bar aur check kar do.",bar,HI EN HI HI HI HI HI EN HI HI
+1039,Main ek bar phir shopping karne chala gaya.,bar,HI HI HI HI EN HI HI HI
+1040,Us bar ke baad sab kuch theek ho gaya.,bar,HI HI HI HI HI HI HI HI HI
+1041,"Yeh app bahut achha hai, ek bar try karke dekho.",bar,HI EN HI HI HI HI HI EN HI HI
+1042,Wahan har bar jaane par kuch naya dikhta hai.,bar,HI HI HI HI HI HI HI HI HI
+1043,Aaj office mein ek bar phir overtime karna padega.,bar,HI EN HI HI HI HI EN HI HI
+1044,Hum har bar transaction ke baad payment check karte hain.,bar,HI HI HI EN HI HI EN EN HI HI
+1045,"Office mein naye project ka discussion hai, main is bar poori tayari kar raha hoon.",bar,EN HI HI EN HI EN HI HI HI HI HI HI HI HI HI
+1046,Mera phone har bar jaldi discharge ho jaata hai.,bar,HI EN HI HI HI EN HI HI HI
+1047,Main is bar bank mein apna account kholna chahta hoon.,bar,HI HI HI EN HI HI EN HI HI HI
+1048,"Office mein aaj bahut kaam hai, aur is bar koi madad bhi nahi mil rahi.",bar,EN HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+1049,"Office ke paas ek naya bar khula hai, hum shaam ko wahan jaayenge.",bar,EN HI HI HI HI EN HI HI HI HI HI HI HI
+1050,Travel agent ne bar mein milne ke baad bhi booking confirm nahi ki.,bar,EN EN HI EN HI HI HI HI HI EN EN HI HI
+1051,Kya aapko pata hai is bar mein best snacks milte hain?,bar,HI HI HI HI HI EN HI EN EN HI HI
+1052,Aaj papa ne bar jaana chhod diya.,bar,HI HI HI EN HI HI HI
+1053,Humne ek naya dhaba khola hai jo ek bar ke saamne hai.,bar,HI HI HI HI HI HI HI HI EN HI HI HI
+1054,Office party ke liye humne ek bar book kiya hai.,bar,EN EN HI HI HI HI EN EN HI HI
+1055,Mere mobile ka battery bar thoda kam ho gaya hai.,bar,HI EN HI EN EN HI HI HI HI HI
+1056,"Humare paas ek legal issue hai, aur humare lawyer bar council mein registered hain.",bar,HI HI HI EN EN HI HI HI EN EN EN HI EN HI
+1057,"Gym mein bar uthane ka pressure kitna hota hai, pata hai?",bar,EN HI EN HI HI EN HI HI HI HI HI
+1058,Office ke bar counter par ek naya manager aaya hai.,bar,EN HI EN EN HI HI HI EN HI HI
+1059,"Website ka progress bar ruka hua hai, ticket book nahi ho raha.",bar,EN HI EN EN HI HI HI EN EN HI HI HI
+1060,Laptop ke screen par ek line bar dikh raha hai.,bar,EN HI EN HI HI EN EN HI HI HI
+1061,Kya main bar mein credit card ya debit card se payment kar sakta hoon?,bar,HI HI EN HI EN EN HI EN EN HI EN HI HI HI
+1062,Hospital ke paas waale bar mein family doctor se mile.,bar,EN HI HI HI EN HI EN EN HI HI
+1063,Maine dinner ke baad ek chocolate bar khaya.,bar,HI EN HI HI HI EN EN HI
+1064,Office mein search bar mein payment ka record dhoondh raha hoon.,bar,EN HI EN EN HI EN HI EN HI HI HI
+1065,Aapka payment status bar mein dikh jayega.,bar,HI EN EN EN HI HI HI
+1066,Mera friend bar mein lawyer ban gaya hai.,bar,HI EN EN HI EN HI HI HI
+1067,Main aaj bar ka bill credit card se pay kar raha hoon.,bar,HI HI EN HI EN EN EN HI EN HI HI HI
+1068,Mera bhai yahan legal bar mein kaam karta hai.,bar,HI HI HI EN EN HI HI HI HI
+1069,Hotel ke bar mein baithkar payment kar dena.,bar,EN HI EN HI HI EN HI HI
+1070,Dadu ne kitchen ke liye ek steel bar lagwaya.,bar,HI HI EN HI HI HI EN EN HI
+1071,Mummy ne grocery ke saath ek soap bar bhi kharida.,bar,HI HI EN HI HI HI EN EN HI HI
+1072,Family se milne ke baad humne bar mein payment kiya.,bar,EN HI HI HI HI HI EN HI EN HI
+1073,Mera dost office ke paas waale bar mein mil raha hai.,bar,HI HI EN HI HI HI EN HI HI HI HI
+1074,"Bhaiya, maine payment bin card ke kiya hai.",bin,HI HI EN HI EN HI HI HI
+1075,Office mein aaj aapke bin bahut mushkil ho gayi.,bin,EN HI HI HI HI HI HI HI HI
+1076,Bus mein bin ticket ke mat baithna.,bin,EN HI HI EN HI HI HI
+1077,Kal raat maine bin family ke khana khaya.,bin,HI HI HI HI EN HI HI HI
+1078,Main bin paise ke market shopping karne ja raha tha.,bin,HI HI HI HI EN EN HI HI HI HI
+1079,Aaj bin laptop ke kaam karne mein dikkat aa gayi.,bin,HI HI EN HI HI HI HI HI HI HI
+1080,Main bin phone repair karwaye hi aaj chala gaya.,bin,HI HI EN EN HI HI HI HI HI
+1081,Yeh gaadi bin lights ke kaise chal rahi hai?,bin,HI HI HI EN HI HI HI HI HI
+1082,Ghar mein bin TV ke koi time pass nahi hota.,bin,HI HI HI EN HI HI EN EN HI HI
+1083,Bin visa ke travel ka plan kaise banaya?,bin,HI EN HI EN HI EN HI HI
+1084,Office mein bin kisi ki madad ke kaam nahi kar sakta.,bin,EN HI HI HI HI HI HI HI HI HI HI
+1085,Payment waali website bin internet ke kaam nahi karti.,bin,EN HI EN HI EN HI HI HI HI
+1086,"Mera mobile kho gaya, ab bin sim ke kuch nahi ho sakta.",bin,HI EN HI HI HI HI EN HI HI HI HI HI
+1087,Yeh travel plan bin budget ke kaise banega?,bin,HI EN EN HI EN HI HI HI
+1088,Bin dost ke shopping kaise enjoy karoge?,bin,HI HI HI EN HI EN HI
+1089,"Bhai log, bin light ke horror movie kaise dekhoge?",bin,HI HI HI EN HI EN EN HI HI
+1090,Travel karte waqt bin map ke bahut mushkil hota hai.,bin,EN HI HI HI EN HI HI HI HI HI
+1091,Tech support bin network connection ke kuch nahi kar payega.,bin,EN EN HI EN EN HI HI HI HI HI
+1092,Yeh party bin dost ke adhoori hai.,bin,HI EN HI HI HI HI HI
+1093,Meri credit card payment bin kisi aur card ke ho gayi.,bin,HI EN EN EN HI HI HI EN HI HI HI
+1094,Office mein bin laptop ke kaam nahi ho sakta.,bin,EN HI HI EN HI HI HI HI HI
+1095,Meri flight ka check-in bin line mein lage ho gaya.,bin,HI EN HI EN HI EN HI HI HI HI
+1096,Aam ke mausam mein bin aam ke khana adhoora lagta hai.,bin,HI HI HI HI HI HI HI HI HI HI HI
+1097,Mera bhaiya bin mere phone ke call nahi kar sakta.,bin,HI HI HI HI EN HI EN HI HI HI
+1098,Kisi bhi store mein bin coupon ke discount nahi milta.,bin,HI HI EN HI HI EN HI EN HI HI
+1099,Office mein ek naya bin lag gaya hai.,bin,EN HI HI HI EN HI HI HI
+1100,Bacha hua khana bin mein daalo.,bin,HI HI HI EN HI HI
+1101,"Bhaiya, mere paas khaali bin nahi hai.",bin,HI HI HI HI EN HI HI
+1102,Travel karte samay kachra bin mein hi daalna chahiye.,bin,EN HI HI HI EN HI HI HI HI
+1103,"Bhaiya, yeh recycle bin se file wapas kaise laate hain?",bin,HI HI EN EN HI EN HI HI HI HI
+1104,Ghar ke liye ek chhota bin le aao.,bin,HI HI HI HI HI EN HI HI
+1105,Mere laptop ka recycle bin bhar gaya hai.,bin,HI EN HI EN EN HI HI HI
+1106,Office mein har desk ke paas ek bin rakha hai.,bin,EN HI HI EN HI HI HI EN HI HI
+1107,Didi ko shopping mein ek sundar bin mila.,bin,HI HI EN HI HI HI EN HI
+1108,Purani battery ko e-waste bin mein daal do.,bin,HI EN HI EN EN HI HI HI
+1109,Geela aur sookha kachra alag-alag bin mein daalte hain.,bin,HI HI HI HI HI EN HI HI HI
+1110,Railway station par har platform par bin hona chahiye.,bin,EN EN HI HI EN HI EN HI HI
+1111,Pehle hum aata ek bade bin mein store karte the.,bin,HI HI HI HI HI EN HI EN HI HI
+1112,Mummy ne bachchon ko toys rakhne ke liye ek bin diya.,bin,HI HI HI HI EN HI HI HI HI EN HI
+1113,Office mein waste paper ko bin mein daalo.,bin,EN HI EN EN HI EN HI HI
+1114,"Maine woh paper bin mein daal diya tha, ab nahi mil raha.",bin,HI HI EN EN HI HI HI HI HI HI HI HI
+1115,Is baar maine shopping ke liye ek special storage bin liya.,bin,HI HI HI EN HI HI HI EN EN EN HI
+1116,Galti se bill ki copy bin mein chali gayi.,bin,HI HI EN HI EN EN HI HI HI
+1117,Office mein recycling bin kahan hai?,bin,EN HI EN EN HI HI
+1118,Travel ke liye maine extra bags ke saath ek chhota bin bhi liya.,bin,EN HI HI HI EN EN HI HI HI HI EN HI HI
+1119,Kheti ke liye anaaj rakhne ka ek bada bin hai.,bin,HI HI HI HI HI HI HI HI EN HI
+1120,Itni shopping ki ki kachre ka bin bhar gaya.,bin,HI EN HI HI HI HI EN HI HI
+1121,"Tech support ka bill dekha, sab theek hai, toh purane papers bin mein daal diye.",bin,EN EN HI EN HI HI HI HI HI HI EN EN HI HI HI
+1122,Mere laptop mein recycle bin kahan hoga?,bin,HI EN HI EN EN HI HI
+1123,Mera bhai family ke liye ek extra bin lekar aaya hai.,bin,HI HI EN HI HI HI EN EN HI HI HI
+1124,Main do ghante se bahar tha.,do,HI HI HI HI HI HI
+1125,Office ke kaam ke liye do bill aa gaye hain.,do,EN HI HI HI HI HI EN HI HI HI
+1126,"Train ka ticket book karna tha, par do ghante mein bhi ticket nahi mila.",do,EN HI EN EN HI HI HI HI HI HI HI EN HI HI
+1127,Main aur mera dost do restaurants mein ghoome.,do,HI HI HI HI HI EN HI HI
+1128,Mere cousin ne do gharon ka payment kar diya.,do,HI EN HI HI HI HI EN HI HI
+1129,Mera laptop aaj do baar crash hua hai.,do,HI EN HI HI HI EN HI HI
+1130,Market mein do pair joote mile toh zaroor le lena.,do,EN HI HI EN HI HI HI HI HI HI
+1131,"Main do baar call kar chuka hoon, par usne nahi uthaya.",do,HI HI HI EN HI HI HI HI HI HI HI
+1132,"Maine yeh code do baar likha, phir bhi samajh nahi aaya.",do,HI HI EN HI HI HI HI HI HI HI HI
+1133,Mera bhai pehle saal mein do baar wahan jaata tha.,do,HI HI HI HI HI HI HI HI HI HI
+1134,"Aaj office mein bahut kaam hai, mere paas do projects complete karne hain.",do,HI EN HI HI HI HI HI HI HI EN EN HI HI
+1135,Is mobile ki cost mere budget se do guna hai.,do,HI EN HI EN HI EN HI HI HI HI
+1136,Kya main ek saath do bus tickets book kar sakta hoon?,do,HI HI HI HI HI EN EN EN HI HI HI
+1137,Hum bade bazaar mein shopping karne gaye aur do shirts kharidi.,do,HI HI HI HI EN HI HI HI HI EN HI
+1138,Maa ne do rotiyan bana di hain.,do,HI HI HI HI HI HI HI
+1139,"Delhi mein bahut traffic hai, aap log do ghante mein pahunchoge.",do,NAME HI HI EN HI HI HI HI HI HI HI
+1140,Main bhai ke saath do tickets book kar raha hoon.,do,HI HI HI HI HI EN EN HI HI HI
+1141,Aaj ki report mujhe mail kar do.,do,HI HI EN HI EN HI HI
+1142,Kya is website se do ticket book kar sakta hoon?,do,HI HI EN HI HI EN EN HI HI HI
+1143,Aapko do din ke andar payment karna padega.,do,HI HI HI HI HI EN HI HI
+1144,Bus ticket ki booking ke liye do sau rupees ka payment karo.,do,EN EN HI EN HI HI HI HI EN HI EN HI
+1145,"Office ke baad hum do baje milenge, theek hai?",do,EN HI HI HI HI HI HI HI HI
+1146,Train ke tickets do baar check kar lete hain.,do,EN HI EN HI HI EN HI HI HI
+1147,Pizza ka order bhi kar do.,do,EN HI EN HI HI HI
+1148,Bhai ke saath din mein do baar khana khaya.,do,HI HI HI HI HI HI HI HI HI
+1149,What do you need? Payment ke liye card number bata dijiye.,do,EN EN EN EN EN HI HI EN EN HI HI
+1150,Train tickets confirm karne ke liye we need to do the payment first.,do,EN EN EN HI HI HI EN EN EN EN EN EN EN
+1151,Laptop upgrade ke liye please do a software update.,do,EN EN HI HI EN EN EN EN EN
+1152,Bus ke ticket ke liye do you have online payment?,do,EN HI EN HI HI EN EN EN EN EN
+1153,Card payment ka status check karne ke liye what should I do?,do,EN EN HI EN EN HI HI HI EN EN EN EN
+1154,"Office aakar meri file check karo, aur do the rest of the work.",do,EN HI HI EN EN HI HI EN EN EN EN EN EN
+1155,Do you want to come to Delhi with us?,do,EN EN EN EN EN EN NAME EN HI
+1156,Aaj dinner mein kya order karein? I don't know what to do.,do,HI EN HI HI EN HI EN EN EN EN EN EN
+1157,"Bachche ko utha lo, do it carefully.",do,HI HI HI HI EN EN EN
+1158,"Laptop saath le aana, we will do the internet setup together.",do,EN HI HI HI EN EN EN EN EN EN EN
+1159,"Main bahut der se shopping centre mein ghoom raha hoon, what do I buy?",do,HI HI HI HI EN EN HI HI HI HI EN EN EN EN
+1160,"Data backup ke liye pen drive le aao, I will do it tonight.",do,EN EN HI HI EN EN HI HI EN EN EN EN EN
+1161,"Mera number nahi mil raha, what do I do now?",do,HI EN HI HI HI EN EN EN EN EN
+1162,"Maine payment bhej di hai, ab what do we do?",do,HI EN HI HI HI HI EN EN EN EN
+1163,"Train ka ticket book kar raha hoon, do you want a window seat?",do,EN HI EN EN HI HI HI EN EN EN EN EN EN
+1164,"Thandi hawa chal rahi hai, do you want a jacket?",do,HI HI HI HI HI EN EN EN EN EN
+1165,"Yeh mummy ko bhej dena, do it today.",do,HI HI HI HI HI EN EN EN
+1166,"Sab achha chal raha hai, do not worry.",do,HI HI HI HI HI EN EN EN
+1167,"Items lene se pehle payment karni hai, do it now.",do,EN HI HI HI EN HI HI EN EN EN
+1168,"Ab kya hoga, pata nahi, but I can do something.",do,HI HI HI HI HI EN EN EN EN EN
+1169,"Is baat ko dhyan se socho, do your best.",do,HI HI HI HI HI HI EN EN EN
+1170,"Yeh koi problem hai, do you understand?",do,HI HI EN HI EN EN EN
+1171,Bank payment ke liye mujhe kya karna hai? What do I need?,do,EN EN HI HI HI HI HI HI EN EN EN EN
+1172,"Hum office mein kaam karte hain, aap bhi do your work properly.",do,HI EN HI HI HI HI HI HI EN EN EN EN
+1173,"Mumbai jaana hai, please do the ticket booking.",do,NAME HI HI EN EN EN EN EN
+1174,"Office mein kitni seats khaali hain, zara gin ke batao.",gin,EN HI HI EN HI HI HI HI HI HI
+1175,Mere bank account ki saari payments gin kar batao kitni hain.,gin,HI EN EN HI HI EN HI HI HI HI HI
+1176,"Office ke liye kuch documents bheje hain, please unhe gin kar confirm karo.",gin,EN HI HI HI EN HI HI EN HI HI HI EN HI
+1177,"Bus mein kitni seats khaali hain, woh gin lo.",gin,EN HI HI EN HI HI HI HI HI
+1178,"Meri bhabhi ne kuch cheezein khareedi hain, unhe gin kar list banao.",gin,HI HI HI HI HI HI HI HI HI HI EN HI
+1179,Travel se pehle apne saare bags gin lo.,gin,EN HI HI HI HI EN HI HI
+1180,"Apps mein kitne errors aa rahe hain, unhe gin kar batao.",gin,EN HI HI EN HI HI HI HI HI HI HI
+1181,"Kaam mein kitni galtiyan hui hain, sab gin kar likho.",gin,HI HI HI HI HI HI HI HI HI HI
+1182,"Ghar mein kitne log hain, sabko gin lo.",gin,HI HI HI HI HI HI HI HI
+1183,Shopping karte waqt saare items ka total gin lo.,gin,EN HI HI HI EN HI EN HI HI
+1184,"Phone mein kitne apps slow ho rahe hain, unhe gin kar batao.",gin,EN HI HI EN EN HI HI HI HI HI HI HI
+1185,Kya tumne bill ke paise gin liye?,gin,HI HI EN HI HI HI HI
+1186,Payment karne se pehle har cheez ke paise gin lo.,gin,EN HI HI HI HI HI HI HI HI HI
+1187,"Khane ke liye kitne items hain, unhe gin kar order banao.",gin,HI HI HI HI EN HI HI HI HI EN HI
+1188,Parivaar ke saath jaane se pehle saara kharcha gin kar budget bana lo.,gin,HI HI HI HI HI HI HI HI HI HI EN HI HI
+1189,Online shopping karte samay saari quantity gin kar add karo.,gin,EN EN HI HI HI EN HI HI EN HI
+1190,Tech support waalon ki galtiyan gin kar feedback bhejna chahiye.,gin,EN EN HI HI HI HI HI EN HI HI
+1191,Travel karte samay apne luggage ke bags gin lena.,gin,EN HI HI HI EN HI EN HI HI
+1192,"Dukaan par kitne log line mein hain, zara gin lo.",gin,HI HI HI HI EN HI HI HI HI HI
+1193,"Is travel package mein kitne log shaamil hain, gin lo.",gin,HI EN EN HI HI HI HI HI HI HI
+1194,"Ghar mein kitni plates hain, unhe gin lo.",gin,HI HI HI EN HI HI HI HI
+1195,"Ghar ke saare computers mein kitne logins hain, gin lo.",gin,HI HI HI EN HI HI EN HI HI HI
+1196,Wallet ke saare transactions gin kar balance check karo.,gin,EN HI HI EN HI HI EN EN HI
+1197,"Office mein kitne employees kaam kar rahe hain, unhe gin lo.",gin,EN HI HI EN HI HI HI HI HI HI HI
+1198,Issues handle karne se pehle unhe gin lo.,gin,EN EN HI HI HI HI HI HI
+1199,Maine aaj raat ke liye gin ki ek bottle li hai.,gin,HI HI HI HI HI EN HI HI EN HI HI
+1200,Office ke team-building event mein gin aur soft drinks dono the.,gin,EN HI EN EN HI EN HI EN EN HI HI
+1201,"Travel agent ne ticket confirm kiya, aur hotel mein mujhe ek glass gin chahiye.",gin,EN EN HI EN EN HI HI EN HI HI HI EN EN HI
+1202,Aaj dinner mein maine gin aur tonic order kiya.,gin,HI EN HI HI EN HI EN EN HI
+1203,Mere uncle ne ek naya business shuru kiya hai jo gin banata hai.,gin,HI EN HI HI HI EN HI HI HI HI EN HI HI
+1204,"Payment clear kar lo, nahi toh gin ka order cancel ho jayega.",gin,EN EN HI HI HI HI EN HI EN EN HI HI
+1205,Humare shopping center mein gin aur wine ka ek alag section hai.,gin,HI EN EN HI EN HI EN HI HI HI EN HI
+1206,"Party mein sabne gin pi, par maine juice liya.",gin,EN HI HI EN HI HI HI EN HI
+1207,"Bhai ki wedding ke liye main gin laya tha, par kisi ne nahi pi.",gin,HI HI EN HI HI HI EN HI HI HI HI HI HI HI
+1208,Online shopping karte waqt maine gin ki ek bottle cart mein daali.,gin,EN EN HI HI HI EN HI HI EN EN HI HI
+1209,"Maine office party ke liye gin kharidi, par payment karna bhool gaya.",gin,HI EN EN HI HI EN HI HI EN HI HI HI
+1210,Mumbai ke hotel ke bar mein gin bahut mehngi hai.,gin,NAME HI EN HI EN HI EN HI HI HI
+1211,Aaj ki dinner party ke liye gin kahan milegi?,gin,HI HI EN EN HI HI EN HI HI
+1212,Bhai ki wedding ke liye main gin lekar gaya tha.,gin,HI HI EN HI HI HI EN HI HI HI
+1213,Office meeting ke baad hum log gin peene ghar aaye the.,gin,EN EN HI HI HI HI EN HI HI HI HI
+1214,Phone se app download karke gin ka payment karna hai.,gin,EN HI EN EN HI EN HI EN HI HI
+1215,Mummy ne bhai se poocha ki kya woh office se gin lekar aaya.,gin,HI HI HI HI HI HI HI HI EN HI EN HI HI
+1216,Shopping ke baad ghar par thodi si gin ke saath rest karna chahiye.,gin,EN HI HI HI HI HI HI EN HI HI EN HI HI
+1217,Aaj raat hum bhi thodi si gin piyenge.,gin,HI HI HI HI HI HI EN HI
+1218,Office party mein gin mix karne waala bartender bhi tha.,gin,EN EN HI EN EN HI HI EN HI HI
+1219,"Main office party mein gin nahi peeta, sirf juice leta hoon.",gin,HI EN EN HI EN HI HI HI EN HI HI
+1220,Shopping ke baad kya kisi dukaan mein gin milegi?,gin,EN HI HI HI HI HI HI EN HI
+1221,"Yeh payment system confusing hai, gin ka payment ho hi nahi raha.",gin,HI EN EN EN HI EN HI EN HI HI HI HI
+1222,Travel ke dauraan duty-free shop se maine gin kharidi.,gin,EN HI HI EN EN HI HI EN HI
+1223,Baarish ho rahi hai aur woh ghar ke bahar baith kar gin pee raha hai.,gin,HI HI HI HI HI HI HI HI HI HI HI EN HI HI HI
