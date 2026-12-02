@@ -30,7 +30,10 @@ def select_appendix_a(
 
 
 def load_candidates(path: Path, text_col: str = "text") -> dict[str, dict[str, str]]:
-    """Load pooled candidates from CSV, JSON, or plain-text (for local testing)."""
+    """Load pooled candidates from CSV, JSON, or plain-text (for local testing).
+
+    CSV pools may identify rows with either `item_id` or `sentence_id`.
+    """
     suffix = path.suffix.lower()
     items: dict[str, dict[str, str]] = {}
     if suffix == ".json":
@@ -40,9 +43,27 @@ def load_candidates(path: Path, text_col: str = "text") -> dict[str, dict[str, s
             items[item_id] = {k: str(v) for k, v in row.items()}
     elif suffix == ".csv":
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
-            for row in csv.DictReader(handle):
-                item_id = str(row["item_id"])
-                items[item_id] = {k: str(v) for k, v in row.items()}
+            reader = csv.DictReader(handle)
+            id_col = next(
+                (
+                    column
+                    for column in ("item_id", "sentence_id")
+                    if column in (reader.fieldnames or [])
+                ),
+                None,
+            )
+            if id_col is None:
+                raise ValueError(
+                    f"{path} must have an 'item_id' or 'sentence_id' column."
+                )
+            if text_col not in (reader.fieldnames or []):
+                raise ValueError(f"{path} must have a '{text_col}' column.")
+            for row in reader:
+                item_id = str(row[id_col])
+                items[item_id] = {
+                    **{k: str(v) for k, v in row.items()},
+                    "item_id": item_id,
+                }
     else:
         # Plain text fallback (e.g. maithili.txt for dry-run testing)
         with path.open("r", encoding="utf-8-sig") as handle:

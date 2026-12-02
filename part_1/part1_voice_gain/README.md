@@ -200,7 +200,7 @@ python scripts/02_verify_freeze.py
 ### Checkpoint B: Deterministic Selection & Outputs Lock (After Seed Release)
 
 1. **Deterministic Appendix A Selection (`03_select_eval_items.py`)**  
-   Uses exact UTF-8 SHA-256 sorting (`SHA-256(f"{seed}|{selection}|{item_id}")`, tie-broken by UTF-8 byte order), excluding Team `3962`, to select **30 sentences** (`part1_sentences`) and **1 enrollment speaker** (`part1_speaker`):
+   Uses exact UTF-8 SHA-256 sorting (`SHA-256(f"{seed}|{selection}|{item_id}")`, tie-broken by UTF-8 byte order), to select **30 sentences** (`part1_sentences`) and **1 enrollment speaker** (`part1_speaker`). Pools with a `team_id` column or IDs prefixed with `3962/` exclude Team `3962`; if the provided pool is already filtered and has no team IDs, no additional team exclusion is applied. Sentence CSVs may use either `item_id` or `sentence_id`, plus a `text` column:
    ```bash
    python scripts/03_select_eval_items.py \
      --seed <OFFICIAL_SEED> \
