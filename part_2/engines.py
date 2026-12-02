@@ -276,6 +276,7 @@ class EnglishF5Engine:
     name = "english_f5"
 
     def __init__(self):
+        _patch_f5_audio_load()  # use the repository's soundfile WAV loader (avoids TorchCodec/ffmpeg dependence)
         from f5_tts.api import F5TTS
         import os
         cfg = CFG["engines"]["english_f5"]
