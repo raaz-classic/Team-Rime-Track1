@@ -4,9 +4,9 @@ Implements the architecture in `CFB5_2-3.pdf`: a reference-audio branch, a text 
 (Svara fine-tuned + base; IndicF5), guards, a leak-free reranker, and a held-out evaluation over 3 speakers × 4 languages
 (hi, en, ta, mai).
 
-The reproducibility record is in `freeze.txt`; exact model IDs and observed revisions are in `models.yaml`.
-Items that require organizer/team evidence (official frozen commit, checkpoint hashes, pooled manifest/seed, baseline
-approval, source data licensing/consent) are marked as pending rather than inferred.
+The reproducibility record and per-file model checkpoint hashes are in `freeze.txt`; pinned model IDs and revisions
+are also listed in `models.yaml`. Release-dependent facts (final common commit, official pooled manifest/seed, and
+approved baseline details) are marked pending rather than inferred.
 
 ## System at a glance
 
@@ -254,17 +254,21 @@ benchmarks are not the End-Term pooled-item score card.
 
 ## Freeze and official-submission state
 
-The supplied guidelines set the freeze deadline at 30 November 2026, 23:59 IST. This working copy was prepared on 2
-December, so `freeze.txt` is a post-deadline reproducibility record, not a replacement for the official freeze. The
-inspected local source did not include the portal-submitted freeze or a historical Git SHA. Keep the portal-submitted
-file unchanged and compare its actual values with this record.
+The team has advised that the submission window was extended to 2–6 December. Confirm the exact current portal
+instructions and retain the portal receipt; this checkout does not contain that receipt or a historical frozen Git
+SHA. The freeze file records the reproducibility facts and clearly marks release-dependent fields that must be filled
+from the official release.
 
 The fixed two-engine Svara + IndicF5 architecture is retained. The configured candidate generation and reranker
 settings are recorded in `config.yaml`; the system writes one selected final WAV per input, while intermediate
 candidates are stored separately for internal audit. This codebase does not claim that development scores are
 organizer pooled-item scores.
 
-The official scored baseline and judge approval, both Part 1 manifest hashes, organizer seed/pooled-item manifest,
-enrollment consent and source provenance, and fine-tune corpus provenance were not in the inspected files. They are
-marked pending in `freeze.txt` and `data_provenance.csv` and must be completed from official team records. The internal
-Iteration-1 reference preprocessing ablation is not the scored public voice-cloning baseline.
+The official scored baseline and its approval, organizer seed/pooled-item manifest, enrollment consent/source, and
+fine-tune corpus provenance must be completed from official team records. The internal Iteration-1 reference
+preprocessing ablation is not the scored public voice-cloning baseline.
+
+For the release-day workflow, normalized organizer catalog columns, speaker-safe grouping, deterministic item
+selection, dry-run inspection, and the immutable output-lock steps, see
+[`PART2_OUTPUT_LOCK_WORKFLOW.md`](PART2_OUTPUT_LOCK_WORKFLOW.md). The adapter is
+[`scripts/run_part2_selected.py`](scripts/run_part2_selected.py); it uses only `inputs/` and never reads `answers/`.
