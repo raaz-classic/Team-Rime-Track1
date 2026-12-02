@@ -12,7 +12,7 @@ organizer release; none is fabricated or checked into this repository.
 
 > **Before treating the freeze as final:** the End-Term guideline requires hashes of both complete Part 1 manifests.
 > Those two CSVs are absent from this checkout and the Part 1 freeze records them as `NOT_PRESENT`; retrieve the exact
-> submitted files and add their SHA-256 values to `freeze.txt`. Also obtain organizer clarification on the guideline's
+> submitted files, include them unchanged in the final `code.zip`, and add their SHA-256 values to `freeze.txt`. Also obtain organizer clarification on the guideline's
 > “Do not edit outputs or pick between several generations” clause: the fixed Part 2 architecture generates candidates
 > from parallel engines and reranks them. This implementation keeps that architecture, but compliance is unconfirmed.
 
