@@ -365,7 +365,7 @@ def main():
     L += ["", "[NEEDS HUMAN CONFIRMATION]",
           "- scored baseline approved by a judge on Discord: CONFIRMED (team-reported; 2026-12-02; Discord evidence not archived)",
           "- dataset revision: fixed by the organisers' released inputs: " + PENDING, ""]
-    freeze_text = "\n".join(line.rstrip() for line in L) + "\n"
+    freeze_text = "\n".join(line.rstrip() for line in L).rstrip() + "\n"
     open(os.path.join(ROOT, "freeze.txt"), "w", encoding="utf-8").write(freeze_text)
     print(f"wrote freeze.txt, freeze/reproducibility_manifest.json, freeze/checkpoints.sha256 "
           f"(commit {g['commit'][:10]}, {len(rows)} checkpoint files{', DIRTY' if not g['working_tree_clean'] else ''}"
