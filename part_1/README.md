@@ -457,7 +457,11 @@ End-to-end reproducible codebase for the **Part 1 Voice Gain** evaluation in **M
 | **Final System** | `svara-eval/models/svara_checkpoints/after_004000` | `svara-eval/scripts/run_eval.sh` | `--language Maithili --max-retries 0 --seed 2026` (normalization off) |
 | **Voice-Gain Baseline** | `svara-eval/models/svara_checkpoints/merged_model` | `svara-eval/scripts/run_compare.sh --only-model-a` (defaults to `pure`) | `--language Maithili --seed 2026` |
 
-Both systems share the same base model (`kenpath/svara-tts-v1`), LoRA setup (`r=64`, `alpha=64`), and decoding hyperparameters (`temperature=0.7`, `top_p=0.95`, `seed=2026`). The `--only-model-a` baseline uses `pure` inference by default: it retains reference audio for voice cloning but skips reference transcription, text normalization, reference-audio preprocessing, the two-space target-text prefix, and six-second reference clipping. Thus, this is an inference ablation, not a matched-preprocessing comparison.
+Both systems share the same base model (`kenpath/svara-tts-v1`), LoRA setup (`r=64`, `alpha=64`), and decoding hyperparameters (`temperature=0.7`, `top_p=0.95`, `seed=2026`).
+
+> **Model inventory and integrity reference:** [`part_1/svara-eval/models.freeze.txt`](svara-eval/models.freeze.txt) is the authoritative generated inventory for the models used by this Part 1 system and evaluation. It records model files, pinned Hugging Face revisions, and SHA-256 hashes, including supporting inference assets. Use it when checking which model assets and exact versions are required; it is distinct from `part1_voice_gain/freeze.txt`, which records the specific final-system and baseline checkpoint hashes and locked commands.
+>
+> From `part_1/svara-eval/`, verify that the generated inventory is current with `python scripts/write_models_freeze.py --check`. Regenerate it with `python scripts/write_models_freeze.py` when the source manifests or pinned model inventory change.
 
 ---
 

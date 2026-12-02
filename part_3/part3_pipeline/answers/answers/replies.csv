@@ -1,0 +1,101 @@
+reply_id,language_pair,text
+rep_hi_001,hi-en,"Aarav Sharma, aapka loan application approve ho gaya hai. ₹2.5 lakh aapke account mein 4:30 PM tak credit ho jayega."
+rep_hi_002,hi-en,aapki appointment 21/11/2026 ko 9:45 AM par confirm hai. Kripya 10 minute pehle aa jaiye.
+rep_hi_003,hi-en,Aapka payment ₹1.2 crore receive ho gaya hai. Transaction ID TX122 hai.
+rep_hi_004,hi-en,Aapki train 05/12/2026 ko 2:00 PM par New Delhi station se depart karegi. Kripya Neha Singh se confirm kar lein.
+rep_hi_005,hi-en,aapka health checkup 01/01/2027 ko 6:00 PM par scheduled hai. Paani peena allowed hai.
+rep_hi_006,hi-en,Aapke electricity bill ka ₹2.5 lakh payment pending hai. Aaj 4:30 PM se pehle pay kar dein.
+rep_hi_007,hi-en,Aapka parcel 21/11/2026 ko deliver hoga. Delivery executive 9:45 AM ke aas paas call karega.
+rep_hi_008,hi-en,Aapki bijli supply complaint number 127 register ho gayi hai. Update 30/10/2026 tak milega. Kripya Pooja Agarwal se confirm kar lein.
+rep_hi_009,hi-en,"aapka insurance premium ₹18,500 hai. Payment ki last date 05/12/2026 hai."
+rep_hi_010,hi-en,aapka ticket 01/01/2027 ke liye book ho gaya hai. Boarding 6:00 PM par shuru hogi.
+rep_hi_011,hi-en,"Aapka loan application approve ho gaya hai. ₹2.5 lakh aapke account mein 4:30 PM tak credit ho jayega. Arjun Mehta ji, dhanyavaad."
+rep_hi_012,hi-en,Aapki appointment 21/11/2026 ko 9:45 AM par confirm hai. Kripya 10 minute pehle aa jaiye.
+rep_hi_013,hi-en,aapka payment ₹1.2 crore receive ho gaya hai. Transaction ID TX132 hai.
+rep_hi_014,hi-en,aapki train 05/12/2026 ko 2:00 PM par New Delhi station se depart karegi.
+rep_hi_015,hi-en,"Aapka health checkup 01/01/2027 ko 6:00 PM par scheduled hai. Paani peena allowed hai. Karan Bansal ji, dhanyavaad."
+rep_hi_016,hi-en,Aapke electricity bill ka ₹2.5 lakh payment pending hai. Aaj 4:30 PM se pehle pay kar dein. Payment receipt app se download kar sakte hain.
+rep_hi_017,hi-en,aapka parcel 21/11/2026 ko deliver hoga. Delivery executive 9:45 AM ke aas paas call karega.
+rep_hi_018,hi-en,Aapki bijli supply complaint number 137 register ho gayi hai. Update 30/10/2026 tak milega.
+rep_hi_019,hi-en,"Aapka insurance premium ₹18,500 hai. Payment ki last date 05/12/2026 hai. Deepak Kumar ji, dhanyavaad."
+rep_hi_020,hi-en,Aapka ticket 01/01/2027 ke liye book ho gaya hai. Boarding 6:00 PM par shuru hogi.
+rep_hi_021,hi-en,aapka loan application approve ho gaya hai. ₹2.5 lakh aapke account mein 4:30 PM tak credit ho jayega.
+rep_hi_022,hi-en,aapki appointment 21/11/2026 ko 9:45 AM par confirm hai. Kripya 10 minute pehle aa jaiye. Aapko confirmation SMS registered number par milega.
+rep_hi_023,hi-en,"Aapka payment ₹1.2 crore receive ho gaya hai. Transaction ID TX142 hai. Manish Thakur ji, dhanyavaad."
+rep_hi_024,hi-en,Aapki train 05/12/2026 ko 2:00 PM par New Delhi station se depart karegi.
+rep_hi_025,hi-en,aapka health checkup 01/01/2027 ko 6:00 PM par scheduled hai. Paani peena allowed hai. Kripya purani reports saath lekar aayein.
+rep_hi_026,hi-en,Aapke electricity bill ka ₹2.5 lakh payment pending hai. Aaj 4:30 PM se pehle pay kar dein. Aap bill status online bhi check kar sakte hain.
+rep_hi_027,hi-en,"Aapka parcel 21/11/2026 ko deliver hoga. Delivery executive 9:45 AM ke aas paas call karega. Nitin Saxena ji, dhanyavaad."
+rep_hi_028,hi-en,Aapki bijli supply complaint number 147 register ho gayi hai. Update 30/10/2026 tak milega.
+rep_hi_029,hi-en,"aapka insurance premium ₹18,500 hai. Payment ki last date 05/12/2026 hai. Policy details registered email par bhej di hain."
+rep_hi_030,hi-en,aapka ticket 01/01/2027 ke liye book ho gaya hai. Boarding 6:00 PM par shuru hogi. Boarding se pehle status ek baar check kar lein.
+rep_hi_031,hi-en,"Aapka loan application approve ho gaya hai. ₹2.5 lakh aapke account mein 4:30 PM tak credit ho jayega. Ravi Shukla ji, dhanyavaad."
+rep_hi_032,hi-en,Aapki appointment 21/11/2026 ko 9:45 AM par confirm hai. Kripya 10 minute pehle aa jaiye. Aapko confirmation SMS registered number par milega.
+rep_hi_033,hi-en,aapka payment ₹1.2 crore receive ho gaya hai. Transaction ID TX152 hai.
+rep_hi_034,hi-en,aapki train 05/12/2026 ko 2:00 PM par New Delhi station se depart karegi. Platform number departure se pehle confirm kar lein.
+rep_hi_035,hi-en,"Aapka health checkup 01/01/2027 ko 6:00 PM par scheduled hai. Paani peena allowed hai. Gaurav Tripathi ji, dhanyavaad."
+rep_hi_036,hi-en,Aapke electricity bill ka ₹2.5 lakh payment pending hai. Aaj 4:30 PM se pehle pay kar dein. Payment ke baad confirmation SMS milega.
+rep_hi_037,hi-en,aapka parcel 21/11/2026 ko deliver hoga. Delivery executive 9:45 AM ke aas paas call karega. Tracking details SMS se share kar di jayengi.
+rep_hi_038,hi-en,Aapki bijli supply complaint number 157 register ho gayi hai. Update 30/10/2026 tak milega.
+rep_hi_039,hi-en,"Aapka insurance premium ₹18,500 hai. Payment ki last date 05/12/2026 hai. Pranav Kulkarni ji, dhanyavaad."
+rep_hi_040,hi-en,Aapka ticket 01/01/2027 ke liye book ho gaya hai. Boarding 6:00 PM par shuru hogi. Boarding se pehle status ek baar check kar lein.
+rep_hi_041,hi-en,aapka loan application approve ho gaya hai. ₹2.5 lakh aapke account mein 4:30 PM tak credit ho jayega. Approval details registered email par bhej di jayengi.
+rep_hi_042,hi-en,aapki appointment 21/11/2026 ko 9:45 AM par confirm hai. Kripya 10 minute pehle aa jaiye. Kripya purani prescription saath lekar aayein.
+rep_hi_043,hi-en,"Aapka payment ₹1.2 crore receive ho gaya hai. Transaction ID TX162 hai. Yash Khurana ji, dhanyavaad."
+rep_hi_044,hi-en,Aapki train 05/12/2026 ko 2:00 PM par New Delhi station se depart karegi. Platform number departure se pehle confirm kar lein.
+rep_hi_045,hi-en,aapka health checkup 01/01/2027 ko 6:00 PM par scheduled hai. Paani peena allowed hai. Reception par apna ID card dikhaiye.
+rep_hi_046,hi-en,Aapke electricity bill ka ₹2.5 lakh payment pending hai. Aaj 4:30 PM se pehle pay kar dein. Connection details registered mobile par share ki jayengi.
+rep_hi_047,hi-en,"Aapka parcel 21/11/2026 ko deliver hoga. Delivery executive 9:45 AM ke aas paas call karega. Tarun Goyal ji, dhanyavaad."
+rep_hi_048,hi-en,Aapki bijli supply complaint number 167 register ho gayi hai. Update 30/10/2026 tak milega.
+rep_hi_049,hi-en,"Ujjwal Saxena, aapka insurance premium ₹18,500 hai. Payment ki last date 05/12/2026 hai."
+rep_hi_050,hi-en,"Pallavi Deshmukh, aapka ticket 01/01/2027 ke liye book ho gaya hai. Boarding 6:00 PM par shuru hogi."
+rep_ta_001,ta-en,"Arun Kumar, உங்கள் loan application approve ஆகிவிட்டது. ₹2.5 lakh உங்கள் account-ல் 4:30 PMக்குள் credit ஆகும்."
+rep_ta_002,ta-en,உங்கள் appointment 21/11/2026 அன்று 9:45 AMக்கு confirm செய்யப்பட்டுள்ளது. பத்து நிமிடம் முன்பே வந்துவிடுங்கள்.
+rep_ta_003,ta-en,"உங்கள் payment ₹1.2 crore கிடைத்துவிட்டது. Transaction ID TX122. Kavya Srinivasan அவர்களே, நன்றி."
+rep_ta_004,ta-en,உங்கள் train 05/12/2026 அன்று 2:00 PMக்கு Chennai Central-ல் இருந்து புறப்படும்.
+rep_ta_005,ta-en,"Karthik Raj, உங்கள் health checkup 01/01/2027 அன்று 6:00 PMக்கு scheduled செய்யப்பட்டுள்ளது."
+rep_ta_006,ta-en,உங்கள் electricity bill payment ₹2.5 lakh இன்னும் pending-ல் உள்ளது. 4:30 PMக்கு முன் pay செய்யுங்கள்.
+rep_ta_007,ta-en,"உங்கள் parcel 21/11/2026 அன்று deliver ஆகும். Delivery executive 9:45 AMக்கு call செய்வார். Meenakshi Iyer அவர்களே, நன்றி."
+rep_ta_008,ta-en,உங்கள் மின்சார விநியோக complaint number 127 register ஆகிவிட்டது. Update 30/10/2026க்குள் கிடைக்கும்.
+rep_ta_009,ta-en,"Vignesh Subramanian, உங்கள் insurance premium ₹18,500. Payment செய்ய கடைசி தேதி 05/12/2026."
+rep_ta_010,ta-en,உங்கள் ticket 01/01/2027க்கு book ஆகிவிட்டது. Boarding 6:00 PMக்கு தொடங்கும்.
+rep_ta_011,ta-en,"உங்கள் loan application approve ஆகிவிட்டது. ₹2.5 lakh உங்கள் account-ல் 4:30 PMக்குள் credit ஆகும். Ananya Krishnan அவர்களே, நன்றி."
+rep_ta_012,ta-en,உங்கள் appointment 21/11/2026 அன்று 9:45 AMக்கு confirm செய்யப்பட்டுள்ளது. பத்து நிமிடம் முன்பே வந்துவிடுங்கள். உறுதிப்படுத்தும் SMS உங்கள் mobile-க்கு வரும்.
+rep_ta_013,ta-en,"Suresh Reddy, உங்கள் payment ₹1.2 crore கிடைத்துவிட்டது. Transaction ID TX132."
+rep_ta_014,ta-en,உங்கள் train 05/12/2026 அன்று 2:00 PMக்கு Chennai Central-ல் இருந்து புறப்படும். புறப்படும் முன் platform number-ஐ சரிபார்க்கவும்.
+rep_ta_015,ta-en,"உங்கள் health checkup 01/01/2027 அன்று 6:00 PMக்கு scheduled செய்யப்பட்டுள்ளது. Lakshmi Nair அவர்களே, நன்றி."
+rep_ta_016,ta-en,உங்கள் electricity bill payment ₹2.5 lakh இன்னும் pending-ல் உள்ளது. 4:30 PMக்கு முன் pay செய்யுங்கள். Payment receipt-ஐ app-ல் பதிவிறக்கம் செய்யலாம்.
+rep_ta_017,ta-en,"Praveen Menon, உங்கள் parcel 21/11/2026 அன்று deliver ஆகும். Delivery executive 9:45 AMக்கு call செய்வார்."
+rep_ta_018,ta-en,உங்கள் மின்சார விநியோக complaint number 137 register ஆகிவிட்டது. Update 30/10/2026க்குள் கிடைக்கும்.
+rep_ta_019,ta-en,"உங்கள் insurance premium ₹18,500. Payment செய்ய கடைசி தேதி 05/12/2026. Divya Narayanan அவர்களே, நன்றி."
+rep_ta_020,ta-en,உங்கள் ticket 01/01/2027க்கு book ஆகிவிட்டது. Boarding 6:00 PMக்கு தொடங்கும். Boarding status-ஐ முன்கூட்டியே சரிபார்க்கவும்.
+rep_ta_021,ta-en,"Harish Babu, உங்கள் loan application approve ஆகிவிட்டது. ₹2.5 lakh உங்கள் account-ல் 4:30 PMக்குள் credit ஆகும்."
+rep_ta_022,ta-en,உங்கள் appointment 21/11/2026 அன்று 9:45 AMக்கு confirm செய்யப்பட்டுள்ளது. பத்து நிமிடம் முன்பே வந்துவிடுங்கள். தயவுசெய்து முந்தைய prescription-ஐ கொண்டு வாருங்கள்.
+rep_ta_023,ta-en,"உங்கள் payment ₹1.2 crore கிடைத்துவிட்டது. Transaction ID TX142. Keerthana Murugan அவர்களே, நன்றி."
+rep_ta_024,ta-en,உங்கள் train 05/12/2026 அன்று 2:00 PMக்கு Chennai Central-ல் இருந்து புறப்படும். Station-க்கு சற்று முன்பே வந்துவிடுங்கள்.
+rep_ta_025,ta-en,"Sai Prakash, உங்கள் health checkup 01/01/2027 அன்று 6:00 PMக்கு schedule செய்யப்பட்டுள்ளது."
+rep_ta_026,ta-en,உங்கள் electricity bill payment ₹2.5 lakh இன்னும் pending-ல் உள்ளது. 4:30 PMக்கு முன் pay செய்யுங்கள். Bill status-ஐ online-லும் பார்க்கலாம்.
+rep_ta_027,ta-en,"உங்கள் parcel 21/11/2026 அன்று deliver ஆகும். Delivery executive 9:45 AMக்கு call செய்வார். Nithya Raman அவர்களே, நன்றி."
+rep_ta_028,ta-en,உங்கள் மின்சார விநியோக complaint number 147 register ஆகிவிட்டது. Update 30/10/2026க்குள் கிடைக்கும்.
+rep_ta_029,ta-en,"Bala Krishnan, உங்கள் insurance premium ₹18,500. Payment செய்ய கடைசி தேதி 05/12/2026."
+rep_ta_030,ta-en,உங்கள் ticket 01/01/2027க்கு book ஆகிவிட்டது. Boarding 6:00 PMக்கு தொடங்கும். பயணத்தின் போது ID proof-ஐ வைத்திருங்கள்.
+rep_ta_031,ta-en,உங்கள் loan application approve ஆகிவிட்டது. ₹2.5 lakh உங்கள் account-ல் 4:30 PMக்குள் credit ஆகும்.
+rep_ta_032,ta-en,உங்கள் appointment 21/11/2026 அன்று 9:45 AMக்கு confirm செய்யப்பட்டுள்ளது. பத்து நிமிடம் முன்பே வந்துவிடுங்கள். வந்ததும் reception desk-ல் பதிவு செய்யுங்கள்.
+rep_ta_033,ta-en,உங்கள் payment ₹1.2 crore கிடைத்துவிட்டது. Transaction ID TX152.
+rep_ta_034,ta-en,உங்கள் train 05/12/2026 அன்று 2:00 PMக்கு Chennai Central-ல் இருந்து புறப்படும். அடுத்த update SMS மூலம் தெரிவிக்கப்படும்.
+rep_ta_035,ta-en,உங்கள் health checkup 01/01/2027 அன்று 6:00 PMக்கு scheduled செய்யப்பட்டுள்ளது.
+rep_ta_036,ta-en,உங்கள் electricity bill payment ₹2.5 lakh இன்னும் pending-ல் உள்ளது. 4:30 PMக்கு முன் pay செய்யுங்கள். Payment முடிந்ததும் confirmation SMS வரும்.
+rep_ta_037,ta-en,உங்கள் parcel 21/11/2026 அன்று deliver ஆகும். Delivery executive 9:45 AMக்கு call செய்வார்.
+rep_ta_038,ta-en,உங்கள் மின்சார விநியோக complaint number 157 register ஆகிவிட்டது. Update 30/10/2026க்குள் கிடைக்கும்.
+rep_ta_039,ta-en,"உங்கள் insurance premium ₹18,500. Payment செய்ய கடைசி தேதி 05/12/2026."
+rep_ta_040,ta-en,உங்கள் ticket 01/01/2027க்கு book ஆகிவிட்டது. Boarding 6:00 PMக்கு தொடங்கும். Ticket-ஐ mobile-ல் வைத்திருக்கலாம்.
+rep_ta_041,ta-en,உங்கள் loan application approve ஆகிவிட்டது. ₹2.5 lakh உங்கள் account-ல் 4:30 PMக்குள் credit ஆகும். Approval details உங்கள் registered email-க்கு அனுப்பப்படும்.
+rep_ta_042,ta-en,உங்கள் appointment 21/11/2026 அன்று 9:45 AMக்கு confirm செய்யப்பட்டுள்ளது. பத்து நிமிடம் முன்பே வந்துவிடுங்கள். Booking details உங்கள் email-க்கு அனுப்பப்பட்டுள்ளன.
+rep_ta_043,ta-en,உங்கள் payment ₹1.2 crore கிடைத்துவிட்டது. Transaction ID TX162.
+rep_ta_044,ta-en,உங்கள் train 05/12/2026 அன்று 2:00 PMக்கு Chennai Central-ல் இருந்து புறப்படும். Platform மாற்றம் இருந்தால் உடனே அறிவிக்கப்படும்.
+rep_ta_045,ta-en,உங்கள் health checkup 01/01/2027 அன்று 6:00 PMக்கு scheduled செய்யப்பட்டுள்ளது. முந்தைய medical reports-ஐ உடன் கொண்டு வாருங்கள்.
+rep_ta_046,ta-en,உங்கள் electricity bill payment ₹2.5 lakh இன்னும் pending-ல் உள்ளது. 4:30 PMக்கு முன் pay செய்யுங்கள். Connection details உங்கள் mobile-க்கு அனுப்பப்படும்.
+rep_ta_047,ta-en,உங்கள் parcel 21/11/2026 அன்று deliver ஆகும். Delivery executive 9:45 AMக்கு call செய்வார். Tracking details SMS மூலம் பகிரப்படும்.
+rep_ta_048,ta-en,உங்கள் மின்சார விநியோக complaint number 167 register ஆகிவிட்டது. Update 30/10/2026க்குள் கிடைக்கும்.
+rep_ta_049,ta-en,"உங்கள் insurance premium ₹18,500. Payment செய்ய கடைசி தேதி 05/12/2026. Policy details உங்கள் email-க்கு அனுப்பப்படும்."
+rep_ta_050,ta-en,உங்கள் ticket 01/01/2027க்கு book ஆகிவிட்டது. Boarding 6:00 PMக்கு தொடங்கும். பயண விவரங்கள் உங்கள் email-க்கு அனுப்பப்படும்.

@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+1474,"Aaj ki payment wahin se kar lete hain, mera man kehta hai koi problem nahi aayegi.",man,HI HI EN HI HI HI HI HI HI HI HI HI HI EN HI HI
+1475,Office mein kaam karte hue mera man bilkul nahi lagta.,man,EN HI HI HI HI HI HI HI HI HI
+1476,Train ka ticket book karte waqt man mein thodi ghabrahat ho rahi hai.,man,EN HI EN EN HI HI HI HI HI HI HI HI HI
+1477,Yeh recipe try karte hue man mein socha nahi tha ki itni easy hogi.,man,HI EN EN HI HI HI HI HI HI HI HI HI EN HI
+1478,Family ke saath masti karte hue man bilkul halka ho gaya.,man,EN HI HI HI HI HI HI HI HI HI HI
+1479,"Eid par special gift laaye the, man kehta hai woh bahut khush hoga.",man,NAME HI EN EN HI HI HI HI HI HI HI HI HI
+1480,Mall mein shopping karte hue man mein aaya ki phone update karwa lete hain.,man,EN HI EN HI HI HI HI HI HI EN EN HI HI HI
+1481,"Laptop mein virus aa gaya, man mein aaya ki tech support ko call karun.",man,EN HI EN HI HI HI HI HI HI EN EN HI EN HI
+1482,Bus ka ticket book karte waqt man mein dar tha ki bus bhar jayegi.,man,EN HI EN EN HI HI HI HI HI HI HI EN HI HI
+1483,Doston ke saath shopping karte hue man karta hai ki waapas hi na jaayein.,man,HI HI HI EN HI HI HI HI HI HI HI HI HI HI
+1484,Credit card se payment karne ka mera man nahi karta.,man,EN EN HI EN HI HI HI HI HI HI
+1485,"Office mein bahut kaam hai, aaj kaam mein man nahi lag raha.",man,EN HI HI HI HI HI HI HI HI HI HI HI
+1486,"Bhaiya ne bus ticket ka plan bataya, man se maan gaya main.",man,HI HI EN EN HI EN HI HI HI HI HI HI
+1487,Bhai ke saath khana order karke man ko thodi khushi milti hai.,man,HI HI HI HI EN HI HI HI HI HI HI HI
+1488,Shopping par itne paise kharch karke man ko lagta hai kuch faayda nahi hua.,man,EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+1489,"Computer mein problem hai, man karta hai abhi tech support ko call karun.",man,EN HI EN HI HI HI HI HI EN EN HI EN HI
+1490,Maa ke liye gift saare man se denge.,man,HI HI HI EN HI HI HI HI
+1491,Online baat karte hue man ki baat samajh nahi aati.,man,EN HI HI HI HI HI HI HI HI HI
+1492,Baar-baar mobile recharge karke man ko lagta hai ki paise waste ho rahe hain.,man,HI EN EN HI HI HI HI HI HI HI EN HI HI HI
+1493,"Maine payment kar diya hai, par man mein shak hai ki transaction hua ya nahi.",man,HI EN HI HI HI HI HI HI HI HI HI EN HI HI HI
+1494,Discount waala ticket book karte hue man mein thoda tension hai.,man,EN HI EN EN HI HI HI HI HI EN HI
+1495,Kuch din se man mein soch raha tha ki family ke liye kuch naya banaun.,man,HI HI HI HI HI HI HI HI HI EN HI HI HI HI HI
+1496,Shopping karte time man mein aata hai ki yeh product achha hai ya nahi.,man,EN HI EN HI HI HI HI HI HI EN HI HI HI HI
+1497,"Bus ke tickets cancel karwa diye, ab man mein tension hai ki refund milega ya nahi.",man,EN HI EN EN HI HI HI HI HI EN HI HI EN HI HI HI
+1498,Tech support se baat karke man ko tasalli hui ki problem solve ho jayegi.,man,EN EN HI HI HI HI HI HI HI HI EN EN HI HI
+1499,Office mein ek man payment counter par khada tha.,man,EN HI HI EN EN EN HI HI HI
+1500,Laptop repair ke liye ek man ghar aane wala hai.,man,EN EN HI HI HI EN HI HI HI HI
+1501,Restaurant mein ek man ne mujhse order lene ke liye poocha.,man,EN HI HI EN HI HI EN HI HI HI HI
+1502,Meri family mein papa sabse strong man hain.,man,HI EN HI HI HI EN EN HI
+1503,Shopping mall mein ek man apni wife ke liye gift dhoondh raha tha.,man,EN EN HI HI EN HI EN HI HI EN HI HI HI
+1504,Bus mein ek old man ko maine apni seat de di.,man,EN HI HI EN EN HI HI HI EN HI HI
+1505,Kya tumhe pata hai office mein woh man kaun hai?,man,HI HI HI HI EN HI HI EN HI HI
+1506,Phone repair karne waala man kehta hai ki yeh phone ab nahi chalega.,man,EN EN HI HI EN HI HI HI HI EN HI HI HI
+1507,Payment collect karne ke liye bank ka ek man aayega.,man,EN EN HI HI HI EN HI HI EN HI
+1508,Shopping ke liye mere saath ek man aaya tha jo bahut helpful tha.,man,EN HI HI HI HI HI EN HI HI HI HI EN HI
+1509,Kal shopping karte waqt ek man mere paas aaya.,man,HI EN HI HI HI EN HI HI HI
+1510,Office mein ek naya man aaya hai jo bahut mehnat karta hai.,man,EN HI HI HI EN HI HI HI HI HI HI HI
+1511,Travel booking confirm karne ke liye agency ka man call karega.,man,EN EN EN HI HI HI EN HI EN EN HI
+1512,Humare ghar ka delivery man bahut achha hai.,man,HI HI HI EN EN HI HI HI
+1513,Mere friend ne kaha ki wahan ek man ne use pareshaan kiya.,man,HI EN HI HI HI HI HI EN HI EN HI HI
+1514,Is app ki tech support team mein ek man bahut helpful hai.,man,HI EN HI EN EN EN HI HI EN HI EN HI
+1515,"Maine aur mere bhai ne ek man se baat ki, usne useful ideas diye.",man,HI HI HI HI HI HI EN HI HI HI HI EN EN HI
+1516,Phone ki problem fix karne ke liye ek man ne kuch advice di.,man,EN HI EN EN HI HI HI HI EN HI HI EN HI
+1517,Restaurant mein ek man ne humein best dish suggest ki.,man,EN HI HI EN HI HI EN EN EN HI
+1518,"Main bazaar mein ek man ke saath gaya, usne card payment mein mistake kar di.",man,HI HI HI HI EN HI HI HI HI EN EN HI EN HI HI
+1519,Office mein ek man se mila jo support ke baare mein kuch nahi jaanta tha.,man,EN HI HI EN HI HI HI EN HI HI HI HI HI HI HI
+1520,Travel agent ne kaha ki har man aur woman ka passport chahiye.,man,EN EN HI HI HI HI EN HI EN HI EN HI
+1521,Restaurant mein ek man akela baith kar khana kha raha tha.,man,EN HI HI EN HI HI HI HI HI HI HI
+1522,Office party mein ek man apni poori family ke saath aaya tha.,man,EN EN HI HI EN HI HI EN HI HI HI HI
+1523,Main ek man ke saath travel kar raha hoon jo bahut interesting places dikha raha hai.,man,HI HI EN HI HI EN HI HI HI HI HI EN EN HI HI HI
+1524,"Abhi payment mat karo, main pehle check kar raha hoon.",mat,HI EN HI HI HI HI EN HI HI HI
+1525,"Office laptop lekar mat aana, bas backup le aana.",mat,EN EN HI HI HI HI EN HI HI
+1526,"Abhi travel booking mat karo, bahut expensive hai.",mat,HI EN EN HI HI HI EN HI
+1527,"Kitchen se gandi smell aa rahi hai, wahan mat jaana.",mat,EN HI HI EN HI HI HI HI HI HI
+1528,"Family function mein idhar-udhar mat ghoomna, khana banana hai.",mat,EN EN HI HI HI HI HI HI HI
+1529,"Cart se items mat hatao, main phir se kharidunga.",mat,EN HI EN HI HI HI HI HI HI
+1530,"Tech support waale se baat mat karo, hamare paas apna number hai.",mat,EN EN HI HI HI HI HI HI HI HI EN HI
+1531,"Phone ki chinta mat karo, main naya dila dunga.",mat,EN HI HI HI HI HI HI HI HI
+1532,"Aisa mat karo, mere paise doob jayenge.",mat,HI HI HI HI HI HI HI
+1533,"Computer ko mat kholna, usmein virus hai.",mat,EN HI HI HI HI EN HI
+1534,Bina check kiye payment mat karna.,mat,HI EN HI EN HI HI
+1535,Office jaane se pehle yeh file bhoolna mat.,mat,EN HI HI HI HI EN HI HI
+1536,Yeh travel app use mat karna.,mat,HI EN EN EN HI HI
+1537,"Wahan se kuch mat lana, main khud le aaunga.",mat,HI HI HI HI HI HI HI HI HI
+1538,"Family ke saath raat ko bahar mat jao, mausam kharab hai.",mat,EN HI HI HI HI HI HI HI HI HI HI
+1539,"Battery kam hai, baar-baar phone check mat karo.",mat,EN HI HI HI EN EN HI HI
+1540,Khana khane ke turant baad mat sona.,mat,HI HI HI HI HI HI HI
+1541,Details check kiye bina ticket confirm mat karna.,mat,EN EN HI HI EN EN HI HI
+1542,Data save kiye bina computer restart mat karo.,mat,EN EN HI HI EN EN HI HI
+1543,Mere bank account mein payment wapas mat bhejo.,mat,HI EN EN HI EN HI HI HI
+1544,Office mein kaam khatam kiye bina kahin mat jaana.,mat,EN HI HI HI HI HI HI HI HI
+1545,"Abhi train ticket mat book karo, rates kam nahi hue hain.",mat,HI EN EN HI EN HI EN HI HI HI HI
+1546,"Bhai ka mobile recharge karna hai, bhaago mat.",mat,HI HI EN EN HI HI HI HI
+1547,"Bhai, bhaago mat, der hui toh mere parents ko pata chal jayega.",mat,HI HI HI HI HI HI HI EN HI HI HI HI
+1548,"Sharmao mat, pehle online shopping kar lo.",mat,HI HI HI EN EN HI HI
+1549,Ghar ke darwaze par ek naya door mat rakha hai.,mat,HI HI HI HI HI HI EN EN HI HI
+1550,"Office mein naya yoga mat aaya hai, try karoge?",mat,EN HI HI EN EN HI HI EN HI
+1551,Bus mein travel ke liye maine ek chhota mat bhi kharida.,mat,EN HI EN HI HI HI HI HI EN HI HI
+1552,Aaj humne khana mat par baithkar khaya.,mat,HI HI HI EN HI HI HI
+1553,Maa ke birthday ke liye maine ek sundar mat liya.,mat,HI HI EN HI HI HI HI HI EN HI
+1554,Market se naya yoga mat khareeda hai kya?,mat,EN HI HI EN EN HI HI HI
+1555,Laptop ke neeche ek mouse mat rakh do.,mat,EN HI HI HI EN EN HI HI
+1556,Train mein maine mat bichhakar khana khaya.,mat,EN HI HI EN HI HI HI
+1557,Shopping ke baad saara saamaan mat par rakh diya.,mat,EN HI HI HI HI EN HI HI HI
+1558,Mouse mat ke bina mouse theek se kaam nahi karta.,mat,EN EN HI HI EN HI HI HI HI HI
+1559,"Bill payment ho gaya, par mat ki delivery abhi baaki hai.",mat,EN EN HI HI HI EN HI EN HI HI HI
+1560,Office ke entrance par mat bilkul gandi ho gayi hai.,mat,EN HI EN HI EN HI HI HI HI HI
+1561,Maine apne ghar ke liye ek naya mat khareed liya hai.,mat,HI HI HI HI HI HI HI EN HI HI HI
+1562,Picnic mein sab mat par baithkar khana khayenge.,mat,EN HI HI EN HI HI HI HI
+1563,"Bhaiya, gym se aate waqt mera mat le aana.",mat,HI EN HI HI HI HI EN HI HI
+1564,"Mera yoga mat bahut patla hai, naya lena padega.",mat,HI EN EN HI HI HI HI HI HI
+1565,Meri family subah mat bichha kar yoga karti hai.,mat,HI EN HI EN HI HI EN HI HI
+1566,Ab yahan achhe yoga mat nahi milte.,mat,HI HI HI EN EN HI HI
+1567,Travel ke liye maine ek folding mat pack kiya.,mat,EN HI HI HI HI EN EN EN HI
+1568,Online order kiya hua mat abhi tak nahi aaya.,mat,EN EN HI HI EN HI HI HI HI
+1569,Office mein kuch log mat par baithkar chai peete hain.,mat,EN HI HI HI EN HI HI HI HI HI
+1570,Didi ne khana banakar sabko mat par bithaya.,mat,HI HI HI HI HI EN HI HI
+1571,Bachche mat par khel rahe hain.,mat,HI EN HI HI HI HI
+1572,"Phone mat par gir gaya, isliye toota nahi.",mat,EN EN HI HI HI HI HI HI
+1573,Yoga class mein sab apna mat lekar aate hain.,mat,EN EN HI HI HI EN HI HI HI
+1574,"Phone mein battery kam hai, charge kar lo nah.",nah,EN HI EN HI HI EN HI HI HI
+1575,"Ghar jaldi aa jao nah, warna late ho jayega.",nah,HI HI HI HI HI HI EN HI HI
+1576,"Main payment karna bhool gaya, ab bank chalo nah.",nah,HI EN HI HI HI HI EN HI HI
+1577,"Bus ki jagah plane ka ticket dekho nah, discount hai.",nah,EN HI HI EN HI EN HI HI EN HI
+1578,"Mummy, thoda discount dila do nah.",nah,HI HI EN HI HI HI
+1579,"Phone ka charger de do nah, battery khatam ho rahi hai.",nah,EN HI EN HI HI HI EN HI HI HI HI
+1580,"Ticket check kar lo nah, train chalne wali hai.",nah,EN EN HI HI HI EN HI HI HI
+1581,Mera office ID dhoondhne mein help karo nah.,nah,HI EN EN HI HI EN HI HI
+1582,Shopping list mein yeh cheezein bhi likh lo nah.,nah,EN EN HI HI HI HI HI HI HI
+1583,"Payment complete hui ya nahi, check karke batao nah.",nah,EN EN HI HI HI EN HI HI HI
+1584,"Office mein internet ki problem hai, IT waalon ko bulao nah.",nah,EN HI EN HI EN HI EN HI HI HI HI
+1585,"Website par ticket book nahi ho raha, tum try karo nah.",nah,EN HI EN EN HI HI HI HI EN HI HI
+1586,"Meeting mein sab log aa jao nah, team adhoori hai.",nah,EN HI HI HI HI HI HI EN HI HI
+1587,Mera account balance check kar do nah.,nah,HI EN EN EN HI HI HI
+1588,"Office mein bahut kaam hai, thodi madad kar do nah.",nah,EN HI HI HI HI HI HI HI HI HI
+1589,"Train late ho gayi, ab jaldi chalo nah.",nah,EN EN HI HI HI HI HI HI
+1590,"Paani laana bhool gaya, thoda de do nah.",nah,HI HI HI HI HI HI HI HI
+1591,"Bhabhi ka birthday kal hai, gift le aao nah.",nah,HI HI EN HI HI EN HI HI HI
+1592,"Yeh shopping centre bahut crowded hai, kal chalenge nah.",nah,HI EN EN HI EN HI HI HI HI
+1593,Phone ki screen fix karwa do nah.,nah,EN HI EN EN HI HI HI
+1594,"Wahan kuch available nahi hai, kahin aur chalo nah.",nah,HI HI EN HI HI HI HI HI HI
+1595,"Website load nahi ho rahi, ek baar refresh karo nah.",nah,EN EN HI HI HI HI HI EN HI HI
+1596,Mera mobile recharge kar do nah.,nah,HI EN EN HI HI HI
+1597,"Login nahi ho raha, password reset kar do nah.",nah,EN HI HI HI EN EN HI HI HI
+1598,"Aaj office mat jao nah, ghar se kaam kar lo.",nah,HI EN HI HI HI HI HI HI HI HI
+1599,"Card mein balance nahi hai, so nah, main abhi pay nahi kar sakta.",nah,EN HI EN HI HI HI EN HI HI EN HI HI HI
+1600,"Office ke baad party? Nah, tum log plan karo mere bina.",nah,EN HI HI EN EN HI HI EN HI HI HI
+1601,"Kya hum yeh meeting attend karenge? Nah, time waste hai.",nah,HI HI HI EN EN HI EN EN EN HI
+1602,"Didi ne poocha kahaani sunoge? Main bola, nah, neend aa rahi hai.",nah,HI HI HI HI HI HI HI EN HI HI HI HI
+1603,"Phone theek ho gaya? Nah, abhi bhi wahi issue hai.",nah,EN HI HI HI EN HI HI HI EN HI
+1604,"Shop mein kuch aur chahiye? Nah, bas chalo.",nah,EN HI HI HI HI EN HI HI
+1605,"Laptop mein virus hai kya? Nah, sab theek hai.",nah,EN HI EN HI HI EN HI HI HI
+1606,"Mera dost shopping chalega? Nah, he is busy.",nah,HI HI EN HI EN EN EN EN
+1607,"Tumne parents se poocha? Nah, abhi tak nahi.",nah,HI EN HI HI EN HI HI HI
+1608,"Office se payment mili? Nah, still waiting.",nah,EN HI EN HI EN EN EN
+1609,"Bus tickets le lein? Nah, train better rahegi.",nah,EN EN HI HI EN EN EN HI
+1610,"Online delivery aa gayi? Nah, abhi tak nahi aayi.",nah,EN EN HI HI EN HI HI HI HI
+1611,"Kuch khaya? Nah, bhookh lag rahi hai.",nah,HI HI EN HI HI HI HI
+1612,"Usne message check kiya? Nah, I don't think so.",nah,HI EN EN HI EN EN EN EN HI
+1613,"Bank account mein funds aaye? Nah, kal tak aayenge.",nah,EN EN HI EN HI EN HI HI HI
+1614,"Office trip par chaloge? Nah, mujhe kaam hai.",nah,EN EN HI HI EN HI HI HI
+1615,"Laptop kaam kar raha hai? Nah, repair karwana padega.",nah,EN HI HI HI HI EN EN HI HI
+1616,"Family mein koi problem hai? Nah, sab theek hai.",nah,EN HI HI EN HI EN HI HI HI
+1617,"Aaj bus se aaoge? Nah, main cab le lunga.",nah,HI EN HI HI EN HI EN HI HI
+1618,"Office waalon ne help ki? Nah, koi help nahi mili.",nah,EN HI HI EN HI EN HI EN HI HI
+1619,"Payment app ka error fix hua? Nah, abhi bhi error dikha raha hai.",nah,EN EN HI EN EN HI EN HI HI EN HI HI HI
+1620,"Office ka baaki kaam ho gaya? Nah, abhi complete nahi hua.",nah,EN HI HI HI HI HI EN HI EN HI HI
+1621,"Website se response aaya? Nah, kuch nahi aa raha.",nah,EN HI EN HI EN HI HI HI HI
+1622,"Pizza bura tha kya? Nah, bilkul nahi, bahut tasty tha.",nah,EN HI HI HI EN HI HI HI EN HI
+1623,"Yeh shirt 1000 ki hai, lena hai? Nah, mera budget 500 hai.",nah,HI EN HI HI HI HI HI EN HI EN HI HI
+1624,"Main travel kar raha hoon, abhi nana ke ghar ja raha hoon.",nana,HI EN HI HI HI HI HI HI HI HI HI HI
+1625,Aaj nana ke saath market mein shopping karne gaya tha.,nana,HI HI HI HI EN HI EN HI HI HI
+1626,Aaj office mein bahut kaam tha aur nana bhi ghar aaye the.,nana,HI EN HI HI HI HI HI HI HI HI HI HI
+1627,"Bhai ne mera payment nahi kiya, toh maine nana se poocha.",nana,HI HI HI EN HI HI HI HI HI HI HI
+1628,Kya tum mere nana ke paas chalna chahti ho?,nana,HI HI HI HI HI HI HI HI HI
+1629,Aaj nana ke saath humne ghar par bahut baatein ki.,nana,HI HI HI HI HI HI HI HI HI HI
+1630,Kya koi achha restaurant hai jahan nana bhi khush ho jayenge?,nana,HI HI HI EN HI HI HI HI HI HI HI
+1631,"Maine online ek phone order kiya hai, nana bhi use use karenge.",nana,HI EN HI EN EN HI HI HI HI EN EN HI
+1632,"Yeh app bahut badhiya hai, nana bhi ise use karte hain.",nana,HI EN HI HI HI HI HI HI EN HI HI
+1633,Kya tum nana ke saath market chaloge?,nana,HI HI HI HI HI EN HI
+1634,"Ticket cancel karwa lo, nana ne BHIM se payment kar diya tha.",nana,EN EN HI HI HI HI NAME HI EN HI HI HI
+1635,Maine phone par poocha ki nana kahan hain.,nana,HI EN HI HI HI HI HI HI
+1636,"Mere nana ka birthday aane wala hai, gift ke liye payment karni hai.",nana,HI HI HI EN HI HI HI EN HI HI EN HI HI
+1637,Office mein bhaiya ne nana ke baare mein bataya.,nana,EN HI HI HI HI HI HI HI HI
+1638,Is flight se nana bhi aa sakte hain.,nana,HI EN HI HI HI HI HI HI
+1639,Aaj maine nana ke liye khana banaya.,nana,HI HI HI HI HI HI HI
+1640,Nana ne poocha ki yeh mobile kaise chalta hai.,nana,HI HI HI HI HI EN HI HI HI
+1641,Mere nana ki shehar mein badi dukaan thi.,nana,HI HI HI HI HI HI HI HI
+1642,Nana ne meri baat nahi maani.,nana,HI HI HI HI HI HI
+1643,Nana se baat karte-karte account login ho gaya.,nana,HI HI HI HI EN EN HI HI
+1644,Nani aur nana baarish mein bhi shopping karne jaate the.,nana,HI HI HI HI HI HI EN HI HI HI
+1645,"Kal nana ko message bheja tha, lekin unka number nahi lag raha.",nana,HI HI HI EN HI HI HI HI EN HI HI HI
+1646,Nana ne poora payment bhar diya.,nana,HI HI HI EN HI HI
+1647,Hamare nana ko shopping ka bahut shauk tha.,nana,HI HI HI EN HI HI HI HI
+1648,Maine nana ki yaad mein unki pasand ki chai banayi.,nana,HI HI HI HI HI HI HI HI HI HI
+1649,"My nana says, payment kal karna, she is very careful with money.",nana,EN EN EN EN HI HI EN EN EN EN EN EN
+1650,"Office mein laptop ka password bhool gayi, my nana ko call karke poochti hoon, she wrote it down.",nana,EN HI EN HI EN HI HI EN EN HI EN HI HI HI EN EN EN EN
+1651,"Mumbai jaana hai with my nana, she loves trains.",nana,NAME HI HI EN EN EN EN EN EN
+1652,"Pizza order kar rahe hain, my nana ke liye bhi ek veg pizza order karo, she likes it.",nana,EN EN HI HI HI EN EN HI HI HI HI EN EN EN HI EN EN EN
+1653,"Family waale aaye the, my nana made a big dinner plan.",nana,EN HI HI HI EN EN EN EN EN EN EN
+1654,"Online shopping se my nana bahut khush hai, she buys everything online.",nana,EN EN HI EN EN HI HI HI EN EN EN EN
+1655,"Phone mein problem hai, my nana ko call karna, she knows the trick.",nana,EN HI EN HI EN EN HI EN HI EN EN EN EN
+1656,"Office ke documents my nana ke paas bhej do, she will keep them safe.",nana,EN HI EN EN EN HI HI HI HI EN EN EN EN EN
+1657,"Travel ke time my nana bhi saath thi, she enjoyed the trip.",nana,EN HI EN EN EN HI HI HI EN EN EN EN
+1658,"My nana ne naya app download karwaya, she is very smart.",nana,EN EN HI HI EN EN HI EN EN EN EN
+1659,"Aaj ka payment my nana ko bheja hai, she needed it.",nana,HI HI EN EN EN HI HI HI EN EN EN
+1660,"Office jaane se pehle I will visit my nana, she is not well.",nana,EN HI HI HI EN EN EN EN EN EN EN EN EN
+1661,"Train se Delhi jaana hai, my nana ne ticket book kiya, she is so sweet.",nana,EN HI NAME HI HI EN EN HI EN EN HI EN EN EN EN
+1662,"Aaj subah bachchon ke saath my nana ne masala chai banayi, she makes the best chai.",nana,HI HI HI HI HI EN EN HI HI HI HI EN EN EN EN HI
+1663,"Shopping mall se my nana ke liye ek bag liya, she will love it.",nana,EN EN HI EN EN HI HI HI EN HI EN EN EN EN
+1664,"My nana ke phone ki settings change kar do, she can't read small text.",nana,EN EN HI EN HI EN EN HI HI EN EN EN EN EN
+1665,"Jaise hi my nana ne lunch kiya, she got a phone call.",nana,HI HI EN EN HI EN HI EN EN EN EN EN
+1666,"Ghar se ek message my nana ke paas gaya, did she get it?",nana,HI HI HI EN EN EN HI HI HI EN EN EN EN
+1667,My nana ki flight reservation kis time ki hai? She is waiting.,nana,EN EN HI EN EN HI EN HI HI EN EN EN
+1668,"Tech support se pehle my nana ne hi problem solve kar di, she is a genius.",nana,EN EN HI HI EN EN HI HI EN EN HI HI EN EN EN EN
+1669,"Payment ho gaya, ab my nana ko receipt bhejo.",nana,EN HI HI HI EN EN HI EN HI
+1670,"Laptop ka issue tha, toh my nana ne help ki, she used to be a teacher.",nana,EN HI EN HI HI EN EN HI EN HI EN EN EN EN EN EN
+1671,Flight ke baad main my nana se milne gaya.,nana,EN HI HI HI EN EN HI HI HI
+1672,"Aaj ka khana my nana ne banaya, she is the best cook.",nana,HI HI HI EN EN HI HI EN EN EN EN EN
+1673,Bhai ke saath my nana bhi aayi thi.,nana,HI HI HI EN EN HI HI HI
+1674,Mera payment abhi baaki hai or is baar credit limit bhi badhani hai.,or,HI EN HI HI HI HI HI HI EN EN HI HI HI
+1675,Office se chhutti mil sakti hai or agar mili toh main travel karunga.,or,EN HI HI HI HI HI HI HI HI HI HI EN HI
+1676,Main restaurant mein daal or roti order karunga.,or,HI EN HI HI HI HI EN HI
+1677,Maa ne kuch samjhaya or main sunta raha.,or,HI HI HI HI HI HI HI HI
+1678,Shop par kuch discounts hain or maine dekh bhi liye.,or,EN HI HI EN HI HI HI HI HI HI
+1679,Yeh tech support ka number hai or isse call karke problem solve karwa lo.,or,HI EN EN HI EN HI HI HI EN HI EN EN HI HI
+1680,Mujhe bazaar jaana hai or kuch saamaan lana hai.,or,HI HI HI HI HI HI HI HI HI
+1681,Laptop mein virus aa gaya hai or main use hatana chahta hoon.,or,EN HI EN HI HI HI HI HI EN HI HI HI
+1682,Main naya phone laaunga or use setup karunga.,or,HI HI EN HI HI EN EN HI
+1683,Maine payment kar diya or phone recharge bhi kar diya.,or,HI EN HI HI HI EN EN HI HI HI
+1684,Office ka kaam khatam karo or ghar chalo.,or,EN HI HI HI HI HI HI HI
+1685,Maine bus ticket book kiya or train ticket bhi book kiya.,or,HI EN EN EN HI HI EN EN HI EN HI
+1686,Mujhe dosa bhi khana hai or biryani bhi.,or,HI HI HI HI HI HI HI HI
+1687,Bhai ki wedding ka plan ban raha hai or pehle mehendi hogi.,or,HI HI EN HI EN HI HI HI HI HI HI HI
+1688,Main shoes khareedne ja raha hoon or kapde bhi lunga.,or,HI EN HI HI HI HI HI HI HI HI
+1689,Computer restart karo or internet connection check karo.,or,EN EN HI HI EN EN EN HI
+1690,Abhi mere paas time hai or main aa sakta hoon.,or,HI HI HI EN HI HI HI HI HI HI
+1691,Bhatije ne exam mein achha score kiya or parents bhi khush hain.,or,HI HI EN HI HI EN HI HI EN HI HI HI
+1692,Main video call kar raha hoon or message bhi bhej raha hoon.,or,HI EN EN HI HI HI HI EN HI HI HI HI
+1693,Aaj office mein bahut kaam hai or break bhi nahi mila.,or,HI EN HI HI HI HI HI EN HI HI HI
+1694,Maine payment app se transaction kiya or koi issue nahi aaya.,or,HI EN EN HI EN HI HI HI EN HI HI
+1695,Main hotel booking kar raha hoon or mujhe 20 percent discount mil raha hai.,or,HI EN EN HI HI HI HI HI HI EN EN HI HI HI
+1696,Laptop par virus attack hua or tech support ne use theek kiya.,or,EN HI EN EN HI HI EN EN HI EN HI HI
+1697,Main family or friends ke saath milne ja raha hoon.,or,HI EN HI EN HI HI HI HI HI HI
+1698,Yahan ke log bahut achhe hain or sabki madad karte hain.,or,HI HI HI HI HI HI HI HI HI HI HI
+1699,Payment Paytm se karun or credit card se?,or,EN NAME HI HI EN EN EN HI
+1700,Train booking karun or bus le lun?,or,EN EN HI EN EN HI HI
+1701,Paani ka bill pehle bharun or electricity bill?,or,HI HI EN HI HI EN EN EN
+1702,Mobile recharge karun or internet package extend karun?,or,EN EN HI EN EN EN EN HI
+1703,Laptop repair karwaun or naya le lun?,or,EN EN HI EN HI HI HI
+1704,Bhai ke saath market jaun or online shopping karun?,or,HI HI HI EN HI EN EN EN HI
+1705,Baarish mein bahar jaun or taxi bula lun?,or,HI HI HI HI EN EN HI HI
+1706,"Laptop crash ho gaya, hard disk replace karwaun or naya laptop lun?",or,EN EN HI HI EN EN EN HI EN HI EN HI
+1707,Maa ko call karun or WhatsApp message bhejun?,or,HI HI EN HI EN EN EN HI
+1708,Aapka payment ho gaya or abhi baaki hai?,or,HI EN HI HI EN HI HI HI
+1709,Bank se poochta hoon ki payment clear hai or nahi.,or,EN HI HI HI HI EN EN HI EN HI
+1710,"Ticket aaj book karun or kal karun, kuch samajh nahi aa raha.",or,EN HI EN HI EN HI HI HI HI HI HI HI
+1711,Aaj khane mein daal banaun or sabzi?,or,HI HI HI HI HI EN HI
+1712,Bhai ke jaisa phone mujhe bhi lena chahiye or nahi?,or,HI HI HI EN HI HI HI HI EN HI
+1713,Yeh application install karna safe hai or nahi?,or,HI EN EN HI EN HI EN HI
+1714,Payment credit card se karun or debit card se?,or,EN EN EN HI HI EN EN EN HI
+1715,Tumhare paas time hai or nahi?,or,HI HI EN HI EN HI
+1716,Travel booking ke liye app use karte ho or website?,or,EN EN HI HI EN EN HI HI EN EN
+1717,Bachchon ke liye pehle pasta banaun or sandwich?,or,HI HI HI HI EN HI EN EN
+1718,Family ke saath koi special plan hai or nahi?,or,EN HI HI HI EN EN HI EN HI
+1719,Shopping list mein doodh likhun or dahi?,or,EN EN HI HI HI EN HI
+1720,Tech support ko call karna padega or koi aur solution hai?,or,EN EN HI EN HI HI EN HI HI EN HI
+1721,Kisi aur se madad lun or khud try karun?,or,HI HI HI HI HI EN HI EN HI
+1722,Naya battery pack lun or charger?,or,HI EN EN HI EN EN
+1723,Movie ke tickets counter se lein or online book karein?,or,EN HI EN EN HI HI EN EN EN HI

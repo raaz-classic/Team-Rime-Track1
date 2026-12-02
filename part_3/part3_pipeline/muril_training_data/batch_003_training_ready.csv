@@ -1,0 +1,251 @@
+sentence_id,sentence,target,corrected_labels
+488,"Meri payment ka issue hai, par koi log bhi support nahi kar rahe.",log,HI EN HI EN HI HI HI HI HI EN HI HI HI
+489,"Main bank ke through payment kar raha hoon, lekin wahan ke log koi madad nahi kar rahe.",log,HI EN HI EN EN HI HI HI HI HI HI HI HI HI HI HI HI
+490,Office mein kaafi log aaj late aaye the.,log,EN HI HI HI HI EN HI HI
+491,"Bus mein bahut saare log the, kya aapne bhi dekha?",log,EN HI HI HI HI HI HI HI HI HI
+492,Bhai log kabhi kisi restaurant mein nahi gaye.,log,HI HI HI HI EN HI HI HI
+493,Shopping karne ke liye main ghar ke log ke saath gaya tha.,log,EN HI HI HI HI HI HI HI HI HI HI HI
+494,Is app se kaafi log pareshaan hain.,log,HI EN HI HI HI HI HI
+495,Kal ghar par kuch log mujhse milne aaye the.,log,HI HI HI HI HI HI HI HI HI
+496,Aaj ke travel ke liye log apne-apne bags pack kar rahe the.,log,HI HI EN HI HI HI HI EN EN HI HI HI
+497,"Maine tech support ke log se bhi poocha, lekin unhone kuch nahi samjhaya.",log,HI EN EN HI HI HI HI HI HI HI HI HI HI
+498,Yeh naya payment method aane se log bahut khush hain.,log,HI HI EN EN HI HI HI HI HI HI
+499,Office mein log kya kar rahe hain? Lagta hai sab ekdum busy hain.,log,EN HI HI HI HI HI HI HI HI HI HI EN HI
+500,Meri family mein sab log meri tarah hi khush rehte hain.,log,HI EN HI HI HI HI HI HI HI HI HI
+501,Is market mein log itna khareed rahe hain ki ek bhi product nahi bacha.,log,HI EN HI HI HI HI HI HI HI HI HI EN HI HI
+502,Tech support waale log achha kaam kar rahe hain.,log,EN EN HI HI HI HI HI HI HI
+503,Main kuch log ke saath baithkar apni baat kar raha tha.,log,HI HI HI HI HI HI HI HI HI HI HI
+504,Shopping center mein log bhaag-daud kar rahe hain.,log,EN EN HI HI HI HI HI HI
+505,Hum log ek naya payment method try kar rahe hain.,log,HI HI HI HI EN EN EN HI HI HI
+506,Office mein log itne busy rehte hain ki kisi kaam ka samay nahi hota.,log,EN HI HI HI EN HI HI HI HI HI HI HI HI HI
+507,Bus mein travel karte waqt log apne bags khud sambhalte hain.,log,EN HI EN HI HI HI HI EN HI HI HI
+508,Aaj bazaar mein log badi shopping kar rahe the.,log,HI HI HI HI HI EN HI HI HI
+509,Sab log ghar se kam aur office se zyada kaam karte hain.,log,HI HI HI HI HI HI EN HI HI HI HI HI
+510,Family ke log bhi is app ko zyada use karte hain.,log,EN HI HI HI HI EN HI HI EN HI HI
+511,Maine tech support ko bulaya kyunki computer ki wajah se office ke log pareshaan the.,log,HI EN EN HI HI HI EN HI HI HI EN HI HI HI HI
+512,Is restaurant mein log aam taur par bade orders dete hain.,log,HI EN HI HI HI HI HI HI EN HI HI
+513,Payment karne ke baad apna account log check kar lena.,log,EN HI HI HI HI EN EN EN HI HI
+514,Ticket booking ka poora log system mein save hota hai.,log,EN EN HI HI EN EN HI EN HI HI
+515,Shopping ke saare transactions ka log record ho raha tha.,log,EN HI HI EN HI EN EN HI HI HI
+516,Maine travel log confirm karke bhej diya.,log,HI EN EN EN HI HI HI
+517,Payment karne se pehle maine server ka error log check kiya.,log,EN HI HI HI HI EN HI EN EN EN HI
+518,"Ghar ke CCTV camera ka log dekh lo, sab theek hai.",log,HI HI EN EN HI EN HI HI HI HI HI
+519,Main roz apna kaam ek daily log mein likhta hoon.,log,HI HI HI HI HI EN EN HI HI HI
+520,Yeh bill payment log mein daal do.,log,HI EN EN EN HI HI HI
+521,Travel karne se pehle apna plan travel log mein likh lo.,log,EN HI HI HI HI EN EN EN HI HI HI
+522,Kitchen mein pakaayi gayi special dishes ka log maintain karta hoon.,log,EN HI HI HI EN EN HI EN EN HI HI
+523,Family trip ka log maine apni diary mein likha hai.,log,EN EN HI EN HI HI EN HI HI HI
+524,"Shopping mein kitne paise kharch hue, iska log rakhna zaroori hai.",log,EN HI HI HI HI HI HI EN HI HI HI
+525,Computer ko format karne se pehle saare log files ka backup le lo.,log,EN HI EN HI HI HI HI EN EN HI EN HI HI
+526,Bachpan mein main ek purani diary mein apna daily log likhta tha.,log,HI HI HI HI HI EN HI HI EN EN HI HI
+527,"E-commerce site par jo orders aaye hain, unka log check kar lo.",log,EN EN HI HI EN HI HI HI EN EN HI HI
+528,Mobile number change karne ke liye office ke register mein log entry karo.,log,EN EN EN HI HI HI EN HI EN HI EN EN HI
+529,Maine yeh payment log mein record kar liya.,log,HI HI EN EN HI EN HI HI
+530,Office mein login karne ke baad apna attendance log bhar dena.,log,EN HI EN HI HI HI HI EN EN HI HI
+531,Maine train ka ticket log mein update kar diya.,log,HI EN HI EN EN HI EN HI HI
+532,Bhaiya ne chai ke bill ki entry log mein likh di hai.,log,HI HI HI HI EN HI EN EN HI HI HI HI
+533,Maine family ke kharche ko monthly log mein update kar diya.,log,HI EN HI HI HI EN EN HI EN HI HI
+534,Shopping ki saari details maine log mein note kar di hain.,log,EN HI HI EN HI EN HI EN HI HI HI
+535,Laptop ke software ki problems ko error log mein note kar diya gaya hai.,log,EN HI EN HI EN HI EN EN HI EN HI HI HI HI
+536,Maine apne travel log mein agle trip ka plan likh diya hai.,log,HI HI EN EN HI HI EN HI EN HI HI HI
+537,Aapke account ki payment transaction log mein add kar di gayi hai.,log,HI EN HI EN EN EN HI EN HI HI HI HI
+538,Main ab office ja raha hoon; kya payment ke documents chahiye?,main,HI HI EN HI HI HI HI EN HI EN HI
+539,"Bus ticket book karna hai, isliye main is website par check kar raha hoon.",main,EN EN EN HI HI HI HI HI EN HI EN HI HI HI
+540,"Main uske saath shopping karke aaya, lekin kuch bhi nahi mila.",main,HI HI HI EN HI HI HI HI HI HI HI
+541,Main baar-baar tech support ko call kar raha hoon; kya mere mobile mein problem hai?,main,HI HI EN EN HI EN HI HI HI HI HI EN HI EN HI
+542,Main abhi travel planning kar raha hoon; kya aapke paas koi suggestion hai?,main,HI HI EN EN HI HI HI HI HI HI HI EN HI
+543,Main aaj us restaurant mein dinner ke liye jaana chahta hoon.,main,HI HI HI EN HI EN HI HI HI HI HI
+544,Main apne phone ke charges dekh raha hoon; abhi koi payment nahi kiya hai.,main,HI HI EN HI EN HI HI HI HI HI EN HI HI HI
+545,Main office ki meeting ka schedule dekh raha hoon.,main,HI EN HI EN HI EN HI HI HI
+546,Main apna laptop wapas karna chahta hoon; kya return policy hai?,main,HI HI EN HI HI HI HI HI EN EN HI
+547,Main office ke liye late ho raha hoon; kya hum shaam ko mil sakte hain?,main,HI EN HI HI EN HI HI HI HI HI HI HI HI HI HI
+548,Main train ki ticket book kar raha hoon; kya aap confirmation message bhej sakte hain?,main,HI EN HI EN EN HI HI HI HI HI EN EN HI HI HI
+549,Aaj main dinner ke liye restaurant ja raha hoon; kya aap bhi aayenge?,main,HI HI EN HI HI EN HI HI HI HI HI HI HI
+550,Main apni family ke saath shopping karne ja raha hoon; kya mere paas koi discount coupon hai?,main,HI HI EN HI HI EN HI HI HI HI HI HI HI HI EN EN HI
+551,Main travel agent se ticket confirm karwane ki koshish kar raha hoon; kya aap help kar sakte hain?,main,HI EN EN HI EN EN HI HI HI HI HI HI HI HI EN HI HI HI
+552,Main aapke payment confirmation ka wait kar raha hoon; kya payment ho gaya?,main,HI HI EN EN HI EN HI HI HI HI EN HI HI
+553,Main office ka schedule bana raha hoon; kya aap kal kaam karna chahte hain?,main,HI EN HI EN HI HI HI HI HI HI HI HI HI HI
+554,Main ticket confirm kar raha hoon; kya aap mujhe apna number de sakte hain?,main,HI EN EN HI HI HI HI HI HI HI EN HI HI HI
+555,Main office ke liye late nahi ho sakta kyunki aaj meeting hai.,main,HI EN HI HI EN HI HI HI HI HI EN HI
+556,Aaj ka payment main aaj hi karunga.,main,HI HI EN HI HI HI HI
+557,Main weekend ke liye travel planning kar raha hoon.,main,HI EN HI HI EN EN HI HI HI
+558,Main ne thode samose order kiye hain.,main,HI HI HI HI EN HI HI
+559,Main ne ek nayi dress khareed li hai.,main,HI HI HI HI EN HI HI HI
+560,Main ne ek app download kiya hai jo ghar ke kaam mein madad karta hai.,main,HI HI HI EN EN HI HI HI HI HI HI HI HI HI HI
+561,Main ne apne papa ke liye ek special gift order kiya hai.,main,HI HI HI HI HI HI HI EN EN EN HI HI
+562,"Yahan log credit card se payment karte hain, lekin main toh online payment bhi kar sakta hoon.",main,HI HI EN EN HI EN HI HI HI HI HI EN EN HI HI HI HI
+563,Mera main payment method credit card hai.,main,HI EN EN EN EN EN HI
+564,Office mein meri main priority yeh report complete karna hai.,main,EN HI HI EN EN HI EN EN HI HI
+565,Yeh hamara main travel plan hai.,main,HI HI EN EN EN HI
+566,Meri main shopping list mein kuch important cheezein hain.,main,HI EN EN EN HI HI EN HI HI
+567,Is restaurant ka main course ekdum badhiya hai.,main,HI EN HI EN EN HI HI HI
+568,Tech support ka main kaam customers ki problem solve karna hai.,main,EN EN HI EN HI EN HI EN EN HI HI
+569,Family ka main kaam pehle khatam karna hai.,main,EN HI EN HI HI HI HI HI
+570,Is saal meri main focus health par hai.,main,HI HI HI EN EN EN HI HI
+571,Meri main concern yeh hai ki software ko update karna padega.,main,HI EN EN HI HI HI EN HI EN HI HI
+572,Mere main bank account mein payment kaise hoga?,main,HI EN EN EN HI EN HI HI
+573,Office ke main function mein uniform pehnna mat bhoolna.,main,EN HI EN EN HI EN HI HI HI
+574,Travel agent ne kaha ki hotel main road par hai.,main,EN EN HI HI HI EN EN EN HI HI
+575,Aaj ki main dish gobi paratha hai.,main,HI HI EN EN HI HI HI
+576,"Bhaiya, building ka main gate kahan hai?",main,HI EN HI EN EN HI HI
+577,Shopping center ke main entrance par discount mil raha hai.,main,EN EN HI EN EN HI EN HI HI HI
+578,Tech support ki main team se baat karke problem solve ho sakti hai.,main,EN EN HI EN EN HI HI HI EN EN HI HI HI
+579,Kya main market mein koi achha restaurant hai?,main,HI EN EN HI HI HI EN HI
+580,Bhai ka main gift maine mall se liya hai.,main,HI HI EN EN HI EN HI HI HI
+581,Mera main goal ekdum fit hona hai.,main,HI EN EN HI EN HI HI
+582,Office ke main hall mein mujhe koi nahi mila.,main,EN HI EN EN HI HI HI HI HI
+583,Travel karte hue sabse main problem traffic thi.,main,EN HI HI HI EN EN EN HI
+584,Is restaurant ki main dish humari favourite hai.,main,HI EN HI EN EN HI EN HI
+585,Mere bhai ko office ka main project mila hai.,main,HI HI HI EN HI EN EN HI HI
+586,Shopping ke liye humein main market jaana padega.,main,EN HI HI HI EN EN HI HI
+587,Tech support waale ne kaha ki main system ko restart karna padega.,main,EN EN HI HI HI HI EN EN HI EN HI HI
+588,Kal ki party me aaoge na? Sab log wahan honge.,me,HI HI EN HI HI HI HI HI HI HI
+589,Kya aapke bag me kuch extra charges aa rahe hain?,me,HI HI EN HI HI EN EN HI HI HI
+590,Is restaurant ke khane me taste bahut achha hai.,me,HI EN HI HI HI EN HI HI HI
+591,Aapki bus me kitni seats khaali hain?,me,HI EN HI HI EN HI HI
+592,Aapke ghar me kaunse gadgets kaam kar rahe hain?,me,HI HI HI HI EN HI HI HI HI
+593,Bank me mere account mein payment confirm ho gayi hai.,me,EN HI HI EN HI EN EN HI HI HI
+594,Meri payment waale account ke baare me please baat karein.,me,HI EN HI EN HI HI HI EN HI HI
+595,"Bus me kaun-kaun si seat baaki hai, please check karke batao.",me,EN HI HI HI EN HI HI EN EN HI HI
+596,"Computer me problem hai, isliye website par log login nahi kar pa rahe.",me,EN HI EN HI HI EN HI HI EN HI HI HI HI
+597,Sabse pehle meri car me baaki fuel check karo.,me,HI HI HI EN HI HI EN EN HI
+598,Main market me shopping karne ja raha hoon.,me,HI EN HI EN HI HI HI HI
+599,Phone me battery ka kitna charge baaki hai?,me,EN HI EN HI HI EN HI HI
+600,Office me kab aana hai?,me,EN HI HI HI HI
+601,Is jagah tak pahunchne me zyada se zyada 5 minute lagenge.,me,HI HI HI HI HI HI HI HI HI EN HI
+602,Phone me kaafi storage baaki hai.,me,EN HI HI EN HI HI
+603,Is tech support call me kitna time lagega?,me,HI EN EN EN HI HI EN HI
+604,Kya tum photo me mere bhai ko bhi rakh ke bhejoge?,me,HI HI EN HI HI HI HI HI HI HI HI
+605,Mere ghar ke paas waali bus me bahut log the.,me,HI HI HI HI HI EN HI HI HI HI
+606,Office me ek meeting hai aur hum logon ko usme participate karna padega.,me,EN HI HI EN HI HI HI HI HI HI EN HI HI
+607,Main apni shopping list dekh raha hoon ki bag me kya-kya items the.,me,HI HI EN EN HI HI HI HI EN HI HI EN HI
+608,Support call me unhone kaha tha ki server down hai.,me,EN EN HI HI HI HI HI EN EN HI
+609,Lunch box me kya-kya khaane ki cheezein thi?,me,EN EN HI HI HI HI HI HI
+610,Restaurant booking ke liye humne app me hi baat kar li thi.,me,EN EN HI HI HI EN HI HI HI HI HI HI
+611,Meri account me paise kaise aaye?,me,HI EN HI HI HI HI
+612,Office me pehli baar kaise jayenge?,me,EN HI HI HI HI HI
+613,"Payment kar diya, lekin nobody sent me the confirmation message.",me,EN HI HI HI EN EN EN EN EN EN
+614,"Boss ne kaha, give me one more week for the deadline.",me,EN HI HI EN EN EN EN EN EN EN EN
+615,"Hotel booking ki thi, par they did not send me the check-out confirmation.",me,EN EN HI HI HI EN EN EN EN EN EN EN EN
+616,"Bhai ne kaha, wait for me, main shopping ke liye saath chalunga.",me,HI HI HI EN EN EN HI EN HI HI HI HI
+617,"Laptop repair ho gaya hai, please call me jab tum free ho.",me,EN EN HI HI HI EN EN EN HI HI EN HI
+618,"Dharam ne message kiya, pick me up from the station.",me,NAME HI EN HI EN EN EN EN EN EN
+619,"Bachche ne kaha, please buy me ek birthday cake.",me,HI HI HI EN EN EN HI EN EN
+620,"Office se kisi ne call kiya aur bola, trust me, par mujhe bharosa nahi hua.",me,EN HI HI HI EN HI HI HI EN EN HI HI HI HI HI
+621,"Dinner ke liye order karte waqt dost ne kaha, let me choose.",me,EN HI HI EN HI HI HI HI HI EN EN EN
+622,"Office mein naya project aaya hai, boss ne kaha, report to me.",me,EN HI HI EN HI HI EN HI HI EN EN EN
+623,"Train ka ticket book kar do, aur please text me jab confirm ho jaaye.",me,EN HI EN EN HI HI HI EN EN EN HI EN HI HI
+624,"Aaj kuch bhi nahi hua, please tell me kya karein.",me,HI HI HI HI HI EN EN EN HI HI
+625,"Shoppers Stop jaana hai, please take me with you.",me,NAME NAME HI HI EN EN EN EN EN
+626,"Maa ne bulaya hai aur kaha, come and meet me.",me,HI HI HI HI HI HI EN EN EN EN
+627,"Phone charge nahi ho raha, can you help me?",me,EN EN HI HI HI EN EN EN EN
+628,"Pizza order kar diya hai, did anyone order for me?",me,EN EN HI HI HI EN EN EN EN EN
+629,"Flight ke liye check-in baaki hai, can you do it for me?",me,EN HI HI EN HI HI EN EN EN EN EN EN
+630,"Bank account kholna hai, please send me saare documents ki list.",me,EN EN HI HI EN EN EN HI EN HI EN
+631,"Office waale kehte hain, call me jab tum pahunch jao.",me,EN HI HI HI EN EN HI HI HI HI
+632,"Bus ki ticket book karke usne kaha, wait for me at the stop.",me,EN HI EN EN HI HI HI EN EN EN EN EN EN
+633,"Mummy ne office mein call karke kaha, give me a call back.",me,HI HI EN HI EN HI HI EN EN EN EN EN
+634,"Payment nahi ho rahi, can you tell me kya issue hai?",me,EN HI HI HI EN EN EN EN HI EN HI
+635,"Travel agent ne kaha, send me aapka ticket number.",me,EN EN HI HI EN EN HI EN EN
+636,"Mere favourite restaurant ka waiter bola, follow me, table ready hai.",me,HI EN EN HI EN HI EN EN EN EN HI
+637,"Sabse pehle mujhe shopping karni hai, let me go first.",me,HI HI HI EN HI HI EN EN EN EN
+638,Maine payment complete kar diya hai per abhi tak invoice nahi mila hai.,per,HI EN EN HI HI HI HI HI HI EN HI HI HI
+639,Delhi se Mumbai ki flight mein delay hua per weather achha tha.,per,NAME HI NAME HI EN HI EN HI HI EN HI HI
+640,Humne pizza order kiya tha per delivery boy bahut der se aaya.,per,HI EN EN HI HI HI EN EN HI HI HI HI
+641,Mere bhai ka birthday tha per woh party mein nahi aaya.,per,HI HI HI EN HI HI HI EN HI HI HI
+642,Online shopping mein discounts milte hain per delivery charges bhi lagte hain.,per,EN EN HI EN HI HI HI EN EN HI HI HI
+643,Tech support se baat ki per problem fix nahi hui.,per,EN EN HI HI HI HI EN EN HI HI
+644,Mera laptop crash ho gaya per data backup ki wajah se bach gaya.,per,HI EN EN HI HI HI EN EN HI HI HI HI HI
+645,"Chalo bazaar chalte hain, per woh store aaj band hai.",per,HI HI HI HI HI HI EN HI HI HI
+646,Aaj ka kaam khatam ho gaya per office se jaldi nahi nikal sakte.,per,HI HI HI HI HI HI HI EN HI HI HI HI HI
+647,Is app se payment kabhi bhi kar sakte ho per raat ko server slow hota hai.,per,HI EN HI EN HI HI HI HI HI HI HI HI EN EN HI HI
+648,Office mein sabki madad karo per apne kaam par bhi dhyan rakho.,per,EN HI HI HI HI HI HI HI HI HI HI HI
+649,Mere credit card ka bill bhar diya per payment abhi bhi nahi dikh raha.,per,HI EN EN HI EN HI HI HI EN HI HI HI HI HI
+650,Mujhe bhai ki photo bhejni hai per phone mein space nahi hai.,per,HI HI HI EN HI HI HI EN HI EN HI HI
+651,Mere friend ne aaj party plan ki hai per main nahi ja paunga.,per,HI EN HI HI EN EN HI HI HI HI HI HI HI
+652,Main shop par gayi thi per wahan koi discount nahi mila.,per,HI EN HI HI HI HI HI HI EN HI HI
+653,"Office pahunchne mein itna time kyun lagta hai, yeh meri samajh mein nahi aaya per main roz time par nikalta hoon.",per,EN HI HI HI EN HI HI HI HI HI HI HI HI HI HI HI HI EN HI HI HI
+654,Laptop ki settings update karni hain per mujhe nahi pata kaise karun.,per,EN HI EN EN HI HI HI HI HI HI HI HI
+655,Mujhe travel ke liye sasti tickets chahiye thi per ek bhi nahi mili.,per,HI EN HI HI HI EN HI HI HI HI HI HI HI
+656,Maine is website par order kiya per delivery abhi tak nahi aayi.,per,HI HI EN HI EN HI HI EN HI HI HI HI
+657,Aaj payment jaldi karni padegi per credit card par extra charge lagega.,per,HI EN HI HI HI HI EN EN HI EN EN HI
+658,Office mein kaam baaki hai per main kal subah aakar kar dunga.,per,EN HI HI HI HI HI HI HI HI HI HI HI
+659,Maine aaj office mein extra time diya per uska payment nahi mila.,per,HI HI EN HI EN EN HI HI HI EN HI HI
+660,Phone ka recharge karna zaroori hai per ek din aur wait kar lo.,per,EN HI EN HI HI HI HI HI HI HI EN HI HI
+661,Meri bhabhi ne online shopping ki per card details save nahi ki.,per,HI HI HI EN EN HI HI EN EN EN HI HI
+662,Travel agent ne ticket booking kar di per ticket abhi tak confirm nahi hua.,per,EN EN HI EN EN HI HI HI EN HI HI EN HI HI
+663,Main payment ke liye per month 5000 rupees bhejta hoon.,per,HI EN HI HI EN EN HI EN HI HI
+664,Office mein project meeting per week do baar hoti hai.,per,EN HI EN EN EN EN HI HI HI HI
+665,Yeh train mere ghar ke paas se per week do baar chalti hai.,per,HI EN HI HI HI HI HI EN EN HI HI HI HI
+666,Is restaurant mein dinner ka kharcha per person 500 rupees hai.,per,HI EN HI EN HI HI EN EN HI EN HI
+667,Humari family ke members per week ek baar Sunday ko milte hain.,per,HI EN HI EN EN EN HI HI EN HI HI HI
+668,Main shopping ke liye per month 2000 rupees rakhta hoon.,per,HI EN HI HI EN EN HI EN HI HI
+669,Laptop ka tech support per hour 300 rupees charge karta hai.,per,EN HI EN EN EN EN HI EN EN HI HI
+670,Mujhe per day ek task complete karna hai.,per,HI EN EN HI EN EN HI HI
+671,Main apne dost ke saath per day ek baar cafe mein milti hoon.,per,HI HI HI HI HI EN EN HI HI EN HI HI HI
+672,Phone ki battery ko per month ek baar check karwana chahiye.,per,EN HI EN HI EN EN HI HI EN HI HI
+673,Is payment app par 100 rupees per month ka charge hai.,per,HI EN EN HI HI EN EN EN HI EN HI
+674,Office mein har employee per day 100 files handle karta hai.,per,EN HI HI EN EN EN HI EN EN HI HI
+675,Delhi se Mumbai ki flight kitni hai? Kya 10000 rupees per ticket hai?,per,NAME HI NAME HI EN HI HI HI HI EN EN EN HI
+676,Is pizza mein kitni calories hain? Kya 500 calories per serving hain?,per,HI EN HI HI EN HI HI HI EN EN EN HI
+677,Family trip par per family paanch log ja sakte hain.,per,EN EN HI EN EN HI HI HI HI HI
+678,Amazon par shopping karne par per order kitna discount milega?,per,NAME HI EN HI HI EN EN HI EN HI
+679,Office ke laptop ka maintenance charge 300 rupees per month hai.,per,EN HI EN HI EN EN HI EN EN EN HI
+680,Phone support waale kehte hain ki 50 rupees per call charge hota hai.,per,EN EN HI HI HI HI HI EN EN EN EN HI HI
+681,Travel agent ne bola ki 3000 rupees per ticket lagenge.,per,EN EN HI HI HI HI EN EN EN HI
+682,Mera laptop 1 GB data per day consume kar raha hai.,per,HI EN HI EN EN EN EN EN HI HI HI
+683,Maine card se 5000 rupees per month deposit karne ka plan set kiya hai.,per,HI EN HI HI EN EN EN EN HI HI EN EN HI HI
+684,Office mein per employee 10 files bheji gayi hain.,per,EN HI EN EN HI EN HI HI HI
+685,Dusre restaurant mein per person 1000 rupees mein sab kuch mil jaata hai.,per,HI EN HI EN EN HI EN HI HI HI HI HI HI
+686,Meri badi behen ghar ke liye per week 10 kg aata order karti hai.,per,HI HI HI HI HI HI EN EN HI EN HI EN HI HI
+687,Market mein har cheez par per item 5 percent discount milega.,per,EN HI HI HI HI EN EN HI EN EN HI
+688,Kaam ke chakkar mein main apne tan aur man ka khayal rakhna bhool gaya.,tan,HI HI HI HI HI HI HI HI HI HI HI HI HI HI
+689,Office mein AC chalega toh tan ko aaram milega.,tan,EN HI EN HI HI HI HI HI HI
+690,Travel karte waqt tan par zyada load mat lo.,tan,EN HI HI HI HI HI EN HI HI
+691,Khana khane ke baad tan mein thodi energy aa gayi.,tan,HI HI HI HI HI HI HI EN HI HI
+692,Family ke saath time bitane se tan aur man dono ko sukoon milta hai.,tan,EN HI HI EN HI HI HI HI HI HI HI HI HI HI
+693,Shopping karne mein tan ki bahut energy lagti hai.,tan,EN HI HI HI HI HI EN HI HI
+694,Tech support ka call khatam hone ke baad tan ko thoda aaram mila.,tan,EN EN HI EN HI HI HI HI HI HI HI HI HI
+695,"Baaki sab theek hai, tan mein koi problem nahi hai.",tan,HI HI HI HI HI HI HI EN HI HI
+696,Bus mein lamba travel karne se tan mein thoda dard hai.,tan,EN HI HI EN HI HI HI HI HI HI HI
+697,Is restaurant ka khana khaakar tan mein energy bhar jaati hai.,tan,HI EN HI HI HI HI HI EN HI HI HI
+698,"Main aaj office nahi aaunga, tan se theek nahi lag raha.",tan,HI HI EN HI HI HI HI HI HI HI HI
+699,Bus ticket ke liye line mein khade hokar mere tan mein energy bahut kam ho gayi.,tan,EN EN HI HI EN HI HI HI HI HI HI EN HI HI HI HI
+700,Travel karte waqt mere tan ko achha lag raha hai.,tan,EN HI HI HI HI HI HI HI HI HI
+701,"Kya tumhe pata hai, mere tan mein kabhi-kabhi dard hota hai?",tan,HI HI HI HI HI HI HI HI HI HI HI
+702,Shopping karte waqt mere tan ki energy bahut kam ho gayi.,tan,EN HI HI HI HI HI EN HI HI HI HI
+703,Baar-baar tech support ko call karne se mere tan aur man mein stress hota hai.,tan,HI EN EN HI EN HI HI HI HI HI HI HI EN HI HI
+704,Doctor ne kaha ki tan ki thakaan hi asli issue hai.,tan,EN HI HI HI HI HI HI HI HI EN HI
+705,"Bhookh lagi hai, mere tan mein bilkul energy nahi hai.",tan,HI HI HI HI HI HI HI EN HI HI
+706,Family ke saath rehkar mere tan aur man mein khushi bhar jaati hai.,tan,EN HI HI HI HI HI HI HI HI HI HI HI HI
+707,Thandi hawa se mere tan mein kampkampi ho rahi hai.,tan,HI HI HI HI HI HI HI HI HI HI
+708,"Shopping karte waqt kapdon ko tan par lagakar dekha, par paise kam pad gaye.",tan,EN HI HI HI HI HI HI HI HI HI HI HI HI HI
+709,Shopping ke baad tan ko thoda aaram mila.,tan,EN HI HI HI HI HI HI HI
+710,Kal bill payment ki line mein khade-khade tan thak gaya.,tan,HI EN EN HI EN HI HI HI HI HI
+711,Office mein kabhi-kabhi tan bhaari lagta hai.,tan,EN HI HI HI HI HI HI
+712,Travel ke tension se tan bhi thak jaata hai.,tan,EN HI EN HI HI HI HI HI HI
+713,Beach par ek mahine rehne se mera tan ho gaya hai.,tan,EN HI HI HI HI HI HI EN HI HI HI
+714,Tan se bachne ke liye sunscreen lagana zaroori hai.,tan,EN HI HI HI HI EN HI HI HI
+715,Office trip ke baad sabke chehre par tan dikh raha hai.,tan,EN EN HI HI HI HI HI EN HI HI HI
+716,Main tan hatane ke liye ek naya oil try kar raha hoon.,tan,HI EN HI HI HI HI HI EN EN HI HI HI
+717,"Mujhe apna tan hatana hai, koi achha cream batao.",tan,HI HI EN HI HI HI HI EN HI
+718,Goa trip ke baad mere haathon par tan aa gaya.,tan,NAME EN HI HI HI HI HI EN HI HI
+719,Shopping mein maine ek tan colour ki jacket li.,tan,EN HI HI HI EN EN HI EN HI
+720,Bhaiya ne phone ke liye ek tan leather cover liya.,tan,HI HI EN HI HI HI EN EN EN HI
+721,Mera tan kaise theek ho sakta hai?,tan,HI EN HI HI HI HI HI
+722,Dhoop mein kaam karte hue mera tan ho gaya.,tan,HI HI HI HI HI HI EN HI HI
+723,Maine payment karke ek tan shade ki shoes order ki.,tan,HI EN HI HI EN EN HI EN EN HI
+724,Bus mein dhoop ki taraf baithne se mera tan ho gaya.,tan,EN HI HI HI HI HI HI HI EN HI HI
+725,Travel karte hue mere chehre par tan aa gaya.,tan,EN HI HI HI HI HI EN HI HI
+726,Restaurant ke sofa ka tan colour bahut achha lag raha tha.,tan,EN HI EN HI EN EN HI HI HI HI HI
+727,Shop mein tan aur black dono colour ke bags the.,tan,EN HI EN HI EN HI EN HI EN HI
+728,Computer table ka tan finish bahut sundar hai.,tan,EN EN HI EN EN HI HI HI
+729,Meri maa mere chehre ke tan ki wajah se pareshaan hai.,tan,HI HI HI HI HI EN HI HI HI HI HI
+730,Aaj meri bhabhi ne tan colour ki saree pehni.,tan,HI HI HI HI EN EN HI EN HI
+731,Ek hafte mein mera tan utar gaya aur skin phir se saaf ho gayi.,tan,HI HI HI HI EN HI HI HI EN HI HI HI HI HI
+732,Office mein bhi window ke paas baithne se tan ho jaata hai.,tan,EN HI HI EN HI HI HI HI EN HI HI HI
+733,Maine travel ke liye ek tan colour ka suitcase book kiya.,tan,HI EN HI HI HI EN EN HI EN EN HI
+734,"Mera bhai tan hatane ke liye kaunsa face pack kharide, soch raha hai.",tan,HI HI EN HI HI HI HI EN EN HI HI HI HI
+735,Mom ne shopping ke liye tan colour ki dress pehle se decide kar li hai.,tan,EN HI EN HI HI EN EN HI EN HI HI EN HI HI HI
+736,Is baar beach se lautkar sabka tan ho gaya hai.,tan,HI HI EN HI HI HI EN HI HI HI
+737,Mere father kehte hain ki halka tan healthy lagta hai.,tan,HI EN HI HI HI HI EN EN HI HI

@@ -1,0 +1,9 @@
+# Store every file in this folder byte for byte: no line-ending conversion.
+# CHECKSUMS.sha256 and the hashes in README.md (training data, model files) are of
+# these exact bytes; converting CRLF/LF on commit or checkout would break them.
+* -text
+
+# Large model files go through Git LFS (GitHub rejects files over 100 MB).
+# Run `git lfs install` once before `git add`. See README.md, "Model weights".
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
