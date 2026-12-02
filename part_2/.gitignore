@@ -1,0 +1,43 @@
+# secrets
+.env
+*.env
+*.token
+token
+stored_tokens
+**/huggingface/token
+# local credentials and model-cache locations
+*.pem
+*.key
+credentials.json
+secrets.json
+**/tokenizer_cache/
+**/hf_cache/
+**/.cache/
+# caches / large artefacts
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tmp/
+logs/
+outputs/
+outputs_full/
+outputs_lock/
+outputs_lock_*/
+report_outputs_full/
+report/
+FINAL_REPORT.md
+outputs/**/.secrets*
+*.wav
+*.mp3
+*.flac
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.onnx
+*.zip
+*.pdf
+.DS_Store

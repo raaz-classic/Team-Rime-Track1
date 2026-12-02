@@ -1,0 +1,175 @@
+schema_version: 1
+status_note: Revisions below are immutable Hub commits recorded for the Part 2
+  implementation. Per-file SHA-256 values are in checkpoint_hashes_a4000.json
+  where available. That manifest is a post-run cache inventory and does not
+  prove which bytes a historical run loaded; official runs verify the local
+  snapshots before synthesis. Review all upstream licenses before redistribution.
+models:
+- id: SWivid/F5-TTS
+  role: English F5-TTS alternative to Svara; English-only candidate branch
+  revision: d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd
+  license: CC-BY-NC-4.0 (model card; verify competition use is permitted)
+  code_path: engines.py
+  weights: F5TTS_v1_Base/model_1250000.safetensors plus vocab.txt
+  source_url: https://huggingface.co/SWivid/F5-TTS
+  source_code_revision: e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN (A4000 cache; see manifest)
+- id: kenpath/svara-tts-v1
+  role: Svara base-model ablation; source for local FP16 export
+  revision: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
+  license: Apache-2.0 (Hub model card; recheck when redistributing weights)
+  code_path: engines.py
+  weights: downloaded from immutable Hub revision; local FP16 export is machine-specific
+  source_url: https://huggingface.co/kenpath/svara-tts-v1
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: InterIIT-RIME/svara_4ksamples_finetuned
+  role: Fine-tuned Svara engine used by the ensemble and the separate mid-term Svara-only baseline
+  revision: 1291e61afe3e61e9c084aab20f4f65e391210c23
+  license: PENDING_VERIFICATION
+  code_path: engines.py
+  weights: model.safetensors and tokenizer/config files at the pinned revision
+  source_url: https://huggingface.co/InterIIT-RIME/svara_4ksamples_finetuned
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: hubertsiuzdak/snac_24khz
+  role: Svara audio tokenizer/vocoder
+  revision: d73ad176a12188fcf4f360ba3bf2c2fbbe8f58ec
+  license: PENDING_VERIFICATION
+  code_path: engines.py, preprocess_pipeline.py
+  source_url: https://huggingface.co/hubertsiuzdak/snac_24khz
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: ai4bharat/IndicF5
+  role: Cross-lingual Indic speech generation
+  revision: fb652a96e508091045890dae5bb99fe511facbcf
+  license: MIT (Hub model card; verify upstream license before redistribution)
+  code_path: engines.py
+  source_url: https://huggingface.co/ai4bharat/IndicF5
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: charactr/vocos-mel-24khz
+  role: IndicF5 vocoder
+  revision: 0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21
+  license: MIT (Hub model card)
+  code_path: IndicF5 upstream runtime
+  source_url: https://huggingface.co/charactr/vocos-mel-24khz
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: ResembleAI/resemble-enhance
+  role: Reference-audio enhancement
+  revision: 4e3510ce4a8391159f665903544c5150bee7b2cb
+  license: PENDING_VERIFICATION
+  code_path: preprocess_pipeline.py
+  source_url: https://huggingface.co/ResembleAI/resemble-enhance
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: speechbrain/spkrec-ecapa-voxceleb
+  role: ECAPA speaker-lock and reranker embedding
+  revision: 0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py, rerank.py
+  source_url: https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: openai/whisper-large-v3
+  role: Reference transcript and reranker/official CER where configured
+  revision: 06f233fe06e710322aca913c1bc4249a0d71fce1
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py, evaluate.py
+  source_url: https://huggingface.co/openai/whisper-large-v3
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: openai/whisper-medium
+  role: Secondary reference transcript check
+  revision: abdf7c39ab9d0397620ccaea8974cc764cd0953e
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py
+  source_url: https://huggingface.co/openai/whisper-medium
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: openai/whisper-small
+  role: CPU transcript fallback
+  revision: 973afd24965f72e36ca33b3055d56a652f456b4d
+  license: Apache-2.0 (model card)
+  code_path: audio_utils.py
+  source_url: https://huggingface.co/openai/whisper-small
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: SNAPSHOT_MISSING_OR_NOT_CACHED
+- id: microsoft/wavlm-base-plus-sv
+  role: Held-out speaker similarity evaluator
+  revision: feb593a6c23c1cc3d9510425c29b0a14d2b07b1e
+  license: PENDING_VERIFICATION
+  code_path: evaluate.py only
+  source_url: https://huggingface.co/microsoft/wavlm-base-plus-sv
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: ai4bharat/indic-conformer-600m-multilingual
+  role: Held-out Hindi/Tamil/Maithili ASR evaluator
+  revision: 2a77d305038dfc502fd9464e7d028b90381976cb
+  license: MIT (Hub model card)
+  code_path: evaluate.py only
+  source_url: https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: facebook/wav2vec2-large-960h-lv60-self
+  role: English ASR evaluator
+  revision: 54074b1c16f4de6a5ad59affb4caa8f2ea03a119
+  license: Apache-2.0 (model card)
+  code_path: evaluate.py only
+  source_url: https://huggingface.co/facebook/wav2vec2-large-960h-lv60-self
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: HASHED_POST_RUN
+- id: facebook/mms-1b-all
+  role: Optional Maithili CTC reranker feature; disabled in the recorded run
+  revision: 3d33597edbdaaba14a8e858e2c8caa76e3cec0cd
+  license: CC-BY-NC-4.0 (verify usage is permitted for the competition)
+  code_path: rerank.py optional branch
+  status: DISABLED_IN_RECORDED_RUN
+  source_url: https://huggingface.co/facebook/mms-1b-all
+  checkpoint_hash_manifest: checkpoint_hashes_a4000.json
+  checkpoint_sha256_status: SNAPSHOT_MISSING_OR_NOT_CACHED
+external_code:
+- name: IndicF5 upstream runtime
+  url: https://github.com/ai4bharat/IndicF5
+  commit: 13f7c4d627cc10111aea8fe9c0039462cacacdc7
+  license: MIT
+- name: F5-TTS upstream runtime
+  url: https://github.com/SWivid/F5-TTS
+  commit: e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac
+  license: MIT (upstream source; model weights have separate CC-BY-NC-4.0 terms)
+- name: SNAC Python implementation
+  url: https://github.com/hubertsiuzdak/snac
+  version: snac==1.2.1 (PyPI release)
+  license: see upstream LICENSE
+- name: Silero VAD Python implementation
+  url: https://github.com/snakers4/silero-vad
+  version: silero-vad==6.3
+  license: see upstream LICENSE
+- name: TorchMetrics NISQA implementation
+  url: https://github.com/Lightning-AI/torchmetrics
+  version: torchmetrics==1.9.0
+  license: Apache-2.0 implementation; the included NISQA weights have the upstream NISQA license
+- name: Resemble Enhance runtime
+  url: https://github.com/resemble-ai/resemble-enhance
+  version: resemble-enhance==0.0.1 (installed from the pinned PyPI release)
+  license: MIT source; enhancer checkpoint has separate upstream terms
+- name: SpeechBrain ECAPA runtime
+  url: https://github.com/speechbrain/speechbrain
+  version: speechbrain==1.1.2
+  license: Apache-2.0 source; model weights have separate model-card terms
+external_checkpoints:
+- name: NISQA-DIM checkpoint used by TorchMetrics
+  source_url: https://github.com/gabrielmittag/NISQA/raw/refs/heads/master/weights/nisqa.tar
+  size_bytes: 1051663
+  sha256: 7ec4cf937514dd3f8860b21e66fabd8ca87a168572675ef8d979c4c4ad2e805c
+  source_revision: upstream master URL (not commit-pinned); immutable bytes identified by SHA-256
+  local_path: ~/.torchmetrics/NISQA/nisqa.tar
+  verification: byte-hashed on both Mac and A4000 cache on 2026-12-02
+- name: Silero VAD TorchScript model bundled in silero-vad 6.3
+  source_url: https://github.com/snakers4/silero-vad
+  size_bytes: 2241404
+  sha256: 07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a
+  local_path: silero_vad/data/silero_vad.jit
+  verification: byte-hashed from the A4000 environment on 2026-12-02
