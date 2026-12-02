@@ -5,7 +5,7 @@ MODULE
 Track 1 Part 2 — My Voice, My Languages (target languages: Hindi, Tamil, English). Maithili is the team’s Part 1 language and is retained as a separate supplementary track, not one of the Appendix A Part 2 selections.
 Development system update (2026-12-02): Svara + IndicF5 candidates for supported Hindi/Tamil items; Svara + English F5-TTS candidates for English; Svara only for supplementary Maithili. Physical guards and the configured reranker choose one final WAV per item. This is a code change from the earlier two-engine description; use only if permitted by the current organizer rules and freeze the resulting commit before official generation.
 Repository: https://github.com/raaz-classic/Team-Rime-Track1 ; code directory: part_2/ ; working branch: codex/part-2-reproducibility-audit.
-Frozen executable source commit: record the exact main-branch commit SHA after merge in the metadata-only follow-up to this file; rerun from that source SHA. This avoids a self-referential hash in the freeze record.
+Frozen executable source commit on main: dfcb6e53a40b3625fa869c79ad4a349810c2ea7b (Part 2 audit PR #21 merged 2026-12-02). This record-only follow-up does not change executable source; rerun from this exact source commit.
 Official team ID, organizer selection seed, input release ID, and official freeze receipt: NOT AVAILABLE in this checkout; populate only from the organizer release/portal before official output generation.
 
 EXACT OFFICIAL PART-2 GENERATION COMMAND
