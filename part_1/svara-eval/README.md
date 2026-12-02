@@ -318,6 +318,11 @@ Each model runs in one of two modes:
 | `full` | yes (automatic, or `--reference-transcript`) | yes (`--no-normalize` turns it off) | yes | Two leading spaces; reference clipped to 6 s |
 | `pure` | no | no | no | No leading prompt padding; reference is not duration-clipped |
 
+With `--only-model-a`, automatic reference transcription and six-second
+reference clipping are disabled for model A. A manually supplied
+`--reference-transcript` is still used. The reference audio remains available
+for voice cloning, and other `full`-mode behavior remains unchanged.
+
 Defaults: model A = `models/svara_checkpoints/merged_model` in `full` mode, model B =
 `models/svara_checkpoints/merged_model_small` in `pure` mode (the original comparison).
 Get both with `python scripts/setup_models.py --with-compare`.
