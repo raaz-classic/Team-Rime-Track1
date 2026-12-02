@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.resources
 import json
 from pathlib import Path
 
@@ -13,9 +14,11 @@ from huggingface_hub import snapshot_download
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
     "InterIIT-RIME/svara_4ksamples_finetuned", "hubertsiuzdak/snac_24khz", "ai4bharat/IndicF5",
+    "SWivid/F5-TTS",
     "charactr/vocos-mel-24khz", "ResembleAI/resemble-enhance", "speechbrain/spkrec-ecapa-voxceleb",
     "openai/whisper-large-v3", "openai/whisper-medium", "microsoft/wavlm-base-plus-sv",
 }
+EXTERNAL_REQUIRED = {"torchmetrics:NISQA-DIM", "silero-vad"}
 
 
 def sha256(path: Path) -> str:
@@ -64,6 +67,31 @@ def verify(manifest_path: Path) -> dict:
                             "sha256": actual_sha, "status": status})
         report["models"][repo] = {"revision": revision, "snapshot": str(snapshot), "files": checked,
                                   "status": "MATCH" if all(x["status"] == "MATCH" for x in checked) else "FAIL"}
+    # These checkpoints are not stored in Hugging Face snapshots. Verify them from
+    # the pinned Python packages/runtime cache without fetching or changing files.
+    for asset_id in sorted(EXTERNAL_REQUIRED):
+        expected = [r for r in rows if r.get("repo_id") == asset_id and r.get("status") == "HASHED"]
+        if not expected:
+            failures.append(f"{asset_id}: frozen manifest has no HASHED local checkpoint")
+            continue
+        checked = []
+        for item in expected:
+            if asset_id == "silero-vad":
+                path = Path(str(importlib.resources.files("silero_vad.data").joinpath("silero_vad.jit")))
+            else:
+                path = Path(item["relative_path"]).expanduser()
+            if not path.is_file():
+                failures.append(f"{asset_id}/{item['relative_path']}: missing")
+                checked.append({"file": item["relative_path"], "status": "MISSING"})
+                continue
+            actual_size, actual_sha = path.stat().st_size, sha256(path)
+            status = "MATCH" if (actual_size == item["size_bytes"] and actual_sha == item["sha256"]) else "MISMATCH"
+            if status != "MATCH":
+                failures.append(f"{asset_id}/{item['relative_path']}: SHA-256/size differs from freeze")
+            checked.append({"file": item["relative_path"], "size_bytes": actual_size,
+                            "sha256": actual_sha, "status": status})
+        report["models"][asset_id] = {"files": checked,
+                                      "status": "MATCH" if all(x["status"] == "MATCH" for x in checked) else "FAIL"}
     if failures:
         report["status"] = "NOT EXECUTED - frozen checkpoint verification failed"
         report["failures"] = failures

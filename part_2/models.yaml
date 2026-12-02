@@ -1,8 +1,9 @@
 schema_version: 1
-status_note: Revisions below are immutable Hub commits observed in the A4000 cache
-  during the recorded FULL run. License and per-file checksum fields are not asserted
-  unless the evidence is present in this repository; run scripts/hash_checkpoints.py
-  against the actual downloaded snapshots to produce the checksum manifest.
+status_note: Revisions below are immutable Hub commits recorded for the Part 2
+  implementation. Per-file SHA-256 values are in checkpoint_hashes_a4000.json
+  where available. That manifest is a post-run cache inventory and does not
+  prove which bytes a historical run loaded; official runs verify the local
+  snapshots before synthesis. Review all upstream licenses before redistribution.
 models:
 - id: SWivid/F5-TTS
   role: English F5-TTS alternative to Svara; English-only candidate branch
@@ -13,7 +14,7 @@ models:
   source_url: https://huggingface.co/SWivid/F5-TTS
   source_code_revision: e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac
   checkpoint_hash_manifest: checkpoint_hashes_a4000.json
-  checkpoint_sha256_status: NOT_YET_HASHED
+  checkpoint_sha256_status: HASHED_POST_RUN (A4000 cache; see manifest)
 - id: kenpath/svara-tts-v1
   role: Svara base-model ablation; source for local FP16 export
   revision: db8a02fc1e4eab827ff6dda5bed3b56d4d2dd51e
@@ -134,3 +135,41 @@ external_code:
   url: https://github.com/ai4bharat/IndicF5
   commit: 13f7c4d627cc10111aea8fe9c0039462cacacdc7
   license: MIT
+- name: F5-TTS upstream runtime
+  url: https://github.com/SWivid/F5-TTS
+  commit: e37d1844d5f9d0aa3e8f83bdea4ca84728afe3ac
+  license: MIT (upstream source; model weights have separate CC-BY-NC-4.0 terms)
+- name: SNAC Python implementation
+  url: https://github.com/hubertsiuzdak/snac
+  version: snac==1.2.1 (PyPI release)
+  license: see upstream LICENSE
+- name: Silero VAD Python implementation
+  url: https://github.com/snakers4/silero-vad
+  version: silero-vad==6.3
+  license: see upstream LICENSE
+- name: TorchMetrics NISQA implementation
+  url: https://github.com/Lightning-AI/torchmetrics
+  version: torchmetrics==1.9.0
+  license: Apache-2.0 implementation; the included NISQA weights have the upstream NISQA license
+- name: Resemble Enhance runtime
+  url: https://github.com/resemble-ai/resemble-enhance
+  version: resemble-enhance==0.0.1 (installed from the pinned PyPI release)
+  license: MIT source; enhancer checkpoint has separate upstream terms
+- name: SpeechBrain ECAPA runtime
+  url: https://github.com/speechbrain/speechbrain
+  version: speechbrain==1.1.2
+  license: Apache-2.0 source; model weights have separate model-card terms
+external_checkpoints:
+- name: NISQA-DIM checkpoint used by TorchMetrics
+  source_url: https://github.com/gabrielmittag/NISQA/raw/refs/heads/master/weights/nisqa.tar
+  size_bytes: 1051663
+  sha256: 7ec4cf937514dd3f8860b21e66fabd8ca87a168572675ef8d979c4c4ad2e805c
+  source_revision: upstream master URL (not commit-pinned); immutable bytes identified by SHA-256
+  local_path: ~/.torchmetrics/NISQA/nisqa.tar
+  verification: byte-hashed on both Mac and A4000 cache on 2026-12-02
+- name: Silero VAD TorchScript model bundled in silero-vad 6.3
+  source_url: https://github.com/snakers4/silero-vad
+  size_bytes: 2241404
+  sha256: 07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a
+  local_path: silero_vad/data/silero_vad.jit
+  verification: byte-hashed from the A4000 environment on 2026-12-02

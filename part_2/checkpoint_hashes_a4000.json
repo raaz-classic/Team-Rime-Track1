@@ -1,5 +1,5 @@
 {
-  "source": "A4000 Hugging Face cache",
+  "source": "A4000 Hugging Face cache plus runtime package checkpoint files; selected package assets were cross-checked on Mac",
   "captured_utc": "2026-12-02",
   "files": [
     {
@@ -350,6 +350,40 @@
       "size_bytes": 1262055246,
       "sha256": "00b604cf4d28e86559e8adaeb3a186daa89dc37f5ab216771a0a15a26db0de9f",
       "status": "HASHED"
+    },
+    {
+      "repo_id": "SWivid/F5-TTS",
+      "revision": "d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd",
+      "relative_path": "F5TTS_v1_Base/model_1250000.safetensors",
+      "size_bytes": 1348435761,
+      "sha256": "670900fd14e6c458b95da6e9ed317cdb20dbaf7a1c02ac06a05475a9d32b6a38",
+      "status": "HASHED"
+    },
+    {
+      "repo_id": "SWivid/F5-TTS",
+      "revision": "d6bd6c3c3ec65c0a3ef25a6d3d09658c5e2817fd",
+      "relative_path": "F5TTS_v1_Base/vocab.txt",
+      "size_bytes": 13800,
+      "sha256": "2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c",
+      "status": "HASHED"
+    },
+    {
+      "repo_id": "torchmetrics:NISQA-DIM",
+      "revision": "torchmetrics==1.9.0; source URL points to upstream master",
+      "relative_path": "~/.torchmetrics/NISQA/nisqa.tar",
+      "size_bytes": 1051663,
+      "sha256": "7ec4cf937514dd3f8860b21e66fabd8ca87a168572675ef8d979c4c4ad2e805c",
+      "status": "HASHED",
+      "source_url": "https://github.com/gabrielmittag/NISQA/raw/refs/heads/master/weights/nisqa.tar"
+    },
+    {
+      "repo_id": "silero-vad",
+      "revision": "silero-vad==6.3",
+      "relative_path": "silero_vad/data/silero_vad.jit",
+      "size_bytes": 2241404,
+      "sha256": "07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a",
+      "status": "HASHED",
+      "source_url": "https://github.com/snakers4/silero-vad"
     }
   ]
 }

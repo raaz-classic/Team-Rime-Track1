@@ -5,9 +5,16 @@ reranker, and held-out evaluation over 3 speakers × 4 languages (hi, en, ta, ma
 set. IndicF5 supplies supported Indic targets such as Hindi and Tamil. English uses Svara plus English F5-TTS because
 IndicF5 is not an English synthesizer. Maithili currently has Svara only.
 
-The reproducibility record and per-file model checkpoint hashes are in `freeze.txt`; pinned model IDs and revisions
-are also listed in `models.yaml`. Release-dependent facts (final common commit, official pooled manifest/seed) are
-marked pending until released or merged; the mid-term baseline run is documented separately below.
+The reproducibility record and per-file model checkpoint hashes are in `freeze.txt`; pinned model IDs, Hub links,
+source-code links and available license notes are in `models.yaml`. This README distinguishes the development smoke
+run from the official Appendix A item run. The official catalog, team ID and selection seed must come from the
+organizer release; none is fabricated or checked into this repository.
+
+> **Before treating the freeze as final:** the End-Term guideline requires hashes of both complete Part 1 manifests.
+> Those two CSVs are absent from this checkout and the Part 1 freeze records them as `NOT_PRESENT`; retrieve the exact
+> submitted files and add their SHA-256 values to `freeze.txt`. Also obtain organizer clarification on the guideline's
+> “Do not edit outputs or pick between several generations” clause: the fixed Part 2 architecture generates candidates
+> from parallel engines and reranks them. This implementation keeps that architecture, but compliance is unconfirmed.
 
 ## System at a glance
 
@@ -33,13 +40,13 @@ Svara alone for Maithili. Candidate counts and seeds are in `config.yaml`; the r
 and IndicConformer remain held out in `evaluate.py`. English F5-TTS is licensed CC BY-NC 4.0; check the terms before
 non-academic or commercial use.
 
-## One-command run
+## Development run (local test references)
 
 ```bash
 python run_all.py --refs ../spk1_hi.wav ../spk2_en.wav ../spk3_ta.wav --mode auto
 ```
 
-The run executes these stages:
+This command reproduces the built-in development benchmark, not the organizer's selected-item output lock. The run executes these stages:
 
 1. `probe`: environment check, then picks `FULL`, `LITE` or `OFFLINE` and writes `outputs/reports/env.json`.
 2. `text`: test sentences and normalized text.
@@ -61,20 +68,19 @@ Options:
 | mode | when | candidates | scope |
 |---|---|---|---|
 | FULL | CUDA ≥ 12 GB and HF logged in | N=4 | all 36 sentences × 3 speakers |
-| LITE | otherwise, with internet | N=2 | 3 mandatory sentences + 2 per language (11 ids); Svara only on `en_00`, `mai_00` (CPU/MPS speed) |
+| LITE | otherwise, with internet | N=2 | 3 mandatory sentences + 2 per language (11 ids); Svara subset is configured in `config.yaml` |
 | OFFLINE | no internet | 0 | text and DSP only |
 
 ### FULL run on an NVIDIA GPU (e.g. RTX A4000, 16 GB)
 
 ```bash
 huggingface-cli login                       # yourself; the token is never stored in this repo
-bash scripts/gpu_full_run.sh                # FULL: N=4 per engine, all 36 sentences, both engines, BF16 Svara
+bash scripts/gpu_full_run.sh                # FULL: N=4 per supported engine, all 36 built-in sentences, BF16 Svara
 ```
 
-Results go to `outputs_full/`. The FULL architecture was executed on an NVIDIA RTX A4000 (16 GB) in the recorded
-development run. That historical run's code commit and checkpoint file hashes were not captured, so the run is not a
-bit-for-bit frozen reproduction. Run `python scripts/env_manifest.py` and the checkpoint hash script below on the
-machine used for any new reproduction.
+Results go to `outputs_full/`. The historical A4000 development run is not an official output lock. A post-run cache
+hash inventory is recorded, but it is not proof of which exact bytes that historical generation process loaded. The
+official adapter captures the clean source commit and verifies local checkpoint hashes before generation.
 
 ### English-specific measures (2026-11-29)
 
@@ -112,6 +118,44 @@ primary engine alone (`single_engine`). Maithili is listed separately; it is sco
 
 The output writer emits one final WAV per input under `outputs_full/final/`. Intermediate candidates remain separate
 for auditability and are not the submitted final-output set.
+
+### Official End-Term Part 2 run
+
+Use only after organizers release the pooled inputs and selection seed. Build `inputs/part2_catalog.csv` from
+`inputs/` with columns `item_id,language,speaker_id,reference_wav,ref_lang,text`. Keep IDs in the organizer's
+`team_id/local_item_id` form. References must be the mapped enrollment clips under `inputs/`, never target recordings
+or `answers/`.
+
+First create and inspect the deterministic dry-run plan:
+
+```bash
+python scripts/run_part2_selected.py --catalog inputs/part2_catalog.csv --input-root inputs --seed "$ORGANIZER_SEED" --team-id "$TEAM_ID" --out outputs_lock
+```
+
+Confirm `selected_items.csv` contains 25 eligible items per language and inspect the enrollment mapping in
+`command_plan.json`. Then generate the system and scored mid-term baseline, evaluate paired scores, run the Appendix A
+bootstrap and create the immutable output archive/hash with this **single command**:
+
+```bash
+python scripts/run_part2_selected.py --catalog inputs/part2_catalog.csv --input-root inputs --seed "$ORGANIZER_SEED" --team-id "$TEAM_ID" --out outputs_lock --mode FULL --n 4 --execute
+```
+
+Beforehand, set `ORGANIZER_SEED` to the organizer's released canonical nonnegative decimal seed and `TEAM_ID` to the
+registered team code. This yields 75 selected items (25 each hi/ta/en), one system and one scored baseline WAV per
+item, WavLM-SV/Whisper-CER paired scores, 1,000-replicate paired intervals, `outputs_lock/outputs.zip` and
+`outputs_lock/outputs_hash.txt`. Keep the archive byte-for-byte unchanged after output lock. When organizer
+answers/ratings are released, attach the evaluation evidence; never regenerate or replace locked audio.
+
+The ensemble command uses four candidates per enabled engine (seeds `[11,23,37,53]`; diffusion `NFE=32`) followed by
+the fixed reranker. The baseline uses the pinned Svara 4k fine-tune, one output per item, the lightly processed
+baseline reference, raw text, seed `11`, temperature `0.7`, top-p `0.95`, and configured EOS retries/long-text split.
+These baseline settings reconstruct the team's mid-term description; compare them with the actual submitted run
+record before claiming bit-for-bit equivalence.
+
+**Guideline interpretation risk:** the uploaded End-Term guideline says “Do not edit outputs or pick between several
+generations.” This fixed architecture generates candidates from parallel engines and the reranker selects one. The
+output archive contains one final WAV per selected item, but that does not resolve whether candidate selection is
+allowed. Obtain organizer clarification before claiming compliance; the code architecture is documented as requested.
 
 ## Install (Python 3.11)
 
@@ -157,6 +201,20 @@ python -m pytest -q tests
 * **iCloud.** Do not put the venv, model caches or `outputs/` under an iCloud-synced folder (e.g. `~/Desktop`). macOS
   evicts files to "dataless" within minutes, and reads then hang or fail (see `RUN_LOG.md`). In the local run,
   `outputs/` and `logs/` are symlinks to `~/rime_work/`.
+
+### Model and source links
+
+`models.yaml` lists each model's pinned revision, source URL, role, license note and hash status. Core links: [Svara
+4k fine-tune](https://huggingface.co/InterIIT-RIME/svara_4ksamples_finetuned), [SNAC 24 kHz](https://huggingface.co/hubertsiuzdak/snac_24khz),
+[IndicF5](https://huggingface.co/ai4bharat/IndicF5), [IndicF5 Vocos](https://huggingface.co/charactr/vocos-mel-24khz),
+[English F5-TTS](https://huggingface.co/SWivid/F5-TTS), [ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb),
+[Whisper large-v3](https://huggingface.co/openai/whisper-large-v3), and [WavLM-SV](https://huggingface.co/microsoft/wavlm-base-plus-sv).
+The preprocessing models are [Silero VAD](https://github.com/snakers4/silero-vad) and
+[NISQA](https://github.com/gabrielmittag/NISQA) (loaded by pinned TorchMetrics).
+Auxiliary Resemble-Enhance, Whisper-medium, IndicConformer, and wav2vec2 weights/source links are also in
+`models.yaml` and `freeze.txt`. Install upstream IndicF5 and F5-TTS code at the exact Git commits shown there; model
+licenses are separate from source-code licenses. Accept gated-model terms using the same HF account as the runner,
+log in interactively (`hf auth login`), never put tokens in files, and do not redistribute private/gated weights.
 
 ### Checkpoint hashes and run manifest
 
