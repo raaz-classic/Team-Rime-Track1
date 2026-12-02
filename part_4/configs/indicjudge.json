@@ -1,0 +1,283 @@
+{
+ "name": "indicjudge",
+ "description": "IndicJudge: the public evaluators plus Indic-specific enhancements. Naturalness = UTMOSv2 (5 folds x 3 crops) + 0.5 x F0 range; pronunciation = contrastive phonological probing with LM-free CTC (MMS-1B, wav2vec2-Indic) + 0.25-weight LM-free CER guard (MMS, wav2vec2-Indic, Whisper-large-v3); speaker = z-scored WavLM-SV + ECAPA + WeSpeaker ResNet-293/221 cosines to a multi-window reference centroid; minimal pair = MMS + wav2vec2-Indic + Whisper margins with Whisper null-audio prior correction, MMS-TTS anchored thresholds, listener context prior and an unclear rule.",
+ "stages": [
+  "prosody",
+  "anchors",
+  "ctc_mms",
+  "ctc_vak",
+  "whisper",
+  "utmosv2",
+  "spk_wavlm",
+  "spk_ecapa",
+  "spk_resnet293",
+  "spk_resnet221"
+ ],
+ "criteria": {
+  "naturalness": {
+   "hi": [
+    {
+     "feature": "nat_utmosv2",
+     "weight": 1.0
+    },
+    {
+     "feature": "nat_f0_range",
+     "weight": 0.5
+    }
+   ],
+   "ta": [
+    {
+     "feature": "nat_utmosv2",
+     "weight": 1.0
+    },
+    {
+     "feature": "nat_f0_range",
+     "weight": 0.5
+    }
+   ]
+  },
+  "pronunciation": {
+   "hi": [
+    {
+     "feature": "pr_mms_probe_ls4",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_vak_probe_ls1",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_mms_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_vak_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_whisper_cer",
+     "sign": -1,
+     "weight": 0.25
+    }
+   ],
+   "ta": [
+    {
+     "feature": "pr_mms_probe_ls4",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_vak_probe_ls1",
+     "weight": 1.0
+    },
+    {
+     "feature": "pr_mms_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_vak_cer",
+     "sign": -1,
+     "weight": 0.25
+    },
+    {
+     "feature": "pr_whisper_cer",
+     "sign": -1,
+     "weight": 0.25
+    }
+   ]
+  },
+  "speaker_similarity": {
+   "hi": [
+    {
+     "feature": "spk_wavlm_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_ecapa_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet293_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet221_centroid",
+     "weight": 1.0
+    }
+   ],
+   "ta": [
+    {
+     "feature": "spk_wavlm_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_ecapa_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet293_centroid",
+     "weight": 1.0
+    },
+    {
+     "feature": "spk_resnet221_centroid",
+     "weight": 1.0
+    }
+   ]
+  }
+ },
+ "minimal_pair": {
+  "components": [
+   {
+    "feature": "mp_mms_d",
+    "anchor": [
+     "mp_mms_aT",
+     "mp_mms_aC"
+    ],
+    "weight": 1.0,
+    "scale": {
+     "hi": 5.168915974156274,
+     "ta": 5.435117459502369
+    }
+   },
+   {
+    "feature": "mp_vak_d",
+    "anchor": [
+     "mp_vak_aT",
+     "mp_vak_aC"
+    ],
+    "weight": 1.0,
+    "scale": {
+     "hi": 3.749805060039199,
+     "ta": 6.683609041649522
+    }
+   },
+   {
+    "feature": "mp_whisper_dx",
+    "minus": "mp_whisper_d0",
+    "lambda": 0.5,
+    "anchor": [
+     "mp_whisper_aT",
+     "mp_whisper_aC"
+    ],
+    "weight": 1.0,
+    "scale": {
+     "hi": 4.401778880480876,
+     "ta": 4.54279900551318
+    }
+   }
+  ],
+  "context_prior": 0.25,
+  "unclear_if_garbled": {
+   "features": [
+    "pr_mms_cer",
+    "pr_vak_cer"
+   ],
+   "gt": 0.6
+  }
+ },
+ "normalization": {
+  "hi": {
+   "nat_f0_range": [
+    3.069622803100173,
+    1.4766481735275145
+   ],
+   "nat_utmosv2": [
+    2.5639322916666667,
+    0.25555765124674856
+   ],
+   "pr_mms_cer": [
+    0.08276549901543466,
+    0.1535960304089673
+   ],
+   "pr_mms_probe_ls4": [
+    -0.16728869149342143,
+    0.08809886674937359
+   ],
+   "pr_vak_cer": [
+    0.09150261317678732,
+    0.19258717038764325
+   ],
+   "pr_vak_probe_ls1": [
+    -0.0496836102125103,
+    0.15331623774488137
+   ],
+   "pr_whisper_cer": [
+    0.08129352173319673,
+    0.13830793440583303
+   ],
+   "spk_ecapa_centroid": [
+    0.5984726695136751,
+    0.13585695931457187
+   ],
+   "spk_resnet221_centroid": [
+    0.48494495792239223,
+    0.1657620322755025
+   ],
+   "spk_resnet293_centroid": [
+    0.44580508846691075,
+    0.1578582115001659
+   ],
+   "spk_wavlm_centroid": [
+    0.9322278061302924,
+    0.03847615739444081
+   ]
+  },
+  "ta": {
+   "nat_f0_range": [
+    3.0048940549243013,
+    0.46262583211401226
+   ],
+   "nat_utmosv2": [
+    2.6449527994791664,
+    0.397940117981379
+   ],
+   "pr_mms_cer": [
+    0.3058126502241436,
+    0.47111526576299473
+   ],
+   "pr_mms_probe_ls4": [
+    -0.2566783839477271,
+    0.21754777415552173
+   ],
+   "pr_vak_cer": [
+    0.31962122438738516,
+    0.5091241197640562
+   ],
+   "pr_vak_probe_ls1": [
+    -0.3534993247394166,
+    0.6035470512897125
+   ],
+   "pr_whisper_cer": [
+    0.3831493661890672,
+    0.6066182978769352
+   ],
+   "spk_ecapa_centroid": [
+    0.6824779128044798,
+    0.10431022748512765
+   ],
+   "spk_resnet221_centroid": [
+    0.6386435124336048,
+    0.15320105556898012
+   ],
+   "spk_resnet293_centroid": [
+    0.6437040404928894,
+    0.1525816057804836
+   ],
+   "spk_wavlm_centroid": [
+    0.9658924775556798,
+    0.027300510651221185
+   ]
+  }
+ },
+ "calibrated_on": {
+  "files": [
+   "features_indicjudge.csv"
+  ],
+  "clips": {
+   "hi": 120,
+   "ta": 120
+  }
+ }
+}

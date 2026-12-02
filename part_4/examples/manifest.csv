@@ -1,0 +1,5 @@
+clip_id,audio_path,language,text,reference_audio_path,target_word,contrast
+ex_hi_clean,audio/ex_hi_clean.wav,Hindi,उसके बाल बहुत लंबे और घने हैं।,reference/ref_hi.wav,बाल,भाल
+ex_hi_noisy,audio/ex_hi_noisy.wav,Hindi,उसके बाल बहुत लंबे और घने हैं।,reference/ref_hi.wav,बाल,भाल
+ex_ta_clean,audio/ex_ta_clean.wav,Tamil,அவள் கடையில் பால் வாங்கினாள்.,reference/ref_ta.wav,பால்,பல்
+ex_ta_noisy,audio/ex_ta_noisy.wav,Tamil,அவள் கடையில் பால் வாங்கினாள்.,reference/ref_ta.wav,பால்,பல்
