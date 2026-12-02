@@ -2,7 +2,7 @@
 # Run both Part 4 evaluators (shared feature cache), check the outputs, and - if answers are
 # given - score them like the PS does.
 #
-#   bash run_part4.sh <inputs> <out_dir> [<answers> [<seed> [<own team_id>]]]
+#   bash run_part4.sh <inputs> <out_dir> [<answers> <released_seed> [<own team_id>]]
 #
 # <inputs>  a manifest.csv, a set folder (manifest.csv or inputs/manifest.csv), or a pooled folder
 #           with one sub-folder per team (scripts/prepare_inputs.py lists every accepted layout).
@@ -11,7 +11,11 @@
 # Re-running the same command resumes: finished model chunks are read from <out_dir>/.part4_cache.
 set -euo pipefail
 IN=${1:?inputs (manifest.csv, set folder or pooled folder)}; OUT=${2:?output dir}
-ANS=${3:-}; SEED=${4:-0}; OWN=${5:-}
+ANS=${3:-}; SEED=${4:-}; OWN=${5:-}
+if [ -n "$ANS" ] && [ -z "$SEED" ]; then
+  echo "error: pass the organisers' released seed when scoring answers" >&2
+  exit 2
+fi
 HERE=$(cd "$(dirname "$0")" && pwd)
 if [ -z "${PY:-}" ]; then  # prefer the env made by setup.sh
   if [ -x "$HERE/env/bin/python" ]; then PY="$HERE/env/bin/python"; else PY=python; fi

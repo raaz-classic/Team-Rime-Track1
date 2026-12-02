@@ -33,6 +33,7 @@ HF_HUB = os.environ.get("HF_HUB_CACHE") or os.path.join(
 TORCH_HUB = os.path.join(os.environ.get("TORCH_HOME", os.path.join(HOME, ".cache", "torch")), "hub")
 WEIGHT_EXT = (".bin", ".safetensors", ".pt", ".pth", ".ckpt", ".onnx", ".json", ".yaml", ".txt", ".model", ".py")
 PENDING = "PENDING VERIFICATION"
+POST_FREEZE_DATASET = "NOT AVAILABLE AT FREEZE: organiser evaluation input release follows the frozen code"
 OUT = os.path.join(ROOT, "freeze")
 
 
@@ -198,7 +199,7 @@ def run_parameters():
         "batch_size": f"{settings.CLIP_BATCH_SIZE} clip; manifest order; cached chunks of {settings.CHUNK_CLIPS} clips",
         "dataset": "the organisers' released Part 4 inputs (manifest.csv + audio + reference audio); "
                    "examples/ = synthetic MMS-TTS clips made by scripts/make_examples.py",
-        "dataset_revision": PENDING + " (fixed by the organisers' release)",
+        "dataset_revision": POST_FREEZE_DATASET,
         "audio": f"resampled to {settings.SAMPLE_RATE} Hz mono; clips under {settings.MIN_SECONDS} s zero-padded; "
                  f"references truncated to {settings.MAX_SECONDS_REFERENCE:.0f} s",
         "determinism": f"cudnn.deterministic={settings.CUDNN_DETERMINISTIC}, cudnn.benchmark={settings.CUDNN_BENCHMARK}",
@@ -364,7 +365,7 @@ def main():
     L += ["", "[CODE FILES SHA-256]"] + [f"  {h}  {f}" for f, h in manifest["files_sha256"].items()]
     L += ["", "[NEEDS HUMAN CONFIRMATION]",
           "- scored baseline approved by a judge on Discord: CONFIRMED (team-reported; 2026-12-02; Discord evidence not archived)",
-          "- dataset revision: fixed by the organisers' released inputs: " + PENDING, ""]
+          "- evaluation dataset revision: " + POST_FREEZE_DATASET, ""]
     freeze_text = "\n".join(line.rstrip() for line in L).rstrip() + "\n"
     open(os.path.join(ROOT, "freeze.txt"), "w", encoding="utf-8").write(freeze_text)
     print(f"wrote freeze.txt, freeze/reproducibility_manifest.json, freeze/checkpoints.sha256 "

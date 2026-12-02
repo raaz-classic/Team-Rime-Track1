@@ -34,29 +34,53 @@ replace listener-based evaluation.
 All models are public checkpoints pinned to exact revisions in `part4/models.py`. Nothing is trained. The configs fix the
 weights and per-language normalisation constants (`configs/*.json`), so a clip's score never depends on the other clips.
 
-## Setup (once)
+## Operating systems and setup
 
-Every package is pinned to the exact version used for the validated runs (`requirements.txt`, with
-per-OS markers). The setup scripts make a private environment in `./env`, so nothing else on the machine is touched.
+The supported environment is 64-bit Python 3.10 or 3.11; the freeze machine used Python 3.10.22. Packages are
+version-pinned in `requirements.txt` with OS markers. Setup creates a project-local `env/` and does not install into
+the system Python. Allow at least 20 GB free disk space and internet access for the first model download.
 
-| System | Command |
+| Operating system | Setup and support status |
 |---|---|
-| Linux / macOS | `bash setup.sh --test` |
-| Windows (PowerShell) | `powershell -ExecutionPolicy Bypass -File setup.ps1 -Test` |
-| Docker (any OS) | `docker build -t rime-part4 .` (see the top of `Dockerfile` for the run command) |
+| Ubuntu 22.04 x86_64 + NVIDIA GPU | **Validated.** Install `python3.10`, `python3.10-venv`, `git`, and `libsndfile1`; then run `bash setup.sh --test`. CUDA 12.1 PyTorch wheels are installed from the pinned requirements. The host needs a compatible NVIDIA driver; a separate CUDA toolkit is not required. |
+| Linux x86_64, CPU only | Run the same `bash setup.sh --test`, then invoke `--device cpu` if needed. CPU inference is supported but much slower; full pooled-scale CPU runtime has not been benchmarked. Other distributions were not separately validated; install their Python 3.10/3.11, Git, and libsndfile equivalents. |
+| macOS (Intel or Apple Silicon) | Use `brew install python@3.10 git libsndfile`, then `bash setup.sh --test`. A CPU smoke test passed on macOS; individual Mac hardware generations are not all separately validated. This code selects CUDA or CPU; it does not use Apple MPS. Install `ffmpeg` only if using MP3/M4A/AAC input. |
+| Windows 10/11 x64, native PowerShell | A setup script is provided but **native Windows has not been validated end to end**. Install Python 3.10/3.11 and Git, then run `powershell -ExecutionPolicy Bypass -File setup.ps1 -Test`. For a more consistent Linux-like environment, use WSL2 with Ubuntu 22.04 and follow the Linux instructions. CUDA in WSL2 additionally requires a correctly configured NVIDIA WSL driver; otherwise run on CPU. |
+| Docker | The Dockerfile is for Linux x86_64. Linux NVIDIA GPU execution requires NVIDIA Container Toolkit and `--gpus all`; omit that flag for CPU. Docker Desktop on macOS/Windows and ARM containers are **not validated**. |
 
-* **Validated platforms:** Linux with CUDA and macOS CPU. Windows setup is included but has not been validated end to end.
-  Needs Python 3.10 or 3.11 and git. If no usable Python is found but conda is, `setup.sh` makes one in `./py310`.
-* **`--test`** runs both evaluators on the 4 clips in `examples/` and compares the output with `examples/expected/`
-  (PASS = same `predicted_word` and scores within 0.1).
-* **`python scripts/check_setup.py`** re-checks the environment at any time: Python, every pinned version, GPU, disk.
-* **Hardware:** a CUDA GPU with about 8 GB is recommended. CPU inference is supported in fp32 but substantially slower;
-  runtime depends on the machine and clip count. Apple Silicon Macs use CPU. Windows and Intel macOS are unverified.
-* **Weights:** the first run downloads about 14 GB of public weights at pinned revisions into `~/.cache/huggingface`
-  and `~/.cache/torch`. Set `HF_HOME` to put them elsewhere.
-* **Audio:** wav, flac and ogg need nothing extra; mp3, m4a and aac need `ffmpeg` on the PATH.
-  Inputs are decoded as mono and resampled to 16 kHz; clips shorter than 0.5 seconds are padded. References are capped
-  at 120 seconds. Long input clips are processed in full, so keep them to the duration supplied by the task.
+Useful host setup commands:
+
+```bash
+# Ubuntu 22.04
+sudo apt-get update
+sudo apt-get install -y python3.10 python3.10-venv git libsndfile1
+bash setup.sh --test
+```
+
+```bash
+# macOS with Homebrew
+brew install python@3.10 git libsndfile
+bash setup.sh --test
+```
+
+```powershell
+# Windows PowerShell (best-effort native setup; WSL2 Ubuntu is preferred)
+winget install Python.Python.3.10
+winget install Git.Git
+powershell -ExecutionPolicy Bypass -File setup.ps1 -Test
+```
+
+`--test` runs both evaluators on the four bundled synthetic examples and checks their outputs against
+`examples/expected/` (same predicted words; score tolerance 0.1). The setup script installs the pinned requirements;
+`python scripts/check_setup.py` can be run later to check Python, packages, device, disk and `ffmpeg`.
+
+**Compute:** CUDA GPU with at least 8 GB VRAM is recommended; the reference freeze run used an RTX A4000 with 15.7 GB.
+CPU inference uses fp32 and can be several times slower. Runtime varies with hardware, audio duration and clip count.
+**Model cache:** first use downloads roughly 14 GB of public model files. Set `HF_HOME` before setup/run to change the
+Hugging Face cache directory. No API key is needed for the listed public checkpoints; if a provider requires you to
+accept a model's terms, do that on its model page before running. **Audio:** WAV, FLAC and OGG are supported directly;
+MP3, M4A and AAC need `ffmpeg` on `PATH`. Audio is decoded as mono and resampled to 16 kHz; clips under 0.5 s are
+padded and reference audio is capped at 120 s.
 
 ## Run
 
@@ -75,10 +99,11 @@ The baseline:
 python evaluate.py --manifest /path/to/inputs/manifest.csv --out results/scores_baseline.csv --evaluator baseline
 ```
 
-Both, sharing one feature cache. With an answers folder it also scores them like the PS does:
+Both, sharing one feature cache. Add the answers directory and actual released seed only after organizers publish them;
+the script refuses to score answers if the seed argument is missing:
 
 ```bash
-bash run_part4.sh /path/to/inputs results [/path/to/answers [seed [our_team_id]]]
+bash run_part4.sh /path/to/inputs results /path/to/answers <released_seed> [our_team_id]
 ```
 
 **Inputs can be any of these layouts** (`scripts/prepare_inputs.py`):
@@ -138,12 +163,32 @@ bash run_part4.sh /path/to/inputs results [/path/to/answers [seed [our_team_id]]
 
 ## Reproducing the Part 4 result (code.zip requirements)
 
-**Headline result, one command.** It runs both evaluators on the released inputs, then scores them against the answers
-with the released seed:
+**Outputs lock (before answers are released):** generate one system CSV and one scored-baseline CSV from the released
+manifest and audio. The released bootstrap seed is not needed to generate these CSVs.
 
 ```bash
-bash run_part4.sh <released inputs> outputs/part4 <released answers> <released seed> <our team_id>
+bash run_part4.sh <released inputs> outputs/part4
 ```
+
+This writes `outputs/part4/scores_indicjudge.csv` and `outputs/part4/scores_baseline.csv`; include both in the team's
+`outputs.zip`. Do not wait for listener answers to create or alter these files. After the organizers release the
+answers, score the already locked CSVs with their seed (this produces metrics/points JSON and does not regenerate the
+CSVs):
+
+```bash
+python scripts/score_part4.py --seed <released_seed> \
+  --system outputs/part4/scores_indicjudge.csv \
+  --baseline outputs/part4/scores_baseline.csv \
+  --manifest <released_manifest.csv> \
+  --set <team_id>=<answers_directory> --exclude-team <our_team_id> \
+  --out outputs/part4/results.json
+```
+
+The answers directory contains `ratings.csv`, `heard_words.csv` and `clip_metadata.csv`. The manifest and audio paths
+are inputs; listener labels and grouping metadata are scoring-only answers. Use the actual released seed; the example
+seed `0` in a local test is not the evaluation seed. To lock the output archive after it is assembled, run
+`shasum -a 256 outputs.zip > outputs_hash.txt` (macOS/Linux) or
+`Get-FileHash outputs.zip -Algorithm SHA256` (PowerShell), and submit the hash required by the organizers.
 
 **Model weights.** Everything is public and downloaded automatically on the first run. Each link below goes to the pinned
 revision. `python scripts/make_freeze.py` writes the SHA-256 of every file the evaluators load to
@@ -169,6 +214,35 @@ revision. `python scripts/make_freeze.py` writes the SHA-256 of every file the e
 UTMOSv2 upstream asks timm for a floating EfficientNet initializer even though the entire pinned fold checkpoint
 replaces those weights. This implementation disables that initializer download and strictly loads the full pinned
 checkpoint, so this extra model repository is not a runtime dependency.
+
+### Direct model-weight downloads
+
+The inference code downloads weights automatically at the immutable revisions above. These are direct file-download
+links for manual acquisition; they are large files, so using the automated loader is usually easier. Verify each file
+against its full SHA-256 entry in `freeze/checkpoints.sha256` / `freeze.txt`. The extra `facebook/wav2vec2-base` weight
+is an indirect UTMOSv2 dependency and is pinned in `part4/models.py` too.
+
+| Model/checkpoint | Direct download |
+|---|---|
+| MMS-1B shared CTC model | [model.safetensors](https://huggingface.co/facebook/mms-1b-all/resolve/3d33597edbdaaba14a8e858e2c8caa76e3cec0cd/model.safetensors?download=true) |
+| MMS Hindi adapter | [adapter.hin.safetensors](https://huggingface.co/facebook/mms-1b-all/resolve/3d33597edbdaaba14a8e858e2c8caa76e3cec0cd/adapter.hin.safetensors?download=true) |
+| MMS Tamil adapter | [adapter.tam.safetensors](https://huggingface.co/facebook/mms-1b-all/resolve/3d33597edbdaaba14a8e858e2c8caa76e3cec0cd/adapter.tam.safetensors?download=true) |
+| Vakyansh Hindi CTC | [pytorch_model.bin](https://huggingface.co/Harveenchadha/vakyansh-wav2vec2-hindi-him-4200/resolve/e2568c3f7868d8aa3aaabcf28fa100d10d54c170/pytorch_model.bin?download=true) |
+| Vakyansh Tamil CTC | [pytorch_model.bin](https://huggingface.co/Harveenchadha/vakyansh-wav2vec2-tamil-tam-250/resolve/0bd7c7d87da18a71b246ce3e543244bdba983e36/pytorch_model.bin?download=true) |
+| Whisper large-v3 | [model.safetensors](https://huggingface.co/openai/whisper-large-v3/resolve/06f233fe06e710322aca913c1bc4249a0d71fce1/model.safetensors?download=true) |
+| WavLM base-plus speaker verification | [pytorch_model.bin](https://huggingface.co/microsoft/wavlm-base-plus-sv/resolve/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e/pytorch_model.bin?download=true) |
+| ECAPA-TDNN speaker model | [embedding_model.ckpt](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/embedding_model.ckpt?download=true), [classifier.ckpt](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/classifier.ckpt?download=true), [mean_var_norm_emb.ckpt](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/mean_var_norm_emb.ckpt?download=true), [label_encoder.txt](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/resolve/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286/label_encoder.txt?download=true) |
+| WeSpeaker ResNet-293 | [ONNX checkpoint](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet293-LM/resolve/6e6bffe5bf3d772a1f143dc6dbfea58a0799ea83/voxceleb_resnet293_LM.onnx?download=true) |
+| WeSpeaker ResNet-221 | [ONNX checkpoint](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet221-LM/resolve/26732f43821f238bfb258c5ef54924a798e62118/voxceleb_resnet221_LM.onnx?download=true) |
+| UTMOSv2 indirect wav2vec2 base | [pytorch_model.bin](https://huggingface.co/facebook/wav2vec2-base/resolve/0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8/pytorch_model.bin?download=true) |
+| UTMOSv2 fold 0–4 | [fold 0](https://huggingface.co/sarulab-speech/UTMOSv2/resolve/506474f2b33dc77c234d668cc419be1861899cad/fold0_s42_best_model.pth?download=true), [fold 1](https://huggingface.co/sarulab-speech/UTMOSv2/resolve/506474f2b33dc77c234d668cc419be1861899cad/fold1_s42_best_model.pth?download=true), [fold 2](https://huggingface.co/sarulab-speech/UTMOSv2/resolve/506474f2b33dc77c234d668cc419be1861899cad/fold2_s42_best_model.pth?download=true), [fold 3](https://huggingface.co/sarulab-speech/UTMOSv2/resolve/506474f2b33dc77c234d668cc419be1861899cad/fold3_s42_best_model.pth?download=true), [fold 4](https://huggingface.co/sarulab-speech/UTMOSv2/resolve/506474f2b33dc77c234d668cc419be1861899cad/fold4_s42_best_model.pth?download=true) |
+| MMS-TTS Hindi anchor model | [model.safetensors](https://huggingface.co/facebook/mms-tts-hin/resolve/1d83b223ec78e30b944f7d96bd117eb3d7023303/model.safetensors?download=true), [PyTorch-format copy](https://huggingface.co/facebook/mms-tts-hin/resolve/1d83b223ec78e30b944f7d96bd117eb3d7023303/pytorch_model.bin?download=true) |
+| MMS-TTS Tamil anchor model | [model.safetensors](https://huggingface.co/facebook/mms-tts-tam/resolve/e9cf59dae34f0f51e3b1842876a658e4516f9fe4/model.safetensors?download=true), [PyTorch-format copy](https://huggingface.co/facebook/mms-tts-tam/resolve/e9cf59dae34f0f51e3b1842876a658e4516f9fe4/pytorch_model.bin?download=true) |
+| UTMOS22-strong (baseline) | [SpeechMOS v1.0.0 checkpoint download](https://github.com/tarepan/SpeechMOS/releases/download/v1.0.0/utmos22_strong_step7459_v1.pt) |
+
+The repository contains code and links, not downloaded model weights. Model licences and terms are specific to each
+upstream repository; check its pinned model card before redistribution or commercial use. In particular, the Meta MMS
+ASR and MMS-TTS components are labelled CC-BY-NC 4.0 upstream.
 
 **Seeds, batch size and data order:**
 
@@ -201,7 +275,7 @@ layouts).
 If you have an `answers/` folder (`ratings.csv`, `heard_words.csv`, `clip_metadata.csv`) for a set:
 
 ```bash
-python scripts/score_part4.py --seed 0 --system results/scores_indicjudge.csv --baseline results/scores_baseline.csv \
+python scripts/score_part4.py --seed <released_seed> --system results/scores_indicjudge.csv --baseline results/scores_baseline.csv \
     --manifest inputs/manifest.csv --set myset=answers --out results/results.json
 ```
 
@@ -222,7 +296,10 @@ system − baseline:
 * 1,000 paired replicates. The CI of system − baseline is taken at zero-based positions 24 and 974.
 * Measure keys: `part4_agreement/<team>/<lang>/<criterion>`, `part4_word_identification`,
   `part4_pairwise_ranking/<criterion>`.
-* Part 4 has no `seed|selection|item_id` sampling step, because every eligible clip is scored.
+* The Appendix A selection table has no Part 4 selection entry; Part 4 scores every released eligible clip. The released
+  seed therefore does not select Part 4 clips or alter their score CSVs; it is used for these bootstrap measures after
+  answers arrive. Bootstrap items are sorted by UTF-8 ID, system and baseline use paired draws, qualifying sets and
+  averaging weights stay fixed, and constant correlations are 0 within a replicate. No replicate is dropped or redrawn.
 
 **`results.json` also has:**
 * end-term points (weight × share; agreement share = system ÷ listener ceiling)
