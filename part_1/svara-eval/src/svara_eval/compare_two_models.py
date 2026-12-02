@@ -11,9 +11,10 @@ one of two modes:
   pure  no reference transcript, text normalization, or reference-audio
         preprocessing, implicit leading prompt padding, or reference clipping.
 
-With --only-model-a, automatic reference transcription and six-second
-reference clipping are disabled for model A, even in full mode. An explicitly
-provided --reference-transcript is still used.
+With --only-model-a, model A defaults to pure mode. Pass --mode-a full to
+override this; automatic reference transcription and six-second reference
+clipping remain disabled. An explicitly provided --reference-transcript is
+used only when model A runs in full mode.
 
 Defaults reproduce the original comparison: model A = merged_model (full),
 model B = merged_model_small (pure).
@@ -217,13 +218,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model-a", default=str(CHECKPOINTS_DIR / "merged_model"),
                         help="Model folder or LoRA adapter folder (default: models/svara_checkpoints/merged_model).")
     parser.add_argument("--label-a", default="merged_model")
-    parser.add_argument("--mode-a", choices=("full", "pure"), default="full")
+    parser.add_argument(
+        "--mode-a",
+        choices=("full", "pure"),
+        default=None,
+        help="Inference mode for model A (default: full; pure with --only-model-a).",
+    )
     parser.add_argument("--model-b", default=str(CHECKPOINTS_DIR / "merged_model_small"),
                         help="Default: models/svara_checkpoints/merged_model_small.")
     parser.add_argument("--label-b", default="merged_model_small")
     parser.add_argument("--mode-b", choices=("full", "pure"), default="pure")
     parser.add_argument("--only-model-a", action="store_true",
-                        help="Run only model A; skip automatic reference transcription and 6-second reference clipping.")
+                        help="Run only model A (defaults to pure mode); skip automatic reference transcription and 6-second reference clipping.")
     parser.add_argument("--base-model", default=MODEL_NAME, help="Base model for LoRA adapter folders.")
     parser.add_argument("--reference-audio", type=Path, required=True)
     parser.add_argument("--reference-transcript", default=None,
@@ -260,6 +266,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
+    if args.mode_a is None:
+        args.mode_a = "pure" if args.only_model_a else "full"
     if args.max_new_tokens < 1:
         parser.error("--max-new-tokens must be greater than 0")
     if args.temperature <= 0 or not 0 < args.top_p <= 1:

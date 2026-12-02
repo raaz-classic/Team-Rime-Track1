@@ -5,9 +5,9 @@ End-to-end reproducible codebase for the **Part 1 Voice Gain** evaluation in **M
 | Role | Checkpoint | Inference Pipeline | Key Settings |
 |---|---|---|---|
 | **Final System** | `svara-eval/models/svara_checkpoints/after_004000` | `svara-eval/scripts/run_eval.sh` | `--language Maithili --max-retries 0 --seed 2026` (normalization off) |
-| **Voice-Gain Baseline** | `svara-eval/models/svara_checkpoints/merged_model` | `svara-eval/scripts/run_compare.sh --only-model-a` | `--language Maithili --no-normalize --seed 2026` |
+| **Voice-Gain Baseline** | `svara-eval/models/svara_checkpoints/merged_model` | `svara-eval/scripts/run_compare.sh --only-model-a` (defaults to `pure`) | `--language Maithili --seed 2026` |
 
-Both systems share the same base model (`kenpath/svara-tts-v1`), LoRA setup (`r=64`, `alpha=64`), and decoding hyperparameters (`temperature=0.7`, `top_p=0.95`, `seed=2026`). The `--only-model-a` baseline run is an inference ablation: it retains reference audio for voice cloning but skips automatic reference transcription and six-second reference clipping. Thus, the systems do not use identical reference-audio processing; score differences reflect both training data and these inference settings.
+Both systems share the same base model (`kenpath/svara-tts-v1`), LoRA setup (`r=64`, `alpha=64`), and decoding hyperparameters (`temperature=0.7`, `top_p=0.95`, `seed=2026`). The `--only-model-a` baseline uses `pure` inference by default: it retains reference audio for voice cloning but skips reference transcription, text normalization, reference-audio preprocessing, the two-space target-text prefix, and six-second reference clipping. Thus, this is an inference ablation, not a matched-preprocessing comparison.
 
 ---
 
