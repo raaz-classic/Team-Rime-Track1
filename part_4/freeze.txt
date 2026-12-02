@@ -7,16 +7,16 @@ part: PART-04
 module: Judge without a jury: automatic evaluator for Hindi/Tamil TTS (Rime Track 1, Part 4)
 description: command-line evaluator; reads manifest.csv (clip_id, audio_path, language, text, reference_audio_path, target_word, contrast) and writes scores.csv (clip_id, criterion, score, predicted_word) for naturalness, pronunciation and speaker_similarity; ships our system (IndicJudge) and the scored baseline.
 directory: part_4
-freeze_date: 2026-12-02 06:20 UTC
+freeze_date: 2026-12-02 07:05 UTC
 evaluation_id: Rime Track 1 Part 4 end-term: evaluator outputs on the organisers' pooled inputs
 
 [7.2 GIT]
-repository_url: https://github.com/purves930-wq/Team-Rime-Track1.git
+repository_url: https://github.com/raaz-classic/Team-Rime-Track1.git
 branch: codex/part-04-audit
-commit: 660da23fb8af6de67ff51d6b0f90d1d117ad36e8
+commit: 3c1955a591c2ed94994a12ab088e1ccd036de13d
 tag: none
 working_tree_clean: True
-tree_sha256 (git archive HEAD -- part_4): 6f90cbac3cc619d15c7c5f29b6c83733a2a2a808a4bcb70ce7922a5c50649711
+tree_sha256 (git archive HEAD -- part_4): 704b65914e925abd4f5606b8029c01c61c58a2a8fc6d34f8290081c8d09ed671
 
 [7.3 MODEL CHECKPOINT SHA-256]  (source@revision/file  bytes  sha256)
 - facebook/mms-1b-all  [Meta AI; wav2vec 2.0 CTC (MMS-1B) with per-language adapters; adapters used: hin, tam; used by indicjudge]
@@ -147,7 +147,7 @@ verify_weights: env/bin/python scripts/make_freeze.py --verify
     top_k: N/A
     batch_size: 1 clip; manifest order; cached chunks of 300 clips
     dataset: the organisers' released Part 4 inputs (manifest.csv + audio + reference audio); examples/ = synthetic MMS-TTS clips made by scripts/make_examples.py
-    dataset_revision: PENDING VERIFICATION (fixed by the organisers' release)
+    dataset_revision: NOT AVAILABLE AT FREEZE: organiser evaluation input release follows the frozen code
     audio: resampled to 16000 Hz mono; clips under 0.5 s zero-padded; references truncated to 120 s
     determinism: cudnn.deterministic=True, cudnn.benchmark=False
     config: configs/indicjudge.json
@@ -163,7 +163,7 @@ verify_weights: env/bin/python scripts/make_freeze.py --verify
     top_k: N/A
     batch_size: 1 clip; manifest order; cached chunks of 300 clips
     dataset: the organisers' released Part 4 inputs (manifest.csv + audio + reference audio); examples/ = synthetic MMS-TTS clips made by scripts/make_examples.py
-    dataset_revision: PENDING VERIFICATION (fixed by the organisers' release)
+    dataset_revision: NOT AVAILABLE AT FREEZE: organiser evaluation input release follows the frozen code
     audio: resampled to 16000 Hz mono; clips under 0.5 s zero-padded; references truncated to 120 s
     determinism: cudnn.deterministic=True, cudnn.benchmark=False
     config: configs/baseline.json
@@ -224,8 +224,8 @@ environment at freeze (the machine that produced the outputs):
   b21ae81b91d93225279523131de095d3908eb1571655a6731306d191145699cc  .env.example
   87cf217f853e27717daaff164e4df90e3e4f0e919ba5a59b349efbaf53114ff0  .gitattributes
   25ea2487e248c796d7ebb9720d836fd91e4217f2b0bdaf3ca1267cabfe8139af  .gitignore
-  db166e697878f62e62f292ac1dfb622afe0d19f4bca0117476d1e54f56adfc25  Dockerfile
-  48be29a3d429b80c6b2a491daba5634077ef044e5ed9043189a13856032c0be4  README.md
+  314658612031d63c6a534dba9866541035fff01c3afb48b221eea54857e20a9b  Dockerfile
+  18e96dc4503bd45f0fbbbaf2f62127d662158ef425a917546e74ecfbdceab7e0  README.md
   f7999bd31311410f67442f5a610d368e55007552ca22dd4652282974503cce7a  configs/baseline.json
   2c09983a1c09540b859b82c38286dfb541b708087f4bd41e16976f057e298548  configs/indicjudge.json
   f7999bd31311410f67442f5a610d368e55007552ca22dd4652282974503cce7a  configs/recipe_baseline.json
@@ -241,7 +241,9 @@ environment at freeze (the machine that produced the outputs):
   d204fa24ae391b844a2123f3331816fb358d3491012b7d57514ae6468ac680e4  examples/manifest.csv
   680e7df55b79a775605a9a3ad6e0760df1709be2727c4ef455551c24c142ac1b  examples/reference/ref_hi.wav
   e5f450e47c148a18977c135496818a0e6ebf394bdcf3ed80d47336898ff07e21  examples/reference/ref_ta.wav
+  26d5e0f35c9a3dc87cca846b85b5ef6ee376993457fd498556ac3f8b01920c3c  freeze.txt
   00613fa549890334333dc3af3239c7a7d181c8abbd13ea77726722032881c1a1  freeze/checkpoints.sha256
+  a9e1ac7f6f112dac5841701f52056ab4282dd5d82dc061cc9efd203b26b2f5c6  freeze/reproducibility_manifest.json
   f00050d602d8a06c28d667bb8ac468625a88c7627d2e9c30b1cf6fa417eb32a2  part4/__init__.py
   e7d8eb9e2148d457b63e3bc929732039a47ef435da048038d552e438f3004201  part4/anchors.py
   a5d4a13329af98ce858ee7aa873c83999866fbd5114e89025eab3ddebffc30d9  part4/appendix_a.py
@@ -262,13 +264,13 @@ environment at freeze (the machine that produced the outputs):
   155204db31aa42fdccd792586e2b6c79319539f0f6f74d75da7893f08c3b14be  part4/whisper.py
   1f2f8969e9f12ac034b7af9538c1ad6b92eee19c23af843b0e5a90ff75c6e8dc  part4/worker.py
   edecd5d9edcb026acc4767cb580fbde223c75a807c59fd42e430f178606f17c1  requirements.txt
-  ca3460e41d73a5aa18a6d4211864cef068ea0b7cc6f0ccf3277c9b6db8e0c9bb  run_part4.sh
+  e65d1527cea09debe37b3f7f4e0fc722b8f0ee1b2af328b5009792df19fdefb5  run_part4.sh
   447da44d6355ab78a6b7295ee22f4e9822bd4b5c7bc8594a2723607573dac41c  scripts/calibrate.py
   95a66ef8883df4b871f792182508f7cf24d4a96c7a698391a609df46017ad17b  scripts/check_setup.py
   8a59a8ea1713346ad94051ebcec97a6424607f2997efc9b385e929e0b6a93751  scripts/compare_scores.py
   3cb4c6e56221836b2437d269db2ed77af2beb2edd082041abb341fc02e04a275  scripts/dev_calibrate_and_test.sh
   b436fafcbe0d37c3bfeb5756b2d50a18abc3eedf182ce82f9da9282819dfa2c5  scripts/make_examples.py
-  cb2b90347a6eb110445870865623119756039ed147c4cfff3770fedc82fee1d8  scripts/make_freeze.py
+  831a8006b2a9dabb8fb7922cdb08b4784721d2fd9724fa4949e2cdbf01a6a190  scripts/make_freeze.py
   376db8efb722a32396977d9893e95076a7f55fe637790ff69b5ebff509dc29ab  scripts/make_robustness_set.py
   d6fde82c176d16207de36f5b39612aa726ef658d7cc322452d789c4feec60812  scripts/prepare_inputs.py
   8e997af81897488cf39705e6e230e0ee6d56493f5aa2df05da2227b6137a6ff9  scripts/score_part4.py
@@ -283,4 +285,4 @@ environment at freeze (the machine that produced the outputs):
 
 [NEEDS HUMAN CONFIRMATION]
 - scored baseline approved by a judge on Discord: CONFIRMED (team-reported; 2026-12-02; Discord evidence not archived)
-- dataset revision: fixed by the organisers' released inputs: PENDING VERIFICATION
+- evaluation dataset revision: NOT AVAILABLE AT FREEZE: organiser evaluation input release follows the frozen code
