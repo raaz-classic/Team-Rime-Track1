@@ -264,9 +264,10 @@ settings are recorded in `config.yaml`; the system writes one selected final WAV
 candidates are stored separately for internal audit. This codebase does not claim that development scores are
 organizer pooled-item scores.
 
-The official scored baseline and its approval, organizer seed/pooled-item manifest, enrollment consent/source, and
-fine-tune corpus provenance must be completed from official team records. The internal Iteration-1 reference
-preprocessing ablation is not the scored public voice-cloning baseline.
+The team confirms a Part 2 baseline was submitted at mid-term; its checkpoint/source and invocation are not yet
+connected to this code. Add those official baseline details before generating its paired outputs. The internal
+Iteration-1 reference preprocessing ablation is not the mid-term baseline. Organizer seed/pooled-item manifest,
+enrollment consent/source, and fine-tune corpus provenance must also be completed from team records.
 
 For the release-day workflow, normalized organizer catalog columns, speaker-safe grouping, deterministic item
 selection, dry-run inspection, and the immutable output-lock steps, see

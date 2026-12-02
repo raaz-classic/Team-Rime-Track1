@@ -68,9 +68,9 @@ with the evaluation evidence.
 ## Baseline, output lock, and answers
 
 Run the judge-approved scored baseline on the identical selected items, with the same enrollment inputs and frozen
-seed/settings required for that baseline. **This repository currently does not identify or implement a verified,
-judge-approved Part 2 scored baseline**, so the output lock must not be treated as complete until the team's approval,
-model/checkpoint, command, and seed are added.
+seed/settings required for that baseline. The team reports that a Part 2 baseline was submitted at mid-term, but this repository does not yet link or invoke its
+source/checkpoint. Add its exact model/checkpoint, revision/hash, inference command and required settings, then run it
+on these same selected item/reference/text pairs. Do not substitute the internal Iteration-1 preprocessing ablation.
 
 Package one final system WAV and one scored-baseline WAV for each selected item using the organizer's requested
 filenames/layout. Create `outputs.zip`, calculate its SHA-256, and submit it with `outputs_hash.txt` at the output lock.
