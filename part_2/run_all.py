@@ -3,7 +3,8 @@
   python run_all.py --refs ../spk1_hi.wav ../spk2_en.wav ../spk3_ta.wav --mode auto
   python run_all.py --refs ... --stages svara_ft svara_base     # run selected stages only
 
-Stages (in order): probe text preprocess svara_ft svara_base indicf5 rerank evaluate report
+Stages (in order): probe text preprocess svara_ft svara_base indicf5 rerank evaluate report. The
+separate `midterm_baseline` stage is opt-in and runs the 4k Svara-only baseline on raw text/light references.
 Every candidate is checkpointed to outputs/candidates/<speaker>/<lang>/ (wav + json) and skipped if present, so a crash
 never restarts everything. Engines are loaded one at a time and freed before the next.
 """
@@ -111,7 +112,8 @@ def jobs_for(engine: str, mode: str, texts: dict, speakers: list[str]):
             if engine in ("svara_ft", "indicf5"):
                 for k in range(n):
                     yield spk, sid, "final", k, "anchor", "normalized"
-                yield spk, sid, "baseline", 0, "baseline", "raw"        # Iteration-1: raw ref + raw text, N=1
+                if not CFG.get("skip_iteration1_ablation", False):
+                    yield spk, sid, "baseline", 0, "baseline", "raw"  # internal ablation: raw ref + raw text, N=1
             if engine == "svara_base":
                 yield spk, sid, "base_svara", 0, "anchor", "normalized"  # fine-tune ablation, seed/temp of candidate 0
 
@@ -253,6 +255,126 @@ def run_svara(stage: str, mode: str, texts: dict, speakers: list[str]):
            "weights": "int8 weight-only" if au.device() == "mps" and sv.get("mps_int8_weights") else "same as dtype",
            "peak_memory_gb": round(peak, 2)}
     _merge_json(REP / "engine_memory.json", stage, mem)
+    return mem
+
+
+def _sha256_file(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def midterm_baseline_jobs(mode: str, texts: dict, speakers: list[str]) -> list[tuple[str, str]]:
+    """One Svara-only baseline output for every speaker × selected target item, independent of engine routing."""
+    return [(spk, sid) for spk in speakers for sid in subset_ids(mode, texts)]
+
+
+def run_midterm_baseline(mode: str, texts: dict, speakers: list[str]):
+    """Generate one mid-term-style Svara-4k output per cell, without ensemble or text normalization.
+
+    Uses the lightly processed baseline reference export (trim/resample, no curated anchor/enhancement/normalization)
+    and the raw sentence text. This stage is opt-in and never changes `outputs/final` or ensemble selections.
+    """
+    import torch
+    import guards
+    from engines import SvaraEngine
+
+    sv = CFG["engines"]["svara"]
+    bc = sv.get("midterm_baseline", {})
+    if not bc.get("enabled", False):
+        raise RuntimeError("midterm baseline stage is disabled in config.yaml")
+    repo = sv["finetuned_repo"]  # no fallback: the baseline is specifically the submitted Svara 4k model
+    rev = CFG.get("model_revisions", {}).get(repo)
+    raw_field = bc.get("text_field", "raw")
+    ref_field = bc.get("reference_field", "baseline")
+    todo = midterm_baseline_jobs(mode, texts, speakers)
+    ref_hashes: dict[str, str] = {}
+    tasks = []
+    for spk, sid in todo:
+        t = texts[sid]
+        ap = anchor_paths(spk)
+        ref_wav = ap["baseline24"] if ref_field == "baseline" else ap["anchor24"]
+        ref_tokens_path = ap["baseline_snac"] if ref_field == "baseline" else ap["anchor_snac"]
+        ref_text = ap["baseline_ref_text"] if ref_field == "baseline" else ap["ref_text"]
+        if raw_field not in t:
+            raise KeyError(f"text record {sid!r} has no configured field {raw_field!r}")
+        raw_text = t[raw_field]
+        dest = ROOT / CFG["paths"]["midterm_baseline"] / spk / f"{sid}.wav"
+        sidecar = dest.with_suffix(".json")
+        if str(ref_wav) not in ref_hashes:
+            ref_hashes[str(ref_wav)] = _sha256_file(ref_wav)
+        identity = {"model": repo, "revision": rev, "reference_sha256": ref_hashes[str(ref_wav)],
+                    "reference_transcript": ref_text, "text": raw_text, "sampling": bc,
+                    "runtime_mode": mode}
+        fingerprint = __import__("hashlib").sha256(
+            json.dumps(identity, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+        existing = None
+        if dest.is_file() and sidecar.is_file():
+            try:
+                existing = json.loads(sidecar.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                existing = None
+        reusable = bool(existing and existing.get("fingerprint") == fingerprint and
+                        existing.get("complete_eos") and dest.is_file())
+        tasks.append((spk, sid, t, ref_wav, ref_tokens_path, ref_text, raw_text, dest, sidecar, fingerprint, reusable))
+    missing = [x for x in tasks if not x[-1]]
+    log.info("[midterm_baseline] %d new or stale outputs; %d resumable outputs", len(missing), len(tasks)-len(missing))
+    if not missing:
+        return {"stage": "midterm_baseline", "generated": 0, "reused": len(tasks), "repo": repo}
+
+    eng = SvaraEngine(repo)
+    peak = 0.0
+    try:
+        for spk, sid, t, ref_wav, ref_tokens_path, ref_text, raw_text, dest, sidecar, fingerprint, _ in missing:
+            codes_obj = torch.load(ref_tokens_path, map_location="cpu", weights_only=False)
+            token_obj = codes_obj["svara_prompt_tokens"]
+            ref_tokens = token_obj.tolist() if hasattr(token_obj, "tolist") else list(token_obj)
+            script = guards.script_of(raw_text)
+            rate = sv["expected_s_per_char"][script]
+            expected = guards.char_count(raw_text) * rate
+            _, max_dur = guards.duration_bounds(raw_text)
+            max_s = min(max_dur, sv["max_dur_factor"] * max(0.8, expected))
+            temp = float(bc["temperature"])
+            top_p = float(bc["top_p"])
+            rp = float(sv["rep_penalty_start"])
+            seed = int(bc["seed"])
+            attempts = []
+            for retry in range(int(bc["max_eos_retries"]) + 1):
+                audio, snac_codes, gen = svara_generate(
+                    eng, raw_text, ref_tokens, ref_text, s_per_char=rate,
+                    split=bool(bc["split_long_texts"]), temperature=temp, top_p=top_p,
+                    repetition_penalty=rp, seed=seed, max_s=max_s)
+                attempts.append({**gen, "retry": retry, "seed": seed, "repetition_penalty": rp})
+                peak = max(peak, au.peak_memory_gb())
+                if gen.get("hit_eos"):
+                    break
+                seed += 1000
+                rp = min(float(sv["rep_penalty_max"]), rp + float(sv["rep_penalty_step"]))
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            sf.write(str(dest), np.clip(audio, -1, 1) if len(audio) else np.zeros(1), 24000, subtype="PCM_16")
+            meta = {"system": "midterm_svara4k", "engine": "svara", "repo": repo, "revision": rev,
+                    "speaker": spk, "sid": sid, "language": t["language"], "reference_wav": str(ref_wav),
+                    "reference_kind": ref_field, "reference_transcript": ref_text, "text_field": raw_field,
+                    "text_used": raw_text, "fingerprint": fingerprint, "attempts": attempts,
+                    "complete_eos": bool(attempts[-1].get("hit_eos")), "duration_s": len(audio) / 24000,
+                    "sampling_config": bc}
+            sidecar.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+            log.info("[midterm_baseline] %s %s seed=%s eos=%s duration=%.2fs",
+                     spk, sid, attempts[-1]["seed"], meta["complete_eos"], meta["duration_s"])
+            if not meta["complete_eos"]:
+                raise RuntimeError(f"{spk}/{sid}: baseline did not reach EOS after configured retries; output retained "
+                                   "for diagnosis but is not eligible for a locked submission")
+    finally:
+        eng.close()
+        del eng
+        au.free_memory()
+    mem = {"stage": "midterm_baseline", "repo": repo, "revision": rev, "device": au.device(),
+           "peak_memory_gb": round(peak, 2), "generated": len(missing), "reused": len(tasks)-len(missing)}
+    REP.mkdir(parents=True, exist_ok=True)
+    _merge_json(REP / "engine_memory.json", "midterm_baseline", mem)
     return mem
 
 
@@ -441,6 +563,8 @@ def main():
     ap.add_argument("--refs", nargs="+", required=True)
     ap.add_argument("--mode", default="auto", choices=["auto", "FULL", "LITE", "OFFLINE", "full", "lite", "offline"])
     ap.add_argument("--n", type=int, default=None, help="override candidates per sentence")
+    ap.add_argument("--skip-iteration1-ablation", action="store_true",
+                    help="skip the internal raw-reference ablation; used by official paired runs with a separate baseline")
     ap.add_argument("--subset", nargs="*", default=None, help="override sentence ids")
     ap.add_argument("--stages", nargs="*", default=STAGES)
     ap.add_argument("--ref-lang", nargs="+", default=None,
@@ -478,6 +602,7 @@ def main():
     mode = resolve_mode(a.mode)
     if a.n:
         CFG["engines"]["n_candidates"][mode] = a.n
+    CFG["skip_iteration1_ablation"] = a.skip_iteration1_ablation
     if a.subset:
         CFG["lite"]["subset"] = a.subset
     log.info(f"EXECUTION MODE: {mode}")
@@ -499,6 +624,8 @@ def main():
     if mode == "OFFLINE":
         for s in ("svara_ft", "svara_base", "indicf5", "rerank", "evaluate"):
             mark(s, "NOT EXECUTED - OFFLINE mode")
+        if "midterm_baseline" in a.stages:
+            mark("midterm_baseline", "NOT EXECUTED - OFFLINE mode")
         return
     for stage in ("svara_ft", "svara_base", "indicf5"):
         if stage in a.stages:
@@ -509,6 +636,15 @@ def main():
             except Exception as e:  # noqa
                 log.exception(f"{stage} failed")
                 mark(stage, f"NOT EXECUTED - {type(e).__name__}: {str(e)[:200]}")
+    if "midterm_baseline" in a.stages:
+        t0 = time.time()
+        try:
+            result = run_midterm_baseline(mode, texts, speakers)
+            mark("midterm_baseline", f"EXECUTED ({time.time() - t0:.0f}s; {result.get('generated', 0)} new, "
+                                     f"{result.get('reused', 0)} reused)")
+        except Exception as e:  # noqa
+            log.exception("midterm_baseline failed")
+            mark("midterm_baseline", f"NOT EXECUTED - {type(e).__name__}: {str(e)[:200]}")
     def _evaluate():
         import evaluate
         evaluate.run(mode, texts, speakers,

@@ -333,3 +333,13 @@ Every failed command and how it was fixed, plus key findings.
 - Validation: `py_compile` plus a synthetic organizer-style dry-run selected exactly 25 items for each of hi/ta/en, excluded own-team rows, made three speaker-group plans, and generated no audio. `tests/test_reproducibility.py`: 5 passed.
 - Failed command and fix: the first macOS `python3 -m py_compile` attempted to create bytecode under a protected system cache and returned `PermissionError`; reran successfully with `PYTHONPYCACHEPREFIX=/tmp/rime_pycache`. No project code failure.
 - Remaining release dependency: the judge-approved scored baseline is still not identified in the supplied project files. The historical preprocessing ablation must not be represented as that baseline.
+
+## 2026-12-02 — Mid-term baseline integration and paired scoring
+
+- Added an opt-in `midterm_baseline` stage that uses the team's described submitted 4k Svara fine-tune, light trim/resample reference export, raw organizer text, one output per selected item, EOS retries, long-text splitting, per-item provenance, and exact-fingerprint resume. The existing two-engine generation and reranking logic is unchanged; the official adapter skips only its unused internal Iteration-1 ablation output and separately runs the mid-term Svara baseline.
+- Added the release adapter's paired WavLM-SV + PS-normalized Whisper-large-v3 CER scoring for ensemble and baseline; cached scoring keyed by audio hashes/text/model revisions; exact Appendix A paired bootstrap summaries; local-only checkpoint hash verification; and immutable 150-WAV ZIP plus SHA-256 lock creation.
+- Static checks passed: compileall, YAML parsing, CLI help for the four release scripts, `bash -n scripts/gpu_full_run.sh`, and `git diff --check`.
+- Complete test suite: `NUMBA_CACHE_DIR=/tmp/rime_numba_cache ~/.venvs/rime/bin/python -m pytest -q` -> 65 passed in 63.32 seconds.
+- Synthetic organizer dry run: exactly 75 selections (25 each hi/ta/en), own-team fixture items excluded, 3 speaker-group plans, ensemble and separate baseline commands present, no audio generation. This validates adapter plumbing only; it is not an official selection or speech result.
+- Secret scan of the tracked checkout for the original long-form `hf_` token pattern: no hits.
+- Limitation remains: organizer seed/catalog are not yet present, and the actual historical mid-term decoder/settings were not in this checkout. The baseline is explicitly documented as an operational reconstruction and must be compared to the team's historical run record before describing it as bit-identical. No organizer generation, official score, or output lock was run in this audit.

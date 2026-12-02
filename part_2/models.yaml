@@ -14,7 +14,7 @@ models:
   checkpoint_hash_manifest: checkpoint_hashes_a4000.json
   checkpoint_sha256_status: HASHED_POST_RUN
 - id: InterIIT-RIME/svara_4ksamples_finetuned
-  role: Fine-tuned Svara engine used for generation
+  role: Fine-tuned Svara engine used by the ensemble and the separate mid-term Svara-only baseline
   revision: 1291e61afe3e61e9c084aab20f4f65e391210c23
   license: PENDING_VERIFICATION
   code_path: engines.py

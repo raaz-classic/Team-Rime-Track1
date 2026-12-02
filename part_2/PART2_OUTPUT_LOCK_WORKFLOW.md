@@ -8,7 +8,7 @@ below. Do not use `answers/` to generate speech.
 
 Each Part 2 item is a target sentence paired with one pooled speaker. Appendix A selection names are
 `part2_items_hi`, `part2_items_ta`, and `part2_items_en`; each selects the first 25 eligible items after sorting by
-the SHA-256 selection key and excludes the team's own items. That is up to 25 items per language. This is separate
+the SHA-256 selection key and excludes the team's own items. This run requires exactly 25 items per language. This is separate
 from the TTS candidate seeds in `config.yaml`.
 
 ## Normalize the organizer inputs
@@ -45,9 +45,10 @@ python scripts/run_part2_selected.py \
 ```
 
 Check that `outputs_lock/part2_work/selected_items.csv` has the intended IDs and no item from your team. It should
-contain up to 25 rows for each of `hi`, `ta`, and `en`. Check `command_plan.json` to confirm each item is grouped
+contain exactly 25 rows for each of `hi`, `ta`, and `en`. Check `command_plan.json` to confirm each item is grouped
 with its own enrollment speaker. The adapter runs one speaker group at a time and invokes the existing full pipeline
-with both engines enabled, four candidates per engine, guards, and the fixed reranker.
+with both engines enabled, four candidates per engine, guards, and the fixed reranker. It skips the unrelated
+Iteration-1 ablation so that run is not confused with the submitted mid-term baseline.
 
 After reviewing that plan, execute the frozen run on the A4000:
 
@@ -61,27 +62,38 @@ python scripts/run_part2_selected.py \
   --mode FULL --n 4 --execute
 ```
 
-It writes `outputs_manifest.csv`, mapping each original `item_id` to exactly one selected final WAV. Use this mapping
-when preparing the output package. Keep the selected item list, command plan, logs, config, and environment manifest
-with the evaluation evidence.
+It then runs the separately configured mid-term baseline: the same pinned 4k fine-tuned Svara checkpoint, one take
+per item, lightly trimmed/resampled `baseline_24k.wav` and its matching reference transcript, raw target text, and no
+IndicF5, ensemble, text normalizer, or reranking. Long-text splitting and EOS retries are retained as completeness
+fixes; all baseline parameters are in `config.yaml`. This is an operational reconstruction from the team's mid-term
+description; compare it with the actual mid-term setup record before submission.
+
+The adapter writes `outputs_manifest.csv`, mapping each original `item_id` to its ensemble WAV and mid-term baseline
+WAV. It validates completion/status per speaker and resumes from per-output checkpoints. Finally it runs
+`scripts/score_part2_pair.py` with the organizer selection seed. That script writes per-item WavLM-SV and official
+Whisper-large-v3 CER values, paired CSVs, equal-language summaries, and Appendix A paired 1,000-replicate intervals
+for similarity and intelligibility. Score-cache keys include audio hashes, text, and evaluator revisions so an
+interrupted scoring run can resume without using stale values. Keep the selected list, command plan, output manifest,
+score CSV/JSON, logs, config, and environment manifest with the evaluation evidence.
 
 ## Baseline, output lock, and answers
 
-Run the judge-approved scored baseline on the identical selected items, with the same enrollment inputs and frozen
-seed/settings required for that baseline. The team reports that a Part 2 baseline was submitted at mid-term, but this repository does not yet link or invoke its
-source/checkpoint. Add its exact model/checkpoint, revision/hash, inference command and required settings, then run it
-on these same selected item/reference/text pairs. Do not substitute the internal Iteration-1 preprocessing ablation.
+The mid-term baseline described by the team is implemented as above. Verify its seed, preprocessing, prompt, and
+decoder settings against the actual mid-term run record; its historical source/command were not present locally.
+Do not substitute the internal Iteration-1 preprocessing ablation.
 
-Package one final system WAV and one scored-baseline WAV for each selected item using the organizer's requested
-filenames/layout. Create `outputs.zip`, calculate its SHA-256, and submit it with `outputs_hash.txt` at the output lock.
-Record that hash and retain the exact archive. After the organizers release answers/ratings, score the already-locked
-audio and add evaluation evidence to the End-Term package. **Do not replace or edit `outputs.zip` after the lock**;
-the final End-Term submission must include the same archive whose hash was locked. Listener ratings are run by the
-organizers; they are evaluation results, not audio to append to `outputs.zip`.
+After paired scores pass, the adapter creates immutable `outputs.zip` and `outputs_hash.txt`. The archive contains
+150 WAVs: `system/<pooled-item-id>.wav` and `midterm_svara4k/<pooled-item-id>.wav` for each of the 75 items. It
+verifies ZIP integrity and refuses to overwrite an existing lock. Use the organizers' exact filename/layout if the
+released submission template specifies a different one. Submit the archive and hash at the output lock and retain
+those exact bytes. After answers/ratings are released, add evaluation evidence to the End-Term package. **Do not
+replace or edit `outputs.zip` after the lock**; the final End-Term submission must include the same archive whose hash
+was locked. Listener ratings are run by the organizers; they are evaluation results, not audio to append to the ZIP.
 
 ## Appendix A bootstrap after scores
 
-For each official Part 2 measure, prepare paired rows for the same selected items:
+The automatic paired CSVs for speaker similarity and intelligibility are generated by `score_part2_pair.py`. For
+organizer listener measures, prepare paired rows for the same selected items:
 `item_id,language,system_value,baseline_value`. Run the CLI separately for `speaker_similarity`, `intelligibility`,
 `naturalness`, and `pronunciation`. It performs the exact 1,000 SHA-256 replicates, resamples each language
 separately, averages the three languages equally, and uses sorted CI positions 24 and 974. Use organizer listener

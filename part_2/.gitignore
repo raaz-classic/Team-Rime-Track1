@@ -23,6 +23,8 @@ tmp/
 logs/
 outputs/
 outputs_full/
+outputs_lock/
+outputs_lock_*/
 report_outputs_full/
 report/
 FINAL_REPORT.md

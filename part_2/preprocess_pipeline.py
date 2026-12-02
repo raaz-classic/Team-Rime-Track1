@@ -318,7 +318,8 @@ def process_speaker(path: Path, lang: str, mode: str = "LITE") -> dict:
     au.write_pcm16(outdir / "anchor_16k.wav", a16, 16000)
     rep["anchor"]["ecapa_vs_raw_reference"] = round(au.ecapa_cos(a16, au.resample(raw, sr0, 16000)), 4)
 
-    # Iteration-1 baseline reference: librosa trim + naive 24 kHz resample, uncurated, <= 30 s, no normalisation
+    # Light enrollment export for the separate mid-term Svara-4k baseline: librosa trim + naive 24 kHz resample,
+    # uncurated, <= 30 s, no enhancement or loudness normalisation. This is not the selected ensemble anchor.
     import librosa
     b24 = librosa.resample(raw, orig_sr=sr0, target_sr=24000)
     b24, _ = librosa.effects.trim(b24, top_db=P["baseline"]["trim_top_db"])

@@ -5,6 +5,7 @@ paths:
   anchors: outputs/anchors
   candidates: outputs/candidates
   final: outputs/final
+  midterm_baseline: outputs/midterm_baseline
   plots: outputs/plots
   reports: outputs/reports
   logs: logs
@@ -113,6 +114,15 @@ engines:
     temperatures_by_lang: {}   # tried en [0.5,0.6,0.4,0.7] on 2026-11-29: English CER worse (RUN_LOG.md); reverted
     top_p: 0.95
     seeds: [11, 23, 37, 53]
+    midterm_baseline:
+      enabled: true
+      seed: 11
+      temperature: 0.7
+      top_p: 0.95
+      max_eos_retries: 2
+      split_long_texts: true
+      text_field: raw
+      reference_field: baseline
   indicf5:
     repo: ai4bharat/IndicF5
     revision: fb652a96e508091045890dae5bb99fe511facbcf

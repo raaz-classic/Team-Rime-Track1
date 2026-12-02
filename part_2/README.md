@@ -5,8 +5,8 @@ Implements the architecture in `CFB5_2-3.pdf`: a reference-audio branch, a text 
 (hi, en, ta, mai).
 
 The reproducibility record and per-file model checkpoint hashes are in `freeze.txt`; pinned model IDs and revisions
-are also listed in `models.yaml`. Release-dependent facts (final common commit, official pooled manifest/seed, and
-approved baseline details) are marked pending rather than inferred.
+are also listed in `models.yaml`. Release-dependent facts (final common commit, official pooled manifest/seed) are
+marked pending until released or merged; the mid-term baseline run is documented separately below.
 
 ## System at a glance
 
@@ -173,7 +173,7 @@ script hashes the bytes present; it does not establish upstream provenance by it
 | `env_probe.py` | hardware / auth probe; picks the mode |
 | `sentences.py` | 36 test sentences (9 per language, incl. the 3 mandatory anchors) |
 | `text_pipeline.py` | Branch 2: Unicode LID, deterministic normalizer (numbers, currency, dates, times, OTP/PIN), Tamil transliteration, entity check, router |
-| `preprocess_pipeline.py` | Branch 1: HPF → Silero VAD → NISQA-gated Resemble-Enhance with ECAPA lock → −23 LUFS + limiter → NISQA gate/Q rank → 10–12 s anchor → dual-ASR ref_text → SNAC; plus the Iteration-1 baseline reference |
+| `preprocess_pipeline.py` | Branch 1: curated anchor pipeline plus a separate light-trim/resample enrollment export for the mid-term Svara baseline |
 | `engines.py` | Svara (Orpheus-style SNAC LM) and IndicF5 wrappers; one model is resident at a time |
 | `guards.py` | duration, clipping, silence, NaN, SNAC range, token-loop and envelope-ACF loop guards |
 | `rerank.py` | 0.40 ECAPA + 0.30 ASR + 0.20 NISQA + 0.10 prosody (no held-out model imported) |
@@ -182,11 +182,15 @@ script hashes the bytes present; it does not establish upstream provenance by it
 | `tests/` | DSP, text, guards/rerank, leakage (held-out models never upstream) and secret scan |
 | `RUN_LOG.md` | every failed command and its fix |
 | `models.yaml` | model roles, immutable revisions and explicit license/hash status |
-| `freeze.txt` | freeze-preparation record with unavailable historical fields marked clearly |
+| `freeze.txt` | Part 2 model/configuration record and checkpoint file hashes; release-dependent fields are explicit |
 | `data_provenance.csv` | provenance template requiring completion from the team's source records |
 | `scripts/hash_checkpoints.py` | SHA-256 inventory of checkpoint shards under supplied paths |
 | `scripts/env_manifest.py` | non-secret environment capture |
 | `reproducibility.py` | Appendix A SHA-256 selection/bootstrap implementation |
+| `scripts/run_part2_selected.py` | Select 25/language, run ensemble plus the separate mid-term Svara baseline, score each pair |
+| `scripts/score_part2_pair.py` | Per-item WavLM-SV and official Whisper CER; paired Appendix A intervals |
+| `scripts/verify_frozen_checkpoints.py` | Local-cache-only SHA-256 verification against the freeze; refuses model downloads |
+| `scripts/package_part2_outputs.py` | Validates both systems' 75-item outputs and creates immutable ZIP + SHA-256 lock |
 
 Outputs go to:
 
@@ -201,6 +205,39 @@ Outputs go to:
 WavLM-SV and IndicConformer are used **only** in `evaluate.py`. `tests/test_leakage_and_secrets.py` fails if either name
 appears in `preprocess_pipeline.py`, `audio_utils.py`, `guards.py`, `rerank.py` or `engines.py`.
 # Appendix A selection and paired bootstrap (Track 1)
+
+## The mid-term Svara baseline
+
+The baseline run is separate from the ensemble and does not enter its reranker. For every selected item, it uses the
+pinned `InterIIT-RIME/svara_4ksamples_finetuned` checkpoint, one Svara take, the light `baseline_24k.wav` reference
+and matching reference transcript, and the raw target text. It does not run IndicF5, the text normalizer, the curated
+anchor path, or the ensemble reranker. The current safe long-text split/EOS retry protects completeness. These
+settings are in `config.yaml`; the invocation and source reference are recorded in each baseline sidecar JSON.
+
+This is the reproducible operational interpretation of the team's mid-term description. Compare it against the
+actual submitted mid-term run record if that record used a different seed, prompt, decoder, or light preprocessing.
+
+The selection adapter runs this baseline after the ensemble and creates one baseline WAV per selected item. It then
+scores both systems with WavLM-SV against the mapped enrollment WAV and Whisper-large-v3 CER against the raw target
+text. Example after the organizer release:
+
+```bash
+python scripts/run_part2_selected.py \
+  --catalog inputs/part2_catalog.csv --input-root inputs \
+  --seed ORGANIZER_RELEASED_INTEGER --team-id YOUR_OFFICIAL_TEAM_ID \
+  --out outputs_lock --mode FULL --n 4 --execute
+```
+
+This produces `outputs_lock/part2_work/outputs_manifest.csv`, per-item values in
+`outputs_lock/reports/part2_item_scores.csv`, paired score CSVs, a language-wise summary, and exact Appendix A
+1,000-replicate intervals for speaker similarity and intelligibility. It also records the clean Git commit, frozen
+config/model files, non-secret environment, and checkpoint verification result. Checkpoint verification is strictly
+local-cache-only and compares required weight files against the freeze before synthesis; it never downloads. After
+scores pass, it creates `outputs_lock/outputs.zip` with exactly 150 WAVs: one ensemble and one midterm baseline WAV
+per item under `system/<team_id>/<item_id>.wav` and `midterm_svara4k/<team_id>/<item_id>.wav`, plus
+`outputs_lock/outputs_hash.txt`. Existing lock files are never overwritten; use a new output root for a new lock.
+The score cache is keyed by all audio hashes, target text, and evaluator revisions, so an interrupted run safely
+reuses only identical inputs. The pipeline reads only `inputs/`, never organizer `answers/`.
 
 The project now includes `reproducibility.py` and
 `scripts/appendix_a_part2.py` for the End-Term Appendix A procedure. This is
@@ -264,10 +301,11 @@ settings are recorded in `config.yaml`; the system writes one selected final WAV
 candidates are stored separately for internal audit. This codebase does not claim that development scores are
 organizer pooled-item scores.
 
-The team confirms a Part 2 baseline was submitted at mid-term; its checkpoint/source and invocation are not yet
-connected to this code. Add those official baseline details before generating its paired outputs. The internal
-Iteration-1 reference preprocessing ablation is not the mid-term baseline. Organizer seed/pooled-item manifest,
-enrollment consent/source, and fine-tune corpus provenance must also be completed from team records.
+The team confirms a Part 2 baseline was submitted at mid-term; the baseline generator is now connected to the
+selected-item run. Its historical source/command record was not in this checkout, so the configured interpretation
+must be compared with the team's submitted mid-term settings. The internal Iteration-1 reference preprocessing
+ablation is not the mid-term baseline. Organizer seed/pooled-item manifest, enrollment consent/source, and fine-tune
+corpus provenance must also be completed from team records.
 
 For the release-day workflow, normalized organizer catalog columns, speaker-safe grouping, deterministic item
 selection, dry-run inspection, and the immutable output-lock steps, see

@@ -2,6 +2,8 @@
 # Install one platform lock as well: requirements-macos.txt or
 # requirements-a4000-cu126.txt. Those files pin the compatible torch wheels.
 # resemble-enhance and deepspeed are installed separately with --no-deps (README).
+# Mid-term Svara baseline generation, paired Part 2 scoring, frozen-checkpoint verification,
+# and outputs.zip creation use the dependencies already pinned below (PyYAML, NumPy, SoundFile, Transformers).
 transformers==5.24.0
 accelerate==1.16.0
 peft==0.22.0
