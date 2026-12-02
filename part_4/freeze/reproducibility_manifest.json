@@ -1,0 +1,915 @@
+{
+ "part": "PART-04",
+ "module": "Judge without a jury: automatic evaluator for Hindi/Tamil TTS (Rime Track 1, Part 4)",
+ "freeze_date": "2026-12-02 07:05 UTC",
+ "evaluation_id": "Rime Track 1 Part 4 end-term: evaluator outputs on the organisers' pooled inputs",
+ "git": {
+  "repository_url": "https://github.com/raaz-classic/Team-Rime-Track1.git",
+  "branch": "codex/part-04-audit",
+  "commit": "3c1955a591c2ed94994a12ab088e1ccd036de13d",
+  "tag": null,
+  "directory_in_repository": "part_4",
+  "working_tree_clean": true,
+  "dirty_files": [],
+  "tree_sha256": "704b65914e925abd4f5606b8029c01c61c58a2a8fc6d34f8290081c8d09ed671"
+ },
+ "package_version": "2.1.0",
+ "files_sha256": {
+  ".dockerignore": "25ea2487e248c796d7ebb9720d836fd91e4217f2b0bdaf3ca1267cabfe8139af",
+  ".env.example": "b21ae81b91d93225279523131de095d3908eb1571655a6731306d191145699cc",
+  ".gitattributes": "87cf217f853e27717daaff164e4df90e3e4f0e919ba5a59b349efbaf53114ff0",
+  ".gitignore": "25ea2487e248c796d7ebb9720d836fd91e4217f2b0bdaf3ca1267cabfe8139af",
+  "Dockerfile": "314658612031d63c6a534dba9866541035fff01c3afb48b221eea54857e20a9b",
+  "README.md": "18e96dc4503bd45f0fbbbaf2f62127d662158ef425a917546e74ecfbdceab7e0",
+  "configs/baseline.json": "f7999bd31311410f67442f5a610d368e55007552ca22dd4652282974503cce7a",
+  "configs/indicjudge.json": "2c09983a1c09540b859b82c38286dfb541b708087f4bd41e16976f057e298548",
+  "configs/recipe_baseline.json": "f7999bd31311410f67442f5a610d368e55007552ca22dd4652282974503cce7a",
+  "configs/recipe_indicjudge.json": "6fa0363365fb4f574ce979ee3019a44926f6a19f0cbbe40fb14594655f35742e",
+  "environment.yml": "05f5510c9a481cdc782bbf8bd540458586cdb584c03664e792726b0f61dfe791",
+  "evaluate.py": "a7f445d49b759838610e7555a730659a43e63d38e953778fec0dced474c0a965",
+  "examples/audio/ex_hi_clean.wav": "435b871eb183162abd35a187bac1bcbeb8c2d3b7e7d949cab50b94471c08c887",
+  "examples/audio/ex_hi_noisy.wav": "aac78c7680b1632c5cd295f64dbe2371fe25d2ba6ef44a180a60872259c8d803",
+  "examples/audio/ex_ta_clean.wav": "48f455bc4e43aa446af4509bef299c14e30d5be77cfe315cf01794ea6f497367",
+  "examples/audio/ex_ta_noisy.wav": "9848cee160a6d9ba8172a265dd96be7ac942aca7b869d43c2313eeaeefe1775a",
+  "examples/expected/scores_baseline.csv": "e6a76941480eeeea5dc842e4b3fbad11b73b30d625ff3d5c567e71138206c013",
+  "examples/expected/scores_indicjudge.csv": "4250517cb4b194d8daf1be54c9ff70699e1ed82fcd18748a6ae3ae10a1ab0e82",
+  "examples/manifest.csv": "d204fa24ae391b844a2123f3331816fb358d3491012b7d57514ae6468ac680e4",
+  "examples/reference/ref_hi.wav": "680e7df55b79a775605a9a3ad6e0760df1709be2727c4ef455551c24c142ac1b",
+  "examples/reference/ref_ta.wav": "e5f450e47c148a18977c135496818a0e6ebf394bdcf3ed80d47336898ff07e21",
+  "freeze.txt": "26d5e0f35c9a3dc87cca846b85b5ef6ee376993457fd498556ac3f8b01920c3c",
+  "freeze/checkpoints.sha256": "00613fa549890334333dc3af3239c7a7d181c8abbd13ea77726722032881c1a1",
+  "freeze/reproducibility_manifest.json": "a9e1ac7f6f112dac5841701f52056ab4282dd5d82dc061cc9efd203b26b2f5c6",
+  "part4/__init__.py": "f00050d602d8a06c28d667bb8ac468625a88c7627d2e9c30b1cf6fa417eb32a2",
+  "part4/anchors.py": "e7d8eb9e2148d457b63e3bc929732039a47ef435da048038d552e438f3004201",
+  "part4/appendix_a.py": "a5d4a13329af98ce858ee7aa873c83999866fbd5114e89025eab3ddebffc30d9",
+  "part4/audio.py": "0c2b263ca2d525d25ee8bfdb832fcda43a7949af8cee3e67e1ae2444a9ec93af",
+  "part4/ctc.py": "0cc9a29dceadcbe8f5f33fc204b02dcd69fa887f19b6e5aac780e64514379e2b",
+  "part4/features/__init__.py": "4a545cfd9a9edd0057d3541cd09bff71d523d0b0e57bc114041c30736b6b6d80",
+  "part4/features/common.py": "8bcffa8357e77c950879976aca4af2eaea0af4cfc63823479136c40e5427d859",
+  "part4/features/naturalness.py": "4007b3cbcadcb94b0332d8bf196e8d48d9f81b684f6bdd6ed1d0d99f3befd0ed",
+  "part4/features/pronunciation.py": "1446e73f1ada515bdb3f9652d03d3e1087e8c004640cfdc811ede1166ce8c97c",
+  "part4/features/speaker.py": "bd1439d272e7acb73430e85f68e07e2b27ffdf467f84eea576e50152ddd754c7",
+  "part4/fusion.py": "8e72fb3dc1c0ecbd626abe728af8a7f326439996727326fa8c3cd63972828ef1",
+  "part4/manifest.py": "8827cd92ee50362f7715108e110c8035001fd5c3031c8f186f0a55ed084ac634",
+  "part4/models.py": "3f3e8c811efc21ec92440dade73198ce9e532d3857fe029975160be71799c8cf",
+  "part4/runner.py": "37e934483343e6731e0991927dc9dbbc934182da299d654ec3f84636bbb6817b",
+  "part4/settings.py": "6d82359c224e1cf4bd55531d6e8e260ae679dc9756a476fe63c502e521d4f4bc",
+  "part4/text.py": "25e6192acefd03e882c9b0e173328ed6f2429ce7ae0351b9efc9ca384c60a07c",
+  "part4/validate.py": "57822673f149a40492c89ce3b5a1ffa294a59080a68ef7281ca76c2ee756a31a",
+  "part4/whisper.py": "155204db31aa42fdccd792586e2b6c79319539f0f6f74d75da7893f08c3b14be",
+  "part4/worker.py": "1f2f8969e9f12ac034b7af9538c1ad6b92eee19c23af843b0e5a90ff75c6e8dc",
+  "requirements.txt": "edecd5d9edcb026acc4767cb580fbde223c75a807c59fd42e430f178606f17c1",
+  "run_part4.sh": "e65d1527cea09debe37b3f7f4e0fc722b8f0ee1b2af328b5009792df19fdefb5",
+  "scripts/calibrate.py": "447da44d6355ab78a6b7295ee22f4e9822bd4b5c7bc8594a2723607573dac41c",
+  "scripts/check_setup.py": "95a66ef8883df4b871f792182508f7cf24d4a96c7a698391a609df46017ad17b",
+  "scripts/compare_scores.py": "8a59a8ea1713346ad94051ebcec97a6424607f2997efc9b385e929e0b6a93751",
+  "scripts/dev_calibrate_and_test.sh": "3cb4c6e56221836b2437d269db2ed77af2beb2edd082041abb341fc02e04a275",
+  "scripts/make_examples.py": "b436fafcbe0d37c3bfeb5756b2d50a18abc3eedf182ce82f9da9282819dfa2c5",
+  "scripts/make_freeze.py": "831a8006b2a9dabb8fb7922cdb08b4784721d2fd9724fa4949e2cdbf01a6a190",
+  "scripts/make_robustness_set.py": "376db8efb722a32396977d9893e95076a7f55fe637790ff69b5ebff509dc29ab",
+  "scripts/prepare_inputs.py": "d6fde82c176d16207de36f5b39612aa726ef658d7cc322452d789c4feec60812",
+  "scripts/score_part4.py": "8e997af81897488cf39705e6e230e0ee6d56493f5aa2df05da2227b6137a6ff9",
+  "scripts/verify_reproducibility.sh": "effb9d20609434284fa35748b812fcdac725fe268227197b7872b8a1e7fb9872",
+  "setup.ps1": "3ee540bddc4e588dc3d309bc351787fde202764cb4ab82396a23326e1bceb12c",
+  "setup.sh": "b2cb6d3b7e279709d27643dfa5253053995acd3ccb4fd8c070bdb6e902684f99",
+  "tests/test_baseline_floor.py": "43cef50c06b7a09f4349604107c3f1b2e65e0c281b004536399f283982dcb339",
+  "tests/test_cache_key.py": "faf8894f79d2068792bd6c495bcfd7562187e54a9051c965c4d638fd735fe623",
+  "tests/test_freeze_metadata.py": "33393dfdd9cae601eddf489ce619430dc26cb3b9700a382866a65dc118ac1e6a",
+  "tests/test_prepare_inputs.py": "329a42e3875fd7a679ec90cfa360c35940b0a9a8244e5bf3e4ba946cb1d7b9d2",
+  "tests/test_score_part4.py": "090bc01dcb85e0ffdc67459964603e986bd361ce0e55583efc8aee149c25f92a"
+ },
+ "models": [
+  {
+   "repo": "facebook/mms-1b-all",
+   "owner": "Meta AI",
+   "source": "huggingface",
+   "architecture": "wav2vec 2.0 CTC (MMS-1B) with per-language adapters; adapters used: hin, tam",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "pronunciation: LM-free CTC phonological probing and CER; minimal-pair margin",
+   "revision": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+   "url": "https://huggingface.co/facebook/mms-1b-all/tree/3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+   "weight_formats": [
+    ".safetensors"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "adapter.hin.safetensors",
+     "bytes": 9290476,
+     "sha256": "12ed5b9c307c1da5ca6e188daf9a0e6b91e1b2da0ae8f8ec4b300287d207f73b"
+    },
+    {
+     "file": "adapter.tam.safetensors",
+     "bytes": 9254600,
+     "sha256": "3c621a9f31f7397936ff261c0bc70ed81a802a3d9653016ca8e704bdbcf70004"
+    },
+    {
+     "file": "config.json",
+     "bytes": 2040,
+     "sha256": "ee172ef39a0e40c55403fb811fa0f56c6198c7ed21a2bdf5bd0e72e52c07a41c"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 3859521128,
+     "sha256": "0f1d95ce43d27e03d5d8dd56c697c805460f967c793dd2cbec2e8e8012deda98"
+    },
+    {
+     "file": "preprocessor_config.json",
+     "bytes": 254,
+     "sha256": "f724fdad65341e79bd9741888fe4e8ce1bb2e7b44fc8216c28c591afb1e202f4"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 96,
+     "sha256": "9046da57c270c8e74d0f38832b4adce269c9d914ef21d2a0925e7772152dd793"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 397,
+     "sha256": "42a65547cf0654d12263ece7c909c4b0c574b660c78658f806c772cc223bc01b"
+    },
+    {
+     "file": "vocab.json",
+     "bytes": 1340148,
+     "sha256": "0375a07a977a599040a7ff333b6974996965cd93754020619518c15db7691f01"
+    }
+   ]
+  },
+  {
+   "repo": "Harveenchadha/vakyansh-wav2vec2-hindi-him-4200",
+   "owner": "Vakyansh (Harveen Chadha)",
+   "source": "huggingface",
+   "architecture": "wav2vec 2.0 CTC, Hindi",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "pronunciation (Hindi): CTC probing and CER; minimal-pair margin",
+   "revision": "e2568c3f7868d8aa3aaabcf28fa100d10d54c170",
+   "url": "https://huggingface.co/Harveenchadha/vakyansh-wav2vec2-hindi-him-4200/tree/e2568c3f7868d8aa3aaabcf28fa100d10d54c170",
+   "weight_formats": [
+    ".bin"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "alphabet.json",
+     "bytes": 683,
+     "sha256": "4e204397fc596a6e9137bd2136372107a17f9fa4c9f8d17e758ee37b80d1cbf2"
+    },
+    {
+     "file": "config.json",
+     "bytes": 1658,
+     "sha256": "ad518fc86e84d74262779ed1df98db0f8d755ab37374002f2cb671b6a7387e83"
+    },
+    {
+     "file": "language_model/attrs.json",
+     "bytes": 78,
+     "sha256": "f5ffd02e1ceef6517476e72ebe7997ddef7e92d27cb5a23d6695d64c4317d6ad"
+    },
+    {
+     "file": "preprocessor_config.json",
+     "bytes": 261,
+     "sha256": "3aff9a57f1d84c3b1fd74b01114a76114404eda3977e44b672eab0b2999d2c28"
+    },
+    {
+     "file": "pytorch_model.bin",
+     "bytes": 377774679,
+     "sha256": "9bb46884e079e83cdc30e45b931f35f45bda2f4b74bf82fed1d2630ca25603a0"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 85,
+     "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 181,
+     "sha256": "981c86ec4dedea9836497381a1e58b2f8cfc2f49ab6a741eaeec23bba4629930"
+    },
+    {
+     "file": "vocab.json",
+     "bytes": 729,
+     "sha256": "817609988bc99a7a3ef238472309ee284768b7d171f75a0b183d0d8c5e83b4bd"
+    }
+   ]
+  },
+  {
+   "repo": "Harveenchadha/vakyansh-wav2vec2-tamil-tam-250",
+   "owner": "Vakyansh (Harveen Chadha)",
+   "source": "huggingface",
+   "architecture": "wav2vec 2.0 CTC, Tamil",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "pronunciation (Tamil): CTC probing and CER; minimal-pair margin",
+   "revision": "0bd7c7d87da18a71b246ce3e543244bdba983e36",
+   "url": "https://huggingface.co/Harveenchadha/vakyansh-wav2vec2-tamil-tam-250/tree/0bd7c7d87da18a71b246ce3e543244bdba983e36",
+   "weight_formats": [
+    ".bin"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 1658,
+     "sha256": "295f0829fcd487b11e6441f61f3eb4650ce464675fe7e2ea4edf47635c6043c0"
+    },
+    {
+     "file": "preprocessor_config.json",
+     "bytes": 213,
+     "sha256": "4a93853b74278b7c769d07f5a861e5d12ceb5db2bced5620d335f87238cb9e86"
+    },
+    {
+     "file": "pytorch_model.bin",
+     "bytes": 377731607,
+     "sha256": "00adef7dc21c04f9014807f73c21c5fa12f9284aed6a5494a72bfc42ff3e55e7"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 85,
+     "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 181,
+     "sha256": "981c86ec4dedea9836497381a1e58b2f8cfc2f49ab6a741eaeec23bba4629930"
+    },
+    {
+     "file": "vocab.json",
+     "bytes": 576,
+     "sha256": "2fbeb261aacb85ddba3729e6dc3523882a7323fcc40b8d52f9509348952f78a5"
+    }
+   ]
+  },
+  {
+   "repo": "openai/whisper-large-v3",
+   "owner": "OpenAI",
+   "source": "huggingface",
+   "architecture": "Whisper encoder-decoder (large-v3)",
+   "used_by": [
+    "baseline",
+    "indicjudge"
+   ],
+   "role": "PS fixed CER tool; transcription (greedy) and teacher-forced sentence likelihood for predicted_word",
+   "revision": "06f233fe06e710322aca913c1bc4249a0d71fce1",
+   "url": "https://huggingface.co/openai/whisper-large-v3/tree/06f233fe06e710322aca913c1bc4249a0d71fce1",
+   "weight_formats": [
+    ".safetensors"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "added_tokens.json",
+     "bytes": 34648,
+     "sha256": "3c51f66c4c21f9e126970078f11ae77a78c74aee8df606ee9daba86e467108e0"
+    },
+    {
+     "file": "config.json",
+     "bytes": 1272,
+     "sha256": "ad0e8d1e46f4d01f7861a21509e5d0f977d6cc1f367a370603c92541d819807b"
+    },
+    {
+     "file": "generation_config.json",
+     "bytes": 3903,
+     "sha256": "fbdfa70135de9b1d31553393f14e80aaeb1936ea36576b2ba864055943c09d23"
+    },
+    {
+     "file": "merges.txt",
+     "bytes": 493869,
+     "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 3087130976,
+     "sha256": "a8e94b85976e5864ba3e9525c7e6c83b2a1eca42d4b797a0c7c24d778e40fd95"
+    },
+    {
+     "file": "model.safetensors.index.fp32.json",
+     "bytes": 117893,
+     "sha256": "bccecde4044933c7f3cbea731a5a4eb1e2dcbef1b9bc5f603d510b8361c45835"
+    },
+    {
+     "file": "normalizer.json",
+     "bytes": 52666,
+     "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+    },
+    {
+     "file": "preprocessor_config.json",
+     "bytes": 340,
+     "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+    },
+    {
+     "file": "pytorch_model.bin.index.fp32.json",
+     "bytes": 117957,
+     "sha256": "321c26ca640af6ad1f00a0cb3a53cb47265a41e66399ae713d7dbbf0cd923b69"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 2072,
+     "sha256": "1c70773c078cb2ca96e0fcff113102f1d3e2b1504272c3bb63b035d4a6700d87"
+    },
+    {
+     "file": "tokenizer.json",
+     "bytes": 2480617,
+     "sha256": "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 282843,
+     "sha256": "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389"
+    },
+    {
+     "file": "vocab.json",
+     "bytes": 1036558,
+     "sha256": "e2aa043ef015641d363d8288e7c241c85e36a5c761fb303598e0710233344387"
+    }
+   ]
+  },
+  {
+   "repo": "microsoft/wavlm-base-plus-sv",
+   "owner": "Microsoft",
+   "source": "huggingface",
+   "architecture": "WavLM Base+ with x-vector head",
+   "used_by": [
+    "baseline",
+    "indicjudge"
+   ],
+   "role": "PS fixed speaker-similarity tool: cosine of x-vectors",
+   "revision": "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+   "url": "https://huggingface.co/microsoft/wavlm-base-plus-sv/tree/feb593a6c23c1cc3d9510425c29b0a14d2b07b1e",
+   "weight_formats": [
+    ".bin"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 58639,
+     "sha256": "c6ac8c0ce55b18d4612677931036fe5ce78093e87361c552a173f00a0bb07514"
+    },
+    {
+     "file": "preprocessor_config.json",
+     "bytes": 215,
+     "sha256": "99272fe8ccfab114b68b478681ea47ee3a1ce62bb788cb92dd6e4f69fb1f1da2"
+    },
+    {
+     "file": "pytorch_model.bin",
+     "bytes": 404547053,
+     "sha256": "e906bce2fa42fb497a1d1a9ecf81548adb7e03b12a5644e32d2f42f0d6500fad"
+    }
+   ]
+  },
+  {
+   "repo": "speechbrain/spkrec-ecapa-voxceleb",
+   "owner": "SpeechBrain",
+   "source": "huggingface",
+   "architecture": "ECAPA-TDNN speaker embedding (VoxCeleb)",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "speaker similarity",
+   "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+   "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/tree/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+   "weight_formats": [
+    ".ckpt"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "classifier.ckpt",
+     "bytes": 5534328,
+     "sha256": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535"
+    },
+    {
+     "file": "config.json",
+     "bytes": 51,
+     "sha256": "15ff7afad09adec0936c31493a7397c13f855914f4579a8393fe82649778a664"
+    },
+    {
+     "file": "embedding_model.ckpt",
+     "bytes": 83316686,
+     "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+    },
+    {
+     "file": "hyperparams.yaml",
+     "bytes": 1919,
+     "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+    },
+    {
+     "file": "label_encoder.txt",
+     "bytes": 128619,
+     "sha256": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9"
+    },
+    {
+     "file": "mean_var_norm_emb.ckpt",
+     "bytes": 1921,
+     "sha256": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33"
+    },
+    {
+     "file": "speechbrain_savedir/classifier.ckpt",
+     "bytes": 5534328,
+     "sha256": "fd9e3634fe68bd0a427c95e354c0c677374f62b3f434e45b78599950d860d535"
+    },
+    {
+     "file": "speechbrain_savedir/embedding_model.ckpt",
+     "bytes": 83316686,
+     "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+    },
+    {
+     "file": "speechbrain_savedir/hyperparams.yaml",
+     "bytes": 1919,
+     "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+    },
+    {
+     "file": "speechbrain_savedir/label_encoder.ckpt",
+     "bytes": 128619,
+     "sha256": "e13c3a167bb4112685670ee896d20e2b565af16b3a4ceeaa8689fa4d22adb8b9"
+    },
+    {
+     "file": "speechbrain_savedir/mean_var_norm_emb.ckpt",
+     "bytes": 1921,
+     "sha256": "cd70225b05b37be64fc5a95e24395d804231d43f74b2e1e5a513db7b69b34c33"
+    }
+   ]
+  },
+  {
+   "repo": "Wespeaker/wespeaker-voxceleb-resnet293-LM",
+   "owner": "WeSpeaker",
+   "source": "huggingface",
+   "architecture": "ResNet-293 speaker embedding, ONNX",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "speaker similarity",
+   "revision": "6e6bffe5bf3d772a1f143dc6dbfea58a0799ea83",
+   "url": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet293-LM/tree/6e6bffe5bf3d772a1f143dc6dbfea58a0799ea83",
+   "weight_formats": [
+    ".onnx"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "config.yaml",
+     "bytes": 1538,
+     "sha256": "c277d3d91c9a7b9dd61068800ac6a72d308e07ab0b8d30fb37eec3beda6553f3"
+    },
+    {
+     "file": "voxceleb_resnet293_LM.onnx",
+     "bytes": 114336285,
+     "sha256": "dbb1ccc7754caff552ebc46347a51aaee2669bb24efc740e665d1a1133d20e98"
+    }
+   ]
+  },
+  {
+   "repo": "Wespeaker/wespeaker-voxceleb-resnet221-LM",
+   "owner": "WeSpeaker",
+   "source": "huggingface",
+   "architecture": "ResNet-221 speaker embedding, ONNX",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "speaker similarity",
+   "revision": "26732f43821f238bfb258c5ef54924a798e62118",
+   "url": "https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet221-LM/tree/26732f43821f238bfb258c5ef54924a798e62118",
+   "weight_formats": [
+    ".onnx"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "voxceleb_resnet221_LM.onnx",
+     "bytes": 95037357,
+     "sha256": "e6b8c14c022288ca186de39f038a9bd9404be4f174ac8a6a3b8dbf229c8f607d"
+    },
+    {
+     "file": "voxceleb_resnet221_LM.yaml",
+     "bytes": 1544,
+     "sha256": "31511c8e6c60d96d40962e9a261dd8f752b01831b955192b5cbed8367276bbb5"
+    }
+   ]
+  },
+  {
+   "repo": "sarulab-speech/UTMOSv2",
+   "owner": "SaruLab",
+   "source": "huggingface",
+   "architecture": "UTMOSv2 fusion (wav2vec 2.0 SSL + EfficientNetV2 spectrogram branch), 5 folds",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "naturalness: predicted MOS",
+   "revision": "506474f2b33dc77c234d668cc419be1861899cad",
+   "url": "https://huggingface.co/sarulab-speech/UTMOSv2/tree/506474f2b33dc77c234d668cc419be1861899cad",
+   "weight_formats": [
+    ".pth"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "fold0_s42_best_model.pth",
+     "bytes": 818531314,
+     "sha256": "c8149d988e4bbf3f347e6966b5d769de347a5f8c59ffca1dc4bd4bf5b8585e57"
+    },
+    {
+     "file": "fold1_s42_best_model.pth",
+     "bytes": 818531314,
+     "sha256": "b25a27b8ce23d722395f76a2fff7c259421950458ffb240066edd01d3f28cd1f"
+    },
+    {
+     "file": "fold2_s42_best_model.pth",
+     "bytes": 818531314,
+     "sha256": "c0beedbbed7ceef760adc556b925bf760639f281b20f75103b23fcdbdc5568f2"
+    },
+    {
+     "file": "fold3_s42_best_model.pth",
+     "bytes": 818531314,
+     "sha256": "ec4b56921617c762428195daef9449855798bfdd651c95933afa9a29212b8567"
+    },
+    {
+     "file": "fold4_s42_best_model.pth",
+     "bytes": 818531314,
+     "sha256": "f5176ac65f92653a14b3aea1878575a44ebe94ff7eaac4e9057029c19f52c720"
+    }
+   ]
+  },
+  {
+   "repo": "facebook/wav2vec2-base",
+   "owner": "Meta AI",
+   "source": "huggingface",
+   "architecture": "wav2vec 2.0 Base",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "inside UTMOSv2: feature-extractor config and initial weights (weights overwritten by the UTMOSv2 checkpoint)",
+   "revision": "0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+   "url": "https://huggingface.co/facebook/wav2vec2-base/tree/0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+   "weight_formats": [
+    ".bin"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 1842,
+     "sha256": "4937977e24d12d1bba70cdce8709c3c04807a8e4ae8ddac4229c48c436ae99ae"
+    },
+    {
+     "file": "preprocessor_config.json",
+     "bytes": 159,
+     "sha256": "b225d617c025463b9e157e06afea8b90dc7078fc70b013c533328423e0486b4a"
+    },
+    {
+     "file": "pytorch_model.bin",
+     "bytes": 380267417,
+     "sha256": "3249fe98bfc62fcbc26067f724716a6ec49d12c4728a2af1df659013905dff21"
+    }
+   ]
+  },
+  {
+   "repo": "facebook/mms-tts-hin",
+   "owner": "Meta AI",
+   "source": "huggingface",
+   "architecture": "VITS TTS, Hindi",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "minimal-pair calibration anchors (renders of both words); examples/ generation",
+   "revision": "1d83b223ec78e30b944f7d96bd117eb3d7023303",
+   "url": "https://huggingface.co/facebook/mms-tts-hin/tree/1d83b223ec78e30b944f7d96bd117eb3d7023303",
+   "weight_formats": [
+    ".bin",
+    ".safetensors"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 1641,
+     "sha256": "30eebf11d14ec17cbfe000ba5a8a9e97717e5c25079a400f33f98115c5be9bf3"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 145253624,
+     "sha256": "675b45f0c34c5f7f8c78baf0403a6afb16a3e5fac0c2740601dad877d1f5cb0c"
+    },
+    {
+     "file": "pytorch_model.bin",
+     "bytes": 145414834,
+     "sha256": "9976bca6a9d1fb449e730b69076369612afee3394a71a5a9f75df955650350f6"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 49,
+     "sha256": "92a7a7e498bdc4376efc3cc2ed711a8980fa8cd48472bde07c2f5282c1af6524"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 289,
+     "sha256": "e0253ba9c7c4e2a99ef03f80832470ed91a9600103ec5f01dbee6b9f9791187d"
+    },
+    {
+     "file": "vocab.json",
+     "bytes": 907,
+     "sha256": "94e86533fb47d1c5a90d8d7f39d630d7cc7ce687521c9e826f536c2c6d25463e"
+    }
+   ]
+  },
+  {
+   "repo": "facebook/mms-tts-tam",
+   "owner": "Meta AI",
+   "source": "huggingface",
+   "architecture": "VITS TTS, Tamil",
+   "used_by": [
+    "indicjudge"
+   ],
+   "role": "minimal-pair calibration anchors (renders of both words); examples/ generation",
+   "revision": "e9cf59dae34f0f51e3b1842876a658e4516f9fe4",
+   "url": "https://huggingface.co/facebook/mms-tts-tam/tree/e9cf59dae34f0f51e3b1842876a658e4516f9fe4",
+   "weight_formats": [
+    ".bin",
+    ".safetensors"
+   ],
+   "tokenizer_or_processor": "same repository and revision",
+   "files": [
+    {
+     "file": "config.json",
+     "bytes": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66"
+    },
+    {
+     "file": "model.safetensors",
+     "bytes": 145242872,
+     "sha256": "29357e85c7f86f7725b6ff7bab78d1963899c16c2874da1db3a7d6b90f36b050"
+    },
+    {
+     "file": "pytorch_model.bin",
+     "bytes": 145404082,
+     "sha256": "a70379aaa71eef81185835d00b8528b0ea5af0d0641070caffb036e4099c2ab1"
+    },
+    {
+     "file": "special_tokens_map.json",
+     "bytes": 47,
+     "sha256": "ae25357f8a9ea0f44f8ad7c849b67056fd02b3c83cb27b5233813e036582f721"
+    },
+    {
+     "file": "tokenizer_config.json",
+     "bytes": 287,
+     "sha256": "889af724d5b422f85fe68182ee2dd5be63f467035c08ee3516673c24a4949d6f"
+    },
+    {
+     "file": "vocab.json",
+     "bytes": 721,
+     "sha256": "48ed668a0057168f1ddcdeb056fa202075c7bf86292cde92d67318c71c1a9651"
+    }
+   ]
+  },
+  {
+   "repo": "tarepan/SpeechMOS",
+   "owner": "tarepan",
+   "source": "github (torch.hub)",
+   "revision": "ed25eacbfa42b99156c36ebec67a733b5dbb9b79",
+   "architecture": "UTMOS22 strong learner (SSL + MOS head)",
+   "used_by": [
+    "baseline"
+   ],
+   "role": "naturalness: predicted MOS (checkpoint utmos22_strong_step7459_v1.pt from the v1.2.0 release)",
+   "url": "https://github.com/tarepan/SpeechMOS/tree/ed25eacbfa42b99156c36ebec67a733b5dbb9b79",
+   "weight_formats": [
+    ".pt"
+   ],
+   "tokenizer_or_processor": "N/A",
+   "files": [
+    {
+     "file": "checkpoints/utmos22_strong_step7459_v1.pt",
+     "bytes": 411179119,
+     "sha256": "38aa51ab79e2a4e09a1449758a4b37e9cbb2e8235a49662a732d33a9ba1e9bff"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/hubconf.py",
+     "bytes": 1266,
+     "sha256": "6720a77483b46844b8652ce47271339536edc45055feed76749278bd96cc5c14"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/hubconf_test.py",
+     "bytes": 592,
+     "sha256": "8b37e61a54e4a41741f93fce56f2ea198166b2cab791b55448b6e4d2b7ea3331"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/speechmos/__init__.py",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/speechmos/utmos22/__init__.py",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/speechmos/utmos22/fairseq_alt.py",
+     "bytes": 8898,
+     "sha256": "a554d47bebef0eb764a048d58dbb7e1e1fca316d627c571add54faa42fe5f45b"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/speechmos/utmos22/strong/__init__.py",
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/speechmos/utmos22/strong/model.py",
+     "bytes": 2371,
+     "sha256": "bffb8eba14e74e4f228684280cbd295ecffbfcd0414a5a460ca55c94f2f0a0e4"
+    },
+    {
+     "file": "tarepan_SpeechMOS_ed25eacbfa42b99156c36ebec67a733b5dbb9b79/speechmos/utmos22/strong/model_test.py",
+     "bytes": 1102,
+     "sha256": "0bfe63b9ff9875a90c9ec2475837f9b44890566a68c685b9c7230f4411518041"
+    }
+   ]
+  }
+ ],
+ "evaluators": {
+  "indicjudge": {
+   "name": "IndicJudge (our system)",
+   "version": "2.1.0",
+   "config": "configs/indicjudge.json",
+   "config_sha256": "2c09983a1c09540b859b82c38286dfb541b708087f4bd41e16976f057e298548",
+   "stages": [
+    "prosody",
+    "anchors",
+    "ctc_mms",
+    "ctc_vak",
+    "whisper",
+    "utmosv2",
+    "spk_wavlm",
+    "spk_ecapa",
+    "spk_resnet293",
+    "spk_resnet221"
+   ],
+   "metrics_produced": "scores.csv: naturalness, pronunciation, speaker_similarity score + predicted_word"
+  },
+  "baseline": {
+   "name": "Scored baseline: one public evaluator per criterion, raw output",
+   "version": "2.1.0",
+   "config": "configs/baseline.json",
+   "config_sha256": "f7999bd31311410f67442f5a610d368e55007552ca22dd4652282974503cce7a",
+   "stages": [
+    "whisper",
+    "utmos22",
+    "spk_wavlm"
+   ],
+   "description": "Scored baseline: one existing public evaluator per criterion, each output reported as-is (no normalisation, fusion, calibration or tie-breaking). A clip with no audible speech (missing, unreadable, empty or silent file) gets each evaluator's lowest value. Naturalness = UTMOS22-strong predicted MOS (SpeechMOS, 1-5). Pronunciation = character accuracy max(0, 1 - CER) of Whisper-large-v3 (PS fixed tool; language set; PS text normalisation). Speaker similarity = cosine between WavLM-base-plus-SV x-vectors of the clip and the whole reference (PS fixed tool). predicted_word = whichever of the target or contrast sentence Whisper-large-v3 finds more likely for the audio (raw log-likelihood margin, no prior or calibration).",
+   "judge_approval": "CONFIRMED (team reports judge approval on Discord; confirmation date 2026-12-02)"
+  },
+  "scorer": {
+   "name": "scripts/score_part4.py",
+   "role": "PS Part 4 measures + Appendix A bootstrap",
+   "metrics_produced": "agreement (Spearman vs listener mean, ceiling = listener-listener), word identification accuracy, pairwise ranking accuracy, 95% CI of system - baseline, points",
+   "appendix_a": "SHA-256(seed|bootstrap|measure|r|j) mod n; 1,000 paired replicates; CI at zero-based positions 24 and 974; Part 4 has no seed|selection|item_id step"
+  }
+ },
+ "run_parameters": {
+  "indicjudge": {
+   "seeds": {
+    "process (python/numpy/torch)": 0,
+    "released PS seed": "not used for generation"
+   },
+   "temperature": "N/A (no sampling)",
+   "top_p": "N/A",
+   "top_k": "N/A",
+   "batch_size": "1 clip; manifest order; cached chunks of 300 clips",
+   "dataset": "the organisers' released Part 4 inputs (manifest.csv + audio + reference audio); examples/ = synthetic MMS-TTS clips made by scripts/make_examples.py",
+   "dataset_revision": "NOT AVAILABLE AT FREEZE: organiser evaluation input release follows the frozen code",
+   "audio": "resampled to 16000 Hz mono; clips under 0.5 s zero-padded; references truncated to 120 s",
+   "determinism": "cudnn.deterministic=True, cudnn.benchmark=False",
+   "config": "configs/indicjudge.json",
+   "seeds_extra": {
+    "UTMOSv2": 42,
+    "MMS-TTS anchors": [
+     11,
+     12
+    ],
+    "foil subsampling": "SHA-256 of clip_id"
+   },
+   "UTMOSv2": "folds [0, 1, 2, 3, 4], 3 crops each, averaged",
+   "Whisper_generation": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 220
+   },
+   "Whisper_scoring_batch": 8,
+   "precision": "fp16 on CUDA, fp32 on CPU (Whisper, CTC models)"
+  },
+  "baseline": {
+   "seeds": {
+    "process (python/numpy/torch)": 0,
+    "released PS seed": "not used for generation"
+   },
+   "temperature": "N/A (no sampling)",
+   "top_p": "N/A",
+   "top_k": "N/A",
+   "batch_size": "1 clip; manifest order; cached chunks of 300 clips",
+   "dataset": "the organisers' released Part 4 inputs (manifest.csv + audio + reference audio); examples/ = synthetic MMS-TTS clips made by scripts/make_examples.py",
+   "dataset_revision": "NOT AVAILABLE AT FREEZE: organiser evaluation input release follows the frozen code",
+   "audio": "resampled to 16000 Hz mono; clips under 0.5 s zero-padded; references truncated to 120 s",
+   "determinism": "cudnn.deterministic=True, cudnn.benchmark=False",
+   "config": "configs/baseline.json",
+   "Whisper_generation": {
+    "num_beams": 1,
+    "do_sample": false,
+    "max_new_tokens": 220
+   },
+   "precision": "fp16 on CUDA, fp32 on CPU (Whisper)"
+  }
+ },
+ "commands": {
+  "working_directory": "the Part 4 folder of the repository (this folder)",
+  "environment": "bash setup.sh (Python 3.10/3.11 venv ./env with requirements.txt); PYTHONNOUSERSITE=1 PYTHONUTF8=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 (set by run_part4.sh)",
+  "system_and_baseline_outputs": "bash run_part4.sh <released inputs> outputs/part4",
+  "system_only": "env/bin/python evaluate.py --manifest <manifest.csv> --out outputs/part4/scores_indicjudge.csv --evaluator indicjudge --cache outputs/part4/.part4_cache",
+  "baseline_only": "env/bin/python evaluate.py --manifest <manifest.csv> --out outputs/part4/scores_baseline.csv --evaluator baseline --cache outputs/part4/.part4_cache",
+  "scoring": "bash run_part4.sh <released inputs> outputs/part4 <released answers> <released seed> <our team_id>",
+  "scoring_only": "env/bin/python scripts/score_part4.py --seed <released seed> --system outputs/part4/scores_indicjudge.csv --baseline outputs/part4/scores_baseline.csv --manifest <manifest.csv> --set <team_id>=<answers dir> [--set ...] --exclude-team <our team_id> --out outputs/part4/results.json",
+  "install_check": "bash setup.sh --test   (runs both evaluators on examples/ and compares with examples/expected/)",
+  "verify_weights": "env/bin/python scripts/make_freeze.py --verify"
+ },
+ "external_sources": [
+  {
+   "name": "UTMOSv2 (Python package)",
+   "url": "https://github.com/sarulab-speech/UTMOSv2",
+   "version": "git+https://github.com/sarulab-speech/UTMOSv2.git@cc2700db57bb83ee13dc31ebe1b868c254e15d09",
+   "purpose": "naturalness model code (IndicJudge)",
+   "local_modifications": "none; at run time the fold checkpoints are passed at the pinned HF revision and the wav2vec2-base loader is pinned (part4/features/naturalness.py)"
+  },
+  {
+   "name": "SpeechMOS (torch.hub)",
+   "url": "https://github.com/tarepan/SpeechMOS",
+   "version": "ed25eacbfa42b99156c36ebec67a733b5dbb9b79 (v1.2.0)",
+   "purpose": "UTMOS22-strong naturalness model (baseline)",
+   "local_modifications": "none"
+  },
+  {
+   "name": "SpeechBrain",
+   "url": "https://github.com/speechbrain/speechbrain",
+   "version": "PyPI speechbrain (requirements.txt)",
+   "purpose": "ECAPA-TDNN inference",
+   "local_modifications": "none"
+  },
+  {
+   "name": "Hugging Face model repositories",
+   "url": "https://huggingface.co",
+   "version": "pinned commits in part4/models.py",
+   "purpose": "every other model",
+   "local_modifications": "none"
+  },
+  {
+   "name": "PyTorch CUDA 12.1 wheels",
+   "url": "https://download.pytorch.org/whl/cu121",
+   "version": "torch 2.4.1 (requirements.txt)",
+   "purpose": "deep-learning runtime",
+   "local_modifications": "none"
+  }
+ ],
+ "environment_at_freeze": {
+  "os": "Linux 6.8.0-149-generic",
+  "os_version": "#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC ",
+  "architecture": "x86_64",
+  "python": "3.10.22",
+  "cpu": "11th Gen Intel(R) Core(TM) i9-11900K @ 3.50GHz",
+  "torch": "2.4.1+cu121",
+  "torch_cuda_build": "12.1",
+  "cudnn": "90100",
+  "gpu": "NVIDIA RTX A4000",
+  "gpu_memory_gb": 15.7,
+  "gpu_count": 1,
+  "nvidia_driver": "535.309.01",
+  "packages": {
+   "torch": "2.4.1+cu121",
+   "torchaudio": "2.4.1+cu121",
+   "torchvision": "0.19.1+cu121",
+   "transformers": "4.46.3",
+   "tokenizers": "0.20.3",
+   "huggingface-hub": "0.26.5",
+   "accelerate": "1.15.0",
+   "speechbrain": "1.0.2",
+   "onnxruntime-gpu": "1.19.2",
+   "utmosv2": "1.3.1.dev0",
+   "timm": "1.0.31",
+   "librosa": "0.10.2",
+   "soundfile": "0.14.0",
+   "soxr": "1.2.0",
+   "numpy": "1.26.4",
+   "scipy": "1.13.1",
+   "pandas": "2.3.3",
+   "jiwer": "4.0.0",
+   "packaging": "26.3"
+  },
+  "ffmpeg": null
+ },
+ "requirements": {
+  "mandatory": "Python 3.10 or 3.11; git; ~15 GB disk for weights; internet on first run (Hugging Face, GitHub, download.pytorch.org)",
+  "recommended": "NVIDIA GPU with >= 8 GB memory and a CUDA 12.x driver (torch cu121 wheels bundle the CUDA runtime); CPU works, about 3-4x slower",
+  "optional": "ffmpeg (only for mp3/m4a/aac input)"
+ },
+ "missing_weights": []
+}

@@ -1,0 +1,4 @@
+# The tracked WAV files in this module are small synthetic smoke-test examples.
+# Do not inherit the parent repository's Git LFS rule for WAV files; user audio
+# and released datasets are ignored and must not be committed here.
+*.wav -filter -diff -merge -text

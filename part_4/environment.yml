@@ -1,0 +1,11 @@
+# Conda alternative to setup.sh (same pinned packages):
+#   conda env create -f environment.yml && conda activate rime-part4
+name: rime-part4
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - git
+  - pip:
+      - -r requirements.txt
